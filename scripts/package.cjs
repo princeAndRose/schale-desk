@@ -5,8 +5,7 @@ const {execFileSync}=require('node:child_process');
 const {packager}=require('@electron/packager');
 const root=path.resolve(__dirname,'..');
 const pkg=require('../package.json');
-const localPacks=process.argv.includes('--local-packs');
-(async()=>{
+async function packageApp({localPacks=false,version=pkg.version,outDir}={}) {
   if(process.platform==='darwin') {
     const helper=path.join(root,'assets','foreground-monitor');
     execFileSync('/usr/bin/xcrun',['swiftc',path.join(root,'scripts','foreground.swift'),'-O','-framework','AppKit','-o',helper]);
@@ -27,7 +26,7 @@ const localPacks=process.argv.includes('--local-packs');
         return /^src\/[\w-]+\.(cjs|js|html|css)$/.test(rel);
       }});
     }
-    const runtimePackage={...pkg};delete runtimePackage.dependencies;delete runtimePackage.devDependencies;
+    const runtimePackage={...pkg,version};delete runtimePackage.dependencies;delete runtimePackage.devDependencies;
     fs.writeFileSync(path.join(stage,'package.json'),JSON.stringify(runtimePackage,null,2));
     for(const [name,file] of [['babylonjs','babylon.js'],['babylonjs-loaders','babylonjs.loaders.js']]) {
       const target=path.join(stage,'node_modules',name);fs.mkdirSync(target,{recursive:true});
@@ -35,7 +34,7 @@ const localPacks=process.argv.includes('--local-packs');
       for(const extra of ['license.md','LICENSE','package.json'])if(fs.existsSync(path.join(root,'node_modules',name,extra)))fs.copyFileSync(path.join(root,'node_modules',name,extra),path.join(target,extra));
     }
     for(const name of ['THIRD_PARTY.md','LICENSE','README.md'])fs.copyFileSync(path.join(root,name),path.join(stage,name));
-    const output=await packager({dir:stage,out:process.env.SCHALE_PACKAGE_OUT?path.resolve(process.env.SCHALE_PACKAGE_OUT):path.resolve(root,'..',localPacks?'macOS-local':'macOS'),
+    const output=await packager({dir:stage,out:outDir || path.resolve(root,'..',localPacks?'macOS-local':'macOS'),
       name:'SCHALE Desk',platform:'darwin',arch:'arm64',electronVersion:pkg.devDependencies.electron,
       appBundleId:'local.schale.desk',appCategoryType:'public.app-category.entertainment',
       icon:path.join(root,'assets','app.icns'),asar:{unpack:'**/assets/foreground-monitor'},prune:false,overwrite:true,
@@ -47,6 +46,13 @@ const localPacks=process.argv.includes('--local-packs');
       execFileSync('/usr/bin/codesign',['--force','--deep','--sign','-',bundle],{stdio:'inherit'});
       execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',bundle],{stdio:'inherit'});
     }
-    console.log(output.join('\n'));
+    return output;
   } finally {fs.rmSync(stage,{recursive:true,force:true});}
-})().catch(error=>{console.error(error);process.exitCode=1;});
+}
+module.exports={packageApp};
+if(require.main===module) {
+  const outDir=process.env.SCHALE_PACKAGE_OUT?path.resolve(process.env.SCHALE_PACKAGE_OUT):undefined;
+  packageApp({localPacks:process.argv.includes('--local-packs'),outDir})
+    .then(output=>console.log(output.join('\n')))
+    .catch(error=>{console.error(error);process.exitCode=1;});
+}

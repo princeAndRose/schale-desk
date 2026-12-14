@@ -119,6 +119,8 @@
 
 ## 🚀 快速开始
 
+从 [GitHub Releases](https://github.com/princeAndRose/schale-desk/releases) 下载对应版本的 `SCHALE-Desk-vX.Y.Z-macOS-arm64.zip`，解压后将 `SCHALE Desk.app` 拖入「应用程序」。公开版采用本地临时签名，未经过 Apple 公证。若尚无已发布版本，可以按下文从源码运行。
+
 ### 运行环境
 - **系统**：macOS（Apple Silicon / arm64）
 - **开发依赖**：Node.js 22.12.0 或更高版本（如需打包 `.app`，需本机已安装 Xcode Command Line Tools）
@@ -141,6 +143,19 @@ npm run package
 默认在上级目录的 `macOS/` 中生成本地临时签名的 `SCHALE Desk.app`，仅含程序和示例配置。可使用 `SCHALE_PACKAGE_OUT` 指定其他输出目录。
 
 仅供本机使用时，`npm run package:local` 会把源码目录 `characters/` 内的角色资源一起打包，默认输出到上级目录的 `macOS-local/`。该命令不会收集用户数据目录里的角色。请勿将含未获分发授权资源的构建上传至 Release。
+
+### 维护者发布
+
+在包含 [发布工作流](.github/workflows/release.yml) 的提交上创建并推送新版本标签。以下以 `v2.3.1` 为例。
+
+```bash
+git tag -a v2.3.1 -m "SCHALE Desk v2.3.1"
+git push origin refs/tags/v2.3.1
+```
+
+- `vX.Y.Z` 发布正式版，`vX.Y.Z-rc.1` 等预发布标签会标记为 Pre-release。版本号来自标签，构建时只写入临时应用包。普通分支推送、删除标签和移动标签不会发布。
+- [Actions](https://github.com/princeAndRose/schale-desk/actions/workflows/release.yml) 在 Apple Silicon 上运行测试并打包，解压复核签名、架构、版本和公开文件清单。校验通过后才发布 ZIP 与配套的 `.zip.sha256` 文件。两者下载到同一目录后，可用 `shasum -a 256 -c SCHALE-Desk-v2.3.1-macOS-arm64.zip.sha256` 校验。
+- 在 Actions 中点击 **Run workflow** 可以按所选提交的 `package.json` 版本试构建，产物保留 3 天，不创建标签或 Release。也可在本机运行 `npm run release:macos -- v2.3.1-rc.1`，产物写入 `dist/`。
 
 ### 连接 Codex 与 Antigravity
 打开主舞台窗口 → 切换到 **设置 → Agent 联动**，点击对应卡片的 **连接** 即可完成配置，点击 **测试** 可立刻在桌面看到联动效果：

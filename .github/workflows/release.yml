@@ -1,0 +1,95 @@
+name: macOS public release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: macos-release-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and build public app (Apple Silicon)
+    if: github.event_name == 'workflow_dispatch' || (github.event.created && !github.event.deleted)
+    runs-on: macos-15
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run unit tests
+        run: npm test
+      - name: Package, sign, unzip and inspect the public app
+        shell: bash
+        env:
+          SCHALE_RELEASE_OUT: ${{ runner.temp }}/release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            npm run release:macos -- "$GITHUB_REF_NAME"
+          else
+            npm run release:macos
+          fi
+      - name: Save verified ZIP and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-arm64
+          path: |
+            ${{ runner.temp }}/release/*.zip
+            ${{ runner.temp }}/release/*.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # No checkout or project code runs with write permissions.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: macos-arm64
+          path: release
+      - name: Check transferred files and publish this tag
+        working-directory: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          zip="SCHALE-Desk-$tag-macOS-arm64.zip"
+          sha256sum "$zip" | cmp - "$zip.sha256"
+          # A tag could have been moved or deleted while the Mac was building.
+          if [[ "$(gh api "repos/$GH_REPO/commits/$tag" --jq '.sha')" != "$GITHUB_SHA" ]]; then
+            echo "::error::Release tag no longer points at the tested commit"
+            exit 1
+          fi
+          flags=(--verify-tag --title "SCHALE Desk $tag" --generate-notes)
+          if [[ "$tag" == *-* ]]; then
+            flags+=(--prerelease --latest=false)
+          fi
+          notes="适用于 Apple Silicon Mac。下载 $zip 并解压。可用 shasum -a 256 -c $zip.sha256 校验下载。"
+          notes+=$'\n\n公开版不含角色模型和头像。首次启动请导入你有权使用的角色包。此构建采用本地临时签名，未经过 Apple 公证。'
+          gh release create "$tag" "$zip" "$zip.sha256" "${flags[@]}" --notes "$notes"

@@ -10,6 +10,7 @@
     "test": "node --test tests/*.test.cjs",
     "package": "node scripts/package.cjs",
     "package:local": "node scripts/package.cjs --local-packs",
+    "release:macos": "node scripts/release-macos.cjs",
     "event": "node scripts/send-event.cjs"
   },
   "license": "MIT",
@@ -18,7 +19,9 @@
     "babylonjs-loaders": "9.38.1"
   },
   "devDependencies": {
+    "@electron/asar": "4.3.4",
     "@electron/packager": "20.3.1",
-    "electron": "45.6.1"
+    "electron": "45.6.1",
+    "semver": "7.8.6"
   }
 }
