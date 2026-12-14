@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'">
+<title>Toki · 任务</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="activity.css"></head>
+<body><section class="activity-card" aria-label="任务列表面板">
+<header>
+  <div class="brand"><i></i><strong>任务</strong><span id="live-badge" class="live-badge" hidden>0</span></div>
+  <div class="toolbar">
+    <button id="notifications" type="button" data-mode="background" aria-label="通知策略" title="仅原应用在后台时弹泡">
+      <svg class="ico-background" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 6.8a3.6 3.6 0 0 0-7.2 0c0 3.2-1.4 4.3-1.4 4.3h10s-1.4-1.1-1.4-4.3"/><path d="M6.7 13.1a1.5 1.5 0 0 0 2.6 0"/><circle cx="12.2" cy="3.8" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+      <svg class="ico-always" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 6.8a3.6 3.6 0 0 0-7.2 0c0 3.2-1.4 4.3-1.4 4.3h10s-1.4-1.1-1.4-4.3"/><path d="M6.7 13.1a1.5 1.5 0 0 0 2.6 0"/><path d="M3 3.9a5.4 5.4 0 0 0-1.1 2.7M13 3.9a5.4 5.4 0 0 1 1.1 2.7"/></svg>
+      <svg class="ico-quiet" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.7 11.1H3s1.4-1.1 1.4-4.3a3.6 3.6 0 0 1 .4-1.6M11.5 7.9V6.8A3.6 3.6 0 0 0 6.8 3.4"/><path d="M6.7 13.1a1.5 1.5 0 0 0 2.6 0M2.6 2.6l10.8 10.8"/></svg>
+    </button>
+    <button id="pin" type="button" aria-label="固定任务卡" aria-pressed="false" title="固定显示">
+      <svg class="ico-pin" viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 2.7h4.8l-.6 3.7 1.9 2.1v1H4.3v-1l1.9-2.1-.6-3.7Z"/><path d="M8 9.5v4.1"/></svg>
+    </button>
+    <button id="close" type="button" aria-label="关闭任务卡" title="关闭">
+      <svg viewBox="0 0 12 12" width="11.5" height="11.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.8 2.8l6.4 6.4M9.2 2.8l-6.4 6.4"/></svg>
+    </button>
+  </div>
+</header>
+<div class="card-scroll">
+  <div id="task-list" aria-label="任务列表"></div>
+  <div id="empty" class="empty"><strong>暂无任务</strong></div>
+  <div id="onboarding" hidden><div><button type="button" data-connect="codex">连接 Codex</button><button type="button" data-connect="antigravity">连接 Antigravity</button></div></div>
+  <details id="recent-section" hidden><summary>最近对话</summary><div id="recent-list"></div></details>
+</div>
+<footer>
+  <span id="task-count">0 项</span>
+  <button id="clear-completed" type="button">清已完成</button>
+  <button id="settings" type="button" aria-label="打开设置"><span>设置</span><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></button>
+</footer>
+<div id="activity-notice" role="status" hidden></div>
+</section><script src="activity.js"></script></body></html>

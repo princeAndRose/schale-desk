@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.toki.companion/schemas/character.schema.json",
+  "title": "Toki Companion Character Pack",
+  "type": "object",
+  "required": ["schemaVersion", "meta", "theme", "toon", "models", "forms", "formRules", "motions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["id", "name", "displayName", "nativeName", "code", "badge", "school", "club", "bubbleStyle"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,47}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "variant": { "type": "string", "maxLength": 24 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "nativeName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "badge": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "school": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "club": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "companionNote": { "type": "string", "maxLength": 80 },
+        "bubbleStyle": { "type": "string", "enum": ["cloud", "soft", "sharp"] },
+        "dialogueFile": { "type": "string", "default": "dialogue.json" },
+        "avatar": { "type": "string", "default": "assets/avatar.png" },
+        "avatarClip": { "type": "string" },
+        "avatarYaw": { "type": "number", "minimum": -180, "maximum": 180 },
+        "avatarFraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "avatarHeight": { "type": "number", "minimum": 0.4, "maximum": 1.6 },
+        "avatarLift": { "type": "number", "minimum": -0.3, "maximum": 0.6 }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": ["stagePreset", "accent", "accentBright", "accentDeep", "cta", "ctaInk", "secondary", "watermarkText", "haloColor"],
+      "properties": {
+        "stagePreset": { "type": "string", "enum": ["sky", "spotlight", "pastel"] },
+        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accentBright": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accentDeep": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "cta": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "ctaInk": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "watermarkText": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "haloColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "cutinBg": { "type": "array", "items": { "type": "string" }, "minLength": 3, "maxLength": 3 },
+        "sparkColors": { "type": "array", "items": { "type": "string" }, "minLength": 4, "maxLength": 4 },
+        "haloShapes": {
+          "type": "array",
+          "description": "Declarative SVG primitives rendered inside a 0 0 120 120 viewBox via createElementNS.",
+          "items": {
+            "type": "object",
+            "required": ["tag", "attrs"],
+            "properties": {
+              "tag": { "type": "string", "enum": ["circle", "ellipse", "rect", "polygon", "path", "line"] },
+              "attrs": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "description": "Optional character cadence. Omitted fields inherit neutral defaults.",
+      "additionalProperties": false,
+      "properties": {
+        "ambientMinMs": {
+          "type": "number",
+          "minimum": 15000,
+          "maximum": 300000
+        },
+        "ambientMaxMs": {
+          "type": "number",
+          "minimum": 15000,
+          "maximum": 600000
+        },
+        "awayMultiplier": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "wanderChance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "microCooldownMs": {
+          "type": "number",
+          "minimum": 8000,
+          "maximum": 120000
+        },
+        "maxDeferralMs": {
+          "type": "number",
+          "minimum": 500,
+          "maximum": 4000
+        },
+        "completionPauseMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "completionHoldMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "touchCooldownMs": {
+          "type": "number",
+          "minimum": 300,
+          "maximum": 3000
+        },
+        "speechCooldownMs": {
+          "type": "number",
+          "minimum": 5000,
+          "maximum": 120000
+        },
+        "speechDurationMs": {
+          "type": "number",
+          "minimum": 1500,
+          "maximum": 6000
+        },
+        "lowKeyVictory": {
+          "type": "boolean"
+        }
+      }
+    },
+    "toon": {
+      "type": "object",
+      "properties": {
+        "shadowTint": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "rimColor": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "rimStrength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "haloLift": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "haloGlowInner": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "haloGlowOuter": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "haloPulseColor": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "outlineColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "outlineWidth": { "type": "number", "minimum": 0, "maximum": 0.01 },
+        "faceMaterialPattern": { "type": "string" },
+        "haloMaterialPattern": { "type": "string" }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["key", "file", "headBone", "footBones"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,24}$" },
+          "file": { "type": "string", "minLength": 1 },
+          "standClip": { "type": "string" },
+          "referenceHeight": { "type": "boolean" },
+          "scaleBias": { "type": "number", "minimum": 0.5, "maximum": 1.8 },
+          "headBone": { "type": "string" },
+          "spineBone": { "type": "string" },
+          "haloNode": { "type": ["string", "null"] },
+          "haloMesh": { "type": ["string", "null"] },
+          "footBones": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "bodyMeshPattern": { "type": "string" },
+          "topMeshPattern": { "type": "string" },
+          "outlineExcludePattern": { "type": "string" },
+          "weaponMeshes": { "type": "array", "items": { "type": "string" } },
+          "morphSwitches": { "type": "array", "items": { "type": "string" } },
+          "scaleSwitches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["mesh", "node"],
+              "properties": {
+                "mesh": { "type": "string" },
+                "node": { "type": "string" },
+                "threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "forms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["key", "slot", "label", "strategyLabel", "model"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,24}$" },
+          "slot": { "type": "string", "enum": ["daily", "combat", "special"] },
+          "label": { "type": "string" },
+          "strategyLabel": { "type": "string" },
+          "model": { "type": "string" },
+          "large": { "type": "boolean" },
+          "vMargin": { "type": "number" },
+          "hMargin": { "type": "number" },
+          "yLift": { "type": "number" },
+          "heavyTarget": { "type": "boolean" }
+        }
+      }
+    },
+    "formRules": {
+      "type": "object",
+      "properties": {
+        "defaultForm": { "type": "string" },
+        "byModel": { "type": "object" },
+        "matchers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pattern", "form"],
+            "properties": {
+              "pattern": { "type": "string" },
+              "form": { "type": "string" }
+            }
+          }
+        },
+        "auxiliaryPattern": { "type": "string" },
+        "gazeBlockedPattern": { "type": "string" },
+        "humanOutlierPattern": { "type": "string" },
+        "largeOutlierPattern": { "type": "string" },
+        "stableFraming": { "type": "array", "items": { "type": "string" } },
+        "largeFraming": { "type": "array", "items": { "type": "string" } },
+        "labels": { "type": "object" },
+        "clipOverrides": { "type": "object" }
+      }
+    },
+    "motions": {
+      "type": "object",
+      "description": "Per-form semantic clip mappings (idle, working, callsign, victory, victoryLight, panic, reload, reloadRandom, attack, combo, moveIng, moveEnd, pickup, touch, rapid, ambient, ambientRandom, enter, exit, activities, rareActivities)."
+    },
+    "cinematics": {
+      "type": "object",
+      "description": "Lightweight EX cut-in specs (Phase 2) and optional full cinematic bundle slot (Phase 3).",
+      "properties": {
+        "ex": { "type": "object" }
+      }
+    },
+    "props": {
+      "type": "array",
+      "description": "Reserved Phase 3 interactive cafe furniture/prop slots.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "mode"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "status": { "type": "string", "enum": ["reserved", "ready"] },
+          "mode": { "type": "string", "enum": ["idle-long", "night", "focus"] },
+          "file": { "type": ["string", "null"] },
+          "anchorOffset": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "characterClip": { "type": ["string", "null"] },
+          "propClip": { "type": ["string", "null"] },
+          "scale": { "type": "number" }
+        }
+      }
+    },
+    "attribution": { "type": "object" }
+  }
+}

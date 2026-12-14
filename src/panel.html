@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN" data-stage-preset="sky" data-stage-tone="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' toki-char: data: blob:; connect-src 'self' toki-char:; worker-src blob:; object-src 'none'">
+  <title>SCHALE Desk</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body data-panel-tab="overview" data-surface="panel">
+  <!-- Full-bleed atmospheric stage backdrop -->
+  <div class="stage-bg" aria-hidden="true">
+    <div class="stage-wash"></div>
+    <div class="stage-flank"></div>
+    <div class="stage-rays"></div>
+    <div class="stage-spotlights">
+      <svg class="spot-svg" viewBox="0 0 800 720" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="spot-gold-l" x1="80" y1="0" x2="430" y2="520" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffeab0" stop-opacity="0.62"/>
+            <stop offset="45%" stop-color="#f6cc74" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#f6cc74" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="spot-gold-r" x1="720" y1="0" x2="370" y2="520" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffeab0" stop-opacity="0.60"/>
+            <stop offset="45%" stop-color="#f6cc74" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#f6cc74" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="spot-violet-c" x1="400" y1="0" x2="400" y2="580" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e8d8ff" stop-opacity="0.28"/>
+            <stop offset="58%" stop-color="#b87ef8" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#b87ef8" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="spot-blur" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur stdDeviation="20"/>
+          </filter>
+        </defs>
+        <g filter="url(#spot-blur)">
+          <polygon points="-20,32 145,32 540,560 220,560" fill="url(#spot-gold-l)"/>
+          <polygon points="655,32 820,32 580,560 260,560" fill="url(#spot-gold-r)"/>
+          <polygon points="295,32 505,32 630,600 170,600" fill="url(#spot-violet-c)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="stage-halftone"></div>
+    <div class="stage-floor"></div>
+  </div>
+
+  <!-- Minimal inset macOS titlebar -->
+  <header class="titlebar">
+    <div class="titlebar-spacer"></div>
+    <div class="brand" aria-label="SCHALE">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+        <path d="M12 2.2L21.8 12 12 21.8 2.2 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 6.8L17.2 12 12 17.2 6.8 12Z" fill="currentColor" opacity=".32"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+      <span>SCHALE</span>
+    </div>
+    <div class="titlebar-right">
+      <div class="connection" title="Agent 桥接状态">
+        <i id="connection-dot"></i>
+        <span id="connection">待命</span>
+      </div>
+      <button id="toggle-drawer" type="button" class="chrome-btn" aria-expanded="true" aria-controls="control-drawer" title="收起右侧面板（纯舞台鉴赏）" aria-label="收起或展开右侧面板">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2.8" width="12" height="10.4" rx="2.2"/>
+          <path d="M9.8 2.8v10.4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main stage zone (expands seamlessly to full width when drawer collapses) -->
+  <main class="stage-shell">
+    <section class="stage-zone" aria-label="角色实时舞台">
+      <div class="stage-decor" aria-hidden="true">
+        <span id="stage-watermark" class="stage-watermark">05</span>
+        <svg id="stage-halo" class="stage-halo" viewBox="0 0 120 120" fill="none"></svg>
+        <div class="stage-floor-glow"></div>
+        <!-- Delicate geometric sparks & crosshairs -->
+        <svg class="stage-sparkles" viewBox="0 0 640 540" preserveAspectRatio="xMidYMid slice" fill="none">
+          <path class="spark sp-1" d="M158 148l4.5-11 4.5 11 11 4.5-11 4.5-4.5 11-4.5-11-11-4.5Z"/>
+          <path class="spark sp-2" d="M476 116l5-12 5 12 12 5-12 5-5 12-5-12-12-5Z"/>
+          <path class="spark sp-3" d="M126 246l3-7.5 3 7.5 7.5 3-7.5 3-3 7.5-3-7.5-7.5-3Z"/>
+          <path class="spark sp-4" d="M498 228l3.6-9 3.6 9 9 3.6-9 3.6-3.6 9-3.6-9-9-3.6Z"/>
+          <path class="spark sp-5" d="M188 338l3.2-8 3.2 8 8 3.2-8 3.2-3.2 8-3.2-8-8-3.2Z"/>
+          <path class="spark sp-6" d="M454 316l2.6-6.5 2.6 6.5 6.5 2.6-6.5 2.6-2.6 6.5-2.6-6.5-6.5-2.6Z"/>
+          <path class="spark-outline spo-1" d="M442 152l5-12 5 12 12 5-12 5-5 12-5-12-12-5Z"/>
+          <path class="spark-outline spo-2" d="M174 106l2.5-6 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5Z"/>
+          <g class="reticle ret-1"><path d="M78 360v22M67 371h22"/></g>
+          <g class="reticle ret-2"><path d="M538 430v24M526 442h24"/></g>
+        </svg>
+      </div>
+
+      <!-- Airy unboxed character header at top-left -->
+      <div class="hero-meta">
+        <div class="hero-club"><i class="hero-dot"></i><span id="char-club">千年 · C&amp;C</span></div>
+        <h1 id="char-name">飞鸟马时</h1>
+        <p id="char-subtitle" class="hero-sub">飛鳥馬 トキ · CH0187</p>
+        <div class="live-chip">
+          <i id="state-dot" class="state-dot"></i>
+          <strong id="state-label">待机</strong>
+          <span class="chip-sep">·</span>
+          <span id="current-animation" class="chip-anim">Cafe_Idle</span>
+          <button id="react" type="button" class="chip-heart" title="摸摸头" aria-label="摸摸头互动">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 13.3s-4.9-3.1-5.8-6C1.5 5 3 2.9 5.3 2.9c1.2 0 2.2.6 2.7 1.6.5-1 1.5-1.6 2.7-1.6 2.3 0 3.8 2.1 3.1 4.4-.9 2.9-5.8 6-5.8 6Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Babylon 3D canvas with integrated frosted acrylic pedestal -->
+      <div class="viewport">
+        <canvas id="scene" aria-label="实时 3D 舞台预览，按住拖动旋转角色"></canvas>
+        <div id="loading">加载中…</div>
+      </div>
+
+      <span class="stage-whisper left">拖动旋转</span>
+      <span id="fps" class="stage-whisper right">— FPS</span>
+
+      <!-- Floating tilted acrylic standee character dock -->
+      <div id="standee-dock" class="standee-dock" aria-label="角色切换卡槽">
+        <div id="character-grid" class="standee-list" role="listbox" aria-label="选择主席角色"></div>
+        <div class="standee-tools">
+          <button id="open-chars-dir" type="button" class="standee-tool" title="打开用户角色目录（放入角色包即可扩展）" aria-label="打开角色目录">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 3.4v9.2M3.4 8h9.2"/>
+            </svg>
+          </button>
+          <button id="reload-chars" type="button" class="standee-tool" title="重新扫描角色包" aria-label="刷新角色包">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 8a5 5 0 1 1-1.35-3.42"/>
+              <path d="M13 2.9v2.9h-2.9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right floating frosted glass control drawer -->
+    <aside id="control-drawer" class="drawer" aria-label="桌宠控制面板">
+      <nav class="tabs" role="tablist" aria-label="控制分类">
+        <button id="tab-overview" type="button" role="tab" aria-controls="overview-pane" aria-selected="true">总览</button>
+        <button id="tab-motion" type="button" role="tab" aria-controls="motion-pane" aria-selected="false" tabindex="-1">动作</button>
+        <button id="tab-settings" type="button" role="tab" aria-controls="settings-pane" aria-selected="false" tabindex="-1">设置</button>
+      </nav>
+
+      <!-- Tab 1: Overview (clean showcase layout matching both approved concepts) -->
+      <div id="overview-pane" class="pane scroll-pane" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="companion-summary">
+          <div class="companion-eyebrow"><span id="bond-summary">相伴 第 1 天</span><span id="duty-summary">单人值班</span></div>
+          <h2 id="overview-title">随时待命</h2>
+          <p id="companion-note"></p>
+          <p id="task-summary" class="task-summary">暂时没有待处理的任务</p>
+          <div id="agent-summary" class="agent-summary"></div>
+        </div>
+        <!-- Desktop overlay pill toggle card -->
+        <label class="surface-toggle">
+          <span class="surface-toggle-label">
+            <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.2" y="3.2" width="13.6" height="9.2" rx="2"/>
+              <path d="M6.4 15h5.2M9 12.4V15"/>
+            </svg>
+            <span>桌面显示</span>
+          </span>
+          <input id="show-pet-toggle" type="checkbox" class="switch" checked aria-label="在桌面显示或隐藏桌宠">
+        </label>
+
+          <div class="quick-pair">
+            <button id="pause" type="button" class="pill-btn soft">暂停桌宠</button>
+            <button id="auto" type="button" class="pill-btn soft">跟随 Agent</button>
+          </div>
+<div id="session-list" class="session-list overview-sessions"></div>
+        <button id="manage-duty" type="button" class="link-btn manage-duty">值班与联动设置 →</button>
+        <p id="char-errors" class="hint-line error-text" hidden></p>
+      </div>
+
+      <!-- Tab 2: Motion Gallery -->
+      <div id="motion-pane" class="pane motion-pane" role="tabpanel" aria-labelledby="tab-motion" hidden>
+        <div class="motion-head">
+          <label class="search">
+            <svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <circle cx="7.1" cy="7.1" r="4.5"/>
+              <path d="M10.5 10.5l3 3"/>
+            </svg>
+            <input id="search" type="search" placeholder="搜索动作…" aria-label="搜索动作">
+          </label>
+          <span id="clip-count" class="count-pill">—</span>
+        </div>
+        <div id="filters" class="filters" aria-label="动作类别"></div>
+        <div class="form-bar">
+          <label class="mini-select">
+            <span>形态</span>
+            <select id="form-filter" aria-label="动作形态筛选">
+              <option value="all">全部</option>
+            </select>
+          </label>
+          <button id="favorites-only" type="button" class="link-btn inline-icon" aria-pressed="false">
+            <svg class="ico-star" viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.2l1.8 3.6 4 .6-2.9 2.8.7 4L8 11.3l-3.6 1.9.7-4-2.9-2.8 4-.6L8 2.2Z"/>
+            </svg>
+            <span>收藏</span>
+          </button>
+          <button id="combo" type="button" class="link-btn inline-icon">
+            <span>连招</span>
+            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/>
+            </svg>
+          </button>
+        </div>
+        <details class="state-preview"><summary>状态试演</summary>
+        <!-- Compact state demo buttons & live sessions -->
+        <div class="block">
+          <div class="block-head">
+            <span class="block-label">状态试演</span>
+            <span class="block-meta">18 秒后恢复</span>
+          </div>
+          <div class="demo-row">
+            <button type="button" data-state="idle">待机</button>
+            <button type="button" data-state="working">工作</button>
+            <button type="button" data-state="waiting">待确认</button>
+            <button type="button" data-state="completed">完成</button>
+            <button type="button" data-state="error">异常</button>
+          </div>
+
+        </div>
+
+        </details>
+        <div id="clips" class="clips" aria-label="动作列表"></div>
+        <div class="library-footer">
+          <label><input id="loop" type="checkbox" checked>循环</label>
+          <label><input id="auxiliary" type="checkbox">辅助轨</label>
+          <span id="preview-notice" class="preview-note">仅舞台预览</span>
+        </div>
+      </div>
+
+      <!-- Tab 3: Settings -->
+      <div id="settings-pane" class="pane scroll-pane" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <section class="group" id="connection-settings"><h2>Agent 联动</h2>
+        <div class="agent-grid">
+          <article class="agent-tile" data-agent="codex">
+            <div class="agent-top">
+              <span class="agent-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3.5" y="2.8" width="13" height="14.4" rx="2.6"/>
+                  <path d="M6.8 6.8h6.4M6.8 10h6.4M6.8 13.2h4"/>
+                </svg>
+              </span>
+              <i id="codex-dot" class="status-lamp"></i>
+            </div>
+            <h3>Codex</h3>
+            <span id="codex-status" class="tile-sub">未连接</span>
+            <div class="tile-actions">
+              <button id="install-hooks" type="button" class="pill-btn accent">连接</button>
+              <button type="button" data-test="codex" class="pill-btn ghost">测试</button>
+              <button id="remove-hooks" type="button" class="link-btn" hidden>移除</button>
+            </div>
+          </article>
+
+          <article class="agent-tile" data-agent="antigravity">
+            <div class="agent-top">
+              <span class="agent-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 3L16.2 16.4 10 13.4 3.8 16.4Z"/>
+                </svg>
+              </span>
+              <i id="agy-dot" class="status-lamp"></i>
+            </div>
+            <h3>Antigravity</h3>
+            <span id="agy-status" class="tile-sub">未连接</span>
+            <div class="tile-actions">
+              <button id="install-agy" type="button" class="pill-btn accent">连接</button>
+              <button type="button" data-test="antigravity" class="pill-btn ghost">测试</button>
+              <button id="remove-agy" type="button" class="link-btn" hidden>移除</button>
+            </div>
+          </article>
+        </div>
+
+        <p id="hook-description" class="hint-line" hidden></p>
+
+
+        </section>
+        <section class="group"><h2>角色与值班</h2>
+        <!-- Duty mode segmented selector -->
+        <div class="block">
+          <div class="block-head">
+            <span class="block-label">值班模式</span>
+            <span id="last-event" class="block-meta">暂无事件</span>
+          </div>
+          <div id="duty-mode" class="segmented" role="radiogroup" aria-label="值班模式">
+            <button type="button" role="radio" data-duty="single" aria-checked="true">单人固定</button>
+            <button type="button" role="radio" data-duty="rotate" aria-checked="false">每日轮换</button>
+            <button type="button" role="radio" data-duty="dual" aria-checked="false">双席并行</button>
+          </div>
+          <div id="duty-pool-row" class="sub-card" hidden>
+            <span class="sub-label">每日轮换池</span>
+            <div id="duty-pool" class="pool-checks"></div>
+          </div>
+          <div id="dual-config-row" class="sub-card dual-grid" hidden>
+            <label class="row-field"><span>副席角色</span><select id="secondaryCharacter" aria-label="副席角色"></select></label>
+            <label class="row-field"><span>主席绑定</span><select id="primaryAgent" aria-label="主席绑定 Agent"><option value="codex">Codex</option><option value="antigravity">Antigravity</option><option value="all">全部</option></select></label>
+            <label class="row-field"><span>副席绑定</span><select id="secondaryAgent" aria-label="副席绑定 Agent"><option value="antigravity">Antigravity</option><option value="codex">Codex</option><option value="all">全部</option></select></label>
+          </div>
+        </div>
+
+        <!-- Form strategy + quick pause/auto -->
+        <div class="quick-card">
+          <label class="row-field">
+            <span>形态策略</span>
+            <select id="formStrategy" aria-label="形态策略">
+              <option value="smart">智能换装</option>
+              <option value="combat">战斗女仆</option>
+              <option value="special">阿比·埃舒</option>
+              <option value="daily">纯日常</option>
+            </select>
+          </label>
+          <p id="form-strategy-help" class="hint-line">待机日常，工作切战斗装，重任务切强化形态</p>
+
+        </div>
+
+
+        </section>
+        <section class="group">
+          <h2>互动与行为</h2>
+          <label class="row-field"><span>朝向</span><select id="facing" aria-label="朝向方式"><option value="center">朝向屏幕中央</option><option value="left">朝左</option><option value="right">朝右</option><option value="manual">自定义角度</option></select></label>
+          <label class="row-field"><span>双击桌宠</span><select id="doubleClickAgent" aria-label="双击桌宠打开的 Agent"><option value="auto">自动（最近活跃）</option><option value="codex">Codex</option><option value="antigravity">Antigravity</option></select></label>
+          <div class="toggle-grid">
+            <label><input id="gaze" type="checkbox">目光跟随鼠标</label>
+            <label><input id="autonomous" type="checkbox">自主小动作</label>
+            <label><input id="randomVariants" type="checkbox">随机变体</label>
+            <label id="mecha-egg-row"><input id="mechaEasterEggs" type="checkbox">待机机甲彩蛋</label>
+            <label><input id="exCutin" type="checkbox">EX 演出条</label>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>外观与视角</h2>
+          <label class="row-field"><span>着色预设</span><select id="preset" aria-label="着色预设"><option value="bright">明亮</option><option value="night">柔和暗调</option></select></label>
+          <label class="row-field"><span>界面主题</span><select id="theme" aria-label="界面主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+          <label class="range-row"><span>角色大小 <output id="scale-value">100%</output></span><input id="scale" type="range" min="65" max="180" step="5" aria-label="角色大小"></label>
+          <label class="range-row"><span>观察角度 <output id="yaw-value">0°</output></span><input id="yaw" type="range" min="-180" max="180" step="5" aria-label="观察角度"></label>
+          <div class="toggle-grid">
+            <label><input id="contactShadow" type="checkbox">接地阴影</label>
+            <label><input id="stage" type="checkbox">桌面圆台</label>
+            <label><input id="bubble" type="checkbox">状态气泡</label>
+            <label><input id="alwaysOnTop" type="checkbox">保持置顶</label>
+          </div>
+          <div class="quick-pair">
+            <button id="reset-position" type="button" class="pill-btn soft">重置位置</button>
+            <button id="reset-yaw" type="button" class="pill-btn soft">回正视角</button>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>通知与省电</h2>
+          <label class="row-field"><span>气泡时机</span><select id="notificationMode" aria-label="通知策略"><option value="background">后台时</option><option value="always">始终</option><option value="quiet">勿扰</option></select></label>
+          <label class="row-field"><span>帧率上限</span><select id="fps-setting" aria-label="帧率"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label>
+          <div class="toggle-grid">
+            <label><input id="startQuiet" type="checkbox">静默启动</label>
+            <label><input id="hideInFullscreen" type="checkbox">全屏时隐藏</label>
+            <label><input id="batterySaver" type="checkbox">电池降 15 FPS</label>
+            <label><input id="reducedMotion" type="checkbox">减少动态</label>
+            <label title="仅保留状态和会话 ID，不读取标题或摘要"><input id="strictPrivacy" type="checkbox">严格隐私</label>
+          </div>
+          <p id="privacy-note" class="hint-line" hidden>已清除摘要，停止读取最近标题</p>
+          <p class="sys-foot"><span id="power-status">已接电</span> · <span id="shortcut-status"></span></p>
+        </section>
+
+        <details class="generic">
+          <summary>其他 Agent 接口</summary>
+          <pre id="curl-example"></pre>
+        </details>
+      </div>
+
+      <!-- Tactile pinned high-contrast CTA button -->
+      <div class="drawer-foot">
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+        <button id="primary-cta" type="button" class="cta-btn">打开 Agent</button>
+        <div class="foot-meta">
+          <span id="mode-label">跟随中</span>
+          <span>单击互动 · 双击打开 Agent · ⌥ 滚轮缩放</span>
+          <span id="app-version">v2.0.0</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../node_modules/babylonjs/babylon.js"></script>
+  <script src="../node_modules/babylonjs-loaders/babylonjs.loaders.js"></script>
+  <script src="behavior.js"></script>
+  <script src="rhythm.js"></script><script src="choreography.js"></script>
+  <script src="toon.js"></script>
+  <script src="gaze.js"></script>
+  <script src="renderer.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

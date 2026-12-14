@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "ambientMinMs": 65000,
+    "ambientMaxMs": 105000,
+    "awayMultiplier": 2.5,
+    "wanderChance": 0.08,
+    "microCooldownMs": 26000,
+    "maxDeferralMs": 2600,
+    "completionPauseMs": 450,
+    "completionHoldMs": 1100,
+    "touchCooldownMs": 1400,
+    "speechCooldownMs": 28000,
+    "speechDurationMs": 3600,
+    "lowKeyVictory": true
+  },
+  "meta": {
+    "companionNote": "我会在这里陪着老师，不用着急",
+    "id": "hina-dress",
+    "name": "空崎日奈",
+    "variant": "礼服",
+    "displayName": "礼服日奈",
+    "nativeName": "空崎 ヒナ（ドレス）",
+    "code": "CH0230",
+    "badge": "HINA",
+    "school": "格黑娜",
+    "club": "风纪委员会",
+    "bubbleStyle": "soft",
+    "dialogueFile": "dialogue.json",
+    "avatar": "assets/avatar.png",
+    "avatarYaw": 0,
+    "avatarFraction": 0.25,
+    "avatarHeight": 0.92,
+    "avatarLift": 0.24
+  },
+  "theme": {
+    "stagePreset": "spotlight",
+    "accent": "#b46cff",
+    "accentBright": "#d49eff",
+    "accentDeep": "#6c35a8",
+    "cta": "#f6ce69",
+    "ctaInk": "#2a1d06",
+    "secondary": "#ff6ba9",
+    "watermarkText": "HINA",
+    "haloColor": "#cf63ff",
+    "cutinBg": [
+      "rgba(20,14,42,0.92)",
+      "rgba(84,38,128,0.93)",
+      "rgba(180,92,226,0.88)"
+    ],
+    "sparkColors": ["#d49eff", "#f6ce69", "#ff6ba9", "#f6f0ff"],
+    "haloShapes": [
+      { "tag": "circle", "attrs": { "cx": 60, "cy": 60, "r": 39, "stroke": "currentColor", "stroke-width": 4.2 } },
+      { "tag": "polygon", "attrs": { "points": "60,12 68,26 84,18 82,34 100,36 90,50 106,60 90,70 100,84 82,86 84,102 68,94 60,108 52,94 36,102 38,86 20,84 30,70 14,60 30,50 20,36 38,34 36,18 52,26", "fill": "none", "stroke": "currentColor", "stroke-width": 2.4, "stroke-linejoin": "round" } },
+      { "tag": "circle", "attrs": { "cx": 60, "cy": 60, "r": 25, "stroke": "currentColor", "stroke-width": 2.6, "opacity": 0.72 } }
+    ]
+  },
+  "toon": {
+    "shadowTint": [0.82, 0.78, 0.94],
+    "rimColor": [0.86, 0.76, 1.0],
+    "rimStrength": 0.35,
+    "haloLift": [0.34, 0.14, 0.48],
+    "haloGlowInner": [0.84, 0.42, 1.0],
+    "haloGlowOuter": [0.72, 0.26, 0.98],
+    "haloPulseColor": [0.44, 0.18, 0.58],
+    "outlineColor": "#221a30",
+    "outlineWidth": 0.0011,
+    "faceMaterialPattern": "Face|Eye|Mouth|Eyebrow",
+    "haloMaterialPattern": "Halo"
+  },
+  "models": [
+    {
+      "key": "main",
+      "file": "models/hina-dress.glb",
+      "standClip": "Cafe_Idle",
+      "referenceHeight": true,
+      "headBone": "Bip001 Head",
+      "spineBone": "Bip001 Spine",
+      "haloNode": "CH0230_Halo",
+      "haloMesh": "Hina_Original_Halo",
+      "footBones": ["Bip001 L Foot", "Bip001 R Foot"],
+      "bodyMeshPattern": "CH0230_Body",
+      "topMeshPattern": "CH0230_Body",
+      "outlineExcludePattern": "Eye|Mouth|Eyebrow|Halo|Frill",
+      "weaponMeshes": ["CH0230_Weapon"],
+      "morphSwitches": ["Mouth_300", "Mouth_305", "Mouth_401", "Mouth_402", "Mouth_704", "Mouth_705"],
+      "scaleSwitches": [
+        { "mesh": "CH0230_Weapon", "node": "Bip001_Weapon", "threshold": 0.05 },
+        { "mesh": "CH0230_SkillProp", "node": "bone_sheetmusic_01_00", "threshold": 0.02 }
+      ]
+    }
+  ],
+  "forms": [
+    { "key": "daily", "slot": "daily", "label": "礼服", "strategyLabel": "纯日常", "model": "main" },
+    { "key": "combat", "slot": "combat", "label": "持枪", "strategyLabel": "战斗常驻", "model": "main" },
+    {
+      "key": "stance",
+      "slot": "special",
+      "label": "奏鸣",
+      "strategyLabel": "EX 架势",
+      "model": "main",
+      "large": true,
+      "vMargin": 1.24,
+      "hMargin": 1.12,
+      "yLift": 0.045,
+      "heavyTarget": true
+    }
+  ],
+  "formRules": {
+    "defaultForm": "combat",
+    "matchers": [
+      { "pattern": "^Cafe_", "form": "daily" },
+      { "pattern": "^Exs", "form": "stance" }
+    ],
+    "auxiliaryPattern": "Rootmotion|_Machine$|Take 001",
+    "gazeBlockedPattern": "^Exs|Victory_Start|Death|Cafe_Walk|Move_",
+    "humanOutlierPattern": "^Vital_(Death|Retreat|Dying)",
+    "largeOutlierPattern": "^Exs_Cutin|^Vital_(Death|Retreat|Dying)",
+    "stableFraming": ["Cafe_Idle", "Cafe_Reaction", "Formation_Idle", "Normal_Idle", "Normal_Callsign", "Victory_Start", "Victory_End", "Victory_End_Random", "Vital_Panic"],
+    "largeFraming": ["Exs01", "Exs01_Idle", "Exs02", "Exs02_Idle", "Exs03", "Exs03_Idle", "Exs04", "Exs04_Idle", "Exs01_FormRelease"],
+    "labels": {
+      "Cafe_Idle": "待机",
+      "Cafe_Reaction": "触摸反应",
+      "Cafe_Walk": "漫步",
+      "Formation_Idle": "编队待机",
+      "Formation_Idle_Random": "编队待机 · 变化",
+      "Formation_Pickup": "被提起",
+      "Normal_Idle": "持枪待机",
+      "Normal_Callsign": "呼号",
+      "Normal_Callsign_Random": "呼号 · 变化",
+      "Normal_Reload": "装填",
+      "Normal_Reload_Random": "装填 · 变化",
+      "Move_Ing": "移动 · 持续",
+      "Move_End_Normal": "移动 · 结束",
+      "Public01": "乐谱展示",
+      "Victory_Start": "胜利 · 开始",
+      "Victory_End": "胜利 · 结束",
+      "Victory_Start_Random": "乐谱胜利 · 开始",
+      "Victory_End_Random": "乐谱胜利 · 结束",
+      "Exs01": "EX · 开演架势",
+      "Exs01_Idle": "EX · 架势待机",
+      "Exs01_FormRelease": "EX · 收枪",
+      "Exs01_Vital_Panic": "EX · 慌乱",
+      "Exs02": "EX · 第一乐章",
+      "Exs02_Idle": "EX · 第一乐章待机",
+      "Exs02_FormRelease": "EX · 收枪 2",
+      "Exs02_Vital_Panic": "EX · 慌乱 2",
+      "Exs03": "EX · 第二乐章",
+      "Exs03_Idle": "EX · 第二乐章待机",
+      "Exs03_FormRelease": "EX · 收枪 3",
+      "Exs03_Vital_Panic": "EX · 慌乱 3",
+      "Exs04": "EX · 终章",
+      "Exs04_Idle": "EX · 终章待机",
+      "Exs04_FormRelease": "EX · 收枪 4",
+      "Exs04_Vital_Panic": "EX · 慌乱 4",
+      "Exs_Cutin": "EX · 独立演出（无钢琴）"
+    },
+    "clipOverrides": {
+      "Formation_Pickup": {
+        "hideMeshesWhenForm": {
+          "daily": ["CH0230_Weapon"]
+        }
+      },
+      "Formation_Idle_Random": {
+        "hideMeshesWhenForm": {
+          "daily": ["CH0230_Weapon"]
+        }
+      },
+      "Public01": {
+        "hideMeshesWhenForm": {
+          "daily": ["CH0230_Weapon"]
+        }
+      },
+      "Victory_Start_Random": {
+        "hideMeshesWhenForm": {
+          "daily": ["CH0230_Weapon"]
+        }
+      },
+      "Victory_End_Random": {
+        "hideMeshesWhenForm": {
+          "daily": ["CH0230_Weapon"]
+        }
+      },
+      "Normal_Callsign_Random": {
+        "hideMeshesWhenForm": {
+          "daily": ["CH0230_Weapon"]
+        }
+      }
+    }
+  },
+  "motions": {
+    "daily": {
+      "idle": "Cafe_Idle",
+      "working": "Cafe_Idle",
+      "callsign": "Cafe_Reaction",
+      "victory": ["Victory_Start_Random", "Victory_End_Random"],
+      "victoryLight": ["Cafe_Reaction"],
+      "panic": "Vital_Panic",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "moveEnd": null,
+      "touch": ["Cafe_Reaction"],
+      "rapid": ["Vital_Panic"],
+      "ambient": ["Cafe_Reaction", "Public01"],
+      "ambientRandom": ["Victory_End_Random"],
+      "activities": [
+        { "id": "sheet-music-hum", "clips": ["Victory_End_Random"], "holdMs": 14000, "sticker": "note", "lineKind": "activity", "periods": ["afternoon", "evening", "night"], "hideMeshes": ["CH0230_Weapon"] },
+        { "id": "sheet-music-check", "clips": ["Formation_Idle_Random"], "holdMs": 12000, "sticker": "note", "lineKind": "activity", "hideMeshes": ["CH0230_Weapon"] },
+        { "id": "graceful-twirl", "clips": ["Public01"], "sticker": "sparkle", "lineKind": "activity", "hideMeshes": ["CH0230_Weapon"] },
+        { "id": "cafe-sigh", "clips": ["Cafe_Reaction"], "sticker": "note", "lineKind": "activity" }
+      ],
+      "rareActivities": [
+        { "id": "solo-rehearsal", "clips": ["Victory_Start_Random", "Victory_End_Random"], "holdClipIndex": 1, "holdMs": 9500, "sticker": "sparkle", "lineKind": "rare", "noCutin": true, "hideMeshes": ["CH0230_Weapon"] },
+        { "id": "night-aria", "clips": ["Normal_Callsign_Random"], "sticker": "note", "lineKind": "rare", "periods": ["evening", "night"], "noCutin": true, "hideMeshes": ["CH0230_Weapon"] }
+      ]
+    },
+    "combat": {
+      "idle": "Formation_Idle",
+      "working": "Normal_Idle",
+      "callsign": "Normal_Callsign",
+      "victory": ["Victory_Start", "Victory_End"],
+      "victoryLight": ["Public01"],
+      "panic": "Vital_Panic",
+      "reload": ["Normal_Reload"],
+      "reloadRandom": ["Normal_Reload_Random"],
+      "attack": ["Normal_Attack_Start", "Normal_Attack_Ing", "Normal_Attack_End"],
+      "combo": ["Normal_Attack_Start", "Normal_Attack_Ing", "Normal_Attack_Delay", "Normal_Attack_End"],
+      "pickup": "Formation_Pickup",
+      "moveIng": "Move_Ing",
+      "moveEnd": "Move_End_Normal",
+      "touch": ["Public01"],
+      "weapon": ["Normal_Reload"],
+      "rapid": ["Vital_Panic"],
+      "ambient": ["Formation_Idle_Random", "Public01", "Normal_Callsign"],
+      "ambientRandom": ["Normal_Reload_Random", "Normal_Callsign_Random"],
+      "activities": [
+        { "id": "combat-score-check", "clips": ["Formation_Idle_Random"], "holdMs": 12000, "sticker": "note", "lineKind": "activity" },
+        { "id": "combat-twirl", "clips": ["Public01"], "sticker": "sparkle", "lineKind": "activity" },
+        { "id": "combat-reload", "clips": ["Normal_Reload"], "sticker": "note", "lineKind": "activity" }
+      ],
+      "rareActivities": [
+        { "id": "solo-rehearsal", "clips": ["Victory_Start_Random", "Victory_End_Random"], "holdClipIndex": 1, "holdMs": 9500, "sticker": "sparkle", "lineKind": "rare", "noCutin": true }
+      ]
+    },
+    "stance": {
+      "idle": "Exs01_Idle",
+      "working": "Exs01_Idle",
+      "callsign": "Normal_Callsign_Random",
+      "victory": ["Victory_Start_Random", "Victory_End_Random"],
+      "victoryLight": ["Victory_Start_Random", "Victory_End_Random"],
+      "panic": "Exs01_Vital_Panic",
+      "reload": ["Exs02"],
+      "reloadRandom": ["Exs03"],
+      "attack": ["Exs02", "Exs03"],
+      "combo": ["Exs01", "Exs02", "Exs03", "Exs04", "Exs04_FormRelease"],
+      "pickup": "Formation_Pickup",
+      "moveIng": "Move_Ing",
+      "moveEnd": "Move_End_Normal",
+      "touch": ["Public01"],
+      "weapon": ["Exs02"],
+      "rapid": ["Exs01_Vital_Panic"],
+      "enter": ["Exs01"],
+      "exit": ["Exs01_FormRelease"],
+      "ambient": ["Exs01_Idle", "Public01"],
+      "ambientRandom": ["Exs02_Idle", "Exs03_Idle"],
+      "activities": [
+        { "id": "stance-score", "clips": ["Public01"], "sticker": "note", "lineKind": "activity" },
+        { "id": "stance-breath", "clips": ["Exs02_Idle"], "holdMs": 10000, "sticker": "sparkle", "lineKind": "activity" }
+      ],
+      "rareActivities": [
+        { "id": "solo-rehearsal", "clips": ["Victory_Start_Random", "Victory_End_Random"], "holdClipIndex": 1, "holdMs": 9500, "sticker": "sparkle", "lineKind": "rare", "noCutin": true }
+      ]
+    }
+  },
+  "cinematics": {
+    "ex": {
+      "Exs01": { "code": "EX SKILL", "title": "开演 · 终幕序曲", "zoom": 0.89 },
+      "Exs02": { "code": "EX SKILL", "title": "第一乐章", "zoom": 0.87 },
+      "Exs03": { "code": "EX SKILL", "title": "第二乐章", "zoom": 0.87 },
+      "Exs04": { "code": "EX SKILL", "title": "终章 · 休止符", "zoom": 0.86 },
+      "Exs_Cutin": { "code": "EX CUT-IN", "title": "伊什波设的独奏", "zoom": 0.9 }
+    }
+  },
+  "props": [
+    {
+      "id": "grand-piano",
+      "label": "大三角钢琴",
+      "status": "reserved",
+      "mode": "idle-long",
+      "file": null,
+      "anchorOffset": [0, 0, 0.35],
+      "characterClip": null,
+      "propClip": null,
+      "scale": 1
+    }
+  ],
+  "attribution": {
+    "source": "lihaohong6/BlueArchiveModels — Hina (Dress).glb",
+    "commit": "06bb8e91b0b93ce9f8bf26c80ee94046fd1cb734",
+    "sha256": "d6ce30b87b0bbf2788e9f0ad861b78ef7696151d59ad3050957635ce417f94a9"
+  }
+}

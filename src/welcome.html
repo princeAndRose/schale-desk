@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'">
+  <title>SCHALE Desk · 添加角色</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <img src="../assets/app-icon.png" alt="" width="72" height="72">
+    <div class="brand">SCHALE DESK</div>
+    <h1>添加第一位角色</h1>
+    <p>公开版不含角色模型。把有权使用的完整角色包文件夹放入角色目录，然后刷新即可上桌。</p>
+    <p class="hint">每个角色文件夹应包含 <code>character.json</code>、<code>dialogue.json</code> 和配置中指定的 <code>.glb</code> 模型。</p>
+    <div class="actions">
+      <button id="open-chars-dir" type="button">打开角色目录</button>
+      <button id="reload-chars" type="button">刷新角色包</button>
+    </div>
+    <div id="feedback" role="status"></div>
+  </main>
+  <script src="welcome.js"></script>
+</body>
+</html>

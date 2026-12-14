@@ -1,0 +1,143 @@
+:root {
+  --cloud-text:#18354b;
+  --cloud-shadow:drop-shadow(0 5px 10px rgba(18,82,128,0.14)) drop-shadow(0 1px 2.5px rgba(18,82,128,0.08));
+}
+:root[data-stage-tone=dark] {
+  --cloud-text:#edf5ff;
+  --cloud-shadow:drop-shadow(0 6px 11px rgba(3,10,24,0.34)) drop-shadow(0 1.5px 3px rgba(3,10,24,0.22));
+}
+:root[data-stage-preset=spotlight][data-stage-tone=dark] {
+  --cloud-text:#f7f2ff;
+  --cloud-shadow:drop-shadow(0 6px 11px rgba(5,4,16,0.36)) drop-shadow(0 0 7px rgba(186,112,255,0.18));
+}
+:root[data-stage-preset=spotlight][data-stage-tone=light] {
+  --cloud-text:#281e3f;
+  --cloud-shadow:drop-shadow(0 5px 10px rgba(68,36,120,0.13)) drop-shadow(0 1px 2.5px rgba(68,36,120,0.07));
+}
+html,body {margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none;user-select:none;}
+.speech-stage {
+  position:relative;
+  display:inline-block;
+  opacity:0;
+}
+.speech-float {
+  position:relative;
+  display:inline-block;
+  will-change:transform,opacity;
+}
+.cloud-svg {
+  display:block;
+  overflow:visible;
+  filter:var(--cloud-shadow);
+}
+.speech-text {
+  position:absolute;
+  top:0;
+  left:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:12px;
+  font-weight:560;
+  line-height:1.42;
+  letter-spacing:.12px;
+  color:var(--cloud-text);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.speech-measure {
+  position:fixed;
+  visibility:hidden;
+  pointer-events:none;
+  top:-9999px;
+  left:-9999px;
+  max-width:158px;
+  font-size:12px;
+  font-weight:560;
+  line-height:1.42;
+  letter-spacing:.12px;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+.cloud-body-group {
+  transform-box:fill-box;
+  transform-origin:16% 88%;
+}
+:root[data-side=left] .cloud-body-group {transform-origin:84% 88%;}
+.tail-a,.tail-b,.bubble-spark {
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.speech-stage.enter {opacity:1;}
+.speech-stage.enter .tail-b {
+  opacity:0;
+  animation:toki-dot-pop 210ms cubic-bezier(.34,1.56,.64,1) 0ms forwards;
+}
+.speech-stage.enter .tail-a {
+  opacity:0;
+  animation:toki-dot-pop 220ms cubic-bezier(.34,1.56,.64,1) 46ms forwards;
+}
+.speech-stage.enter .cloud-body-group,
+.speech-stage.enter .speech-text {
+  opacity:0;
+  transform-origin:16% 92%;
+  animation:toki-cloud-pop 310ms cubic-bezier(.34,1.56,.64,1) 52ms forwards;
+}
+:root[data-bubble-style=sharp] .speech-stage.enter .cloud-body-group,
+:root[data-bubble-style=sharp] .speech-stage.enter .speech-text {
+  animation-delay:0ms;
+  animation-duration:250ms;
+}
+:root[data-side=left] .speech-stage.enter .cloud-body-group,
+:root[data-side=left] .speech-stage.enter .speech-text {
+  transform-origin:84% 92%;
+}
+.speech-stage.enter .speech-float {
+  animation:toki-cloud-drift 3.0s ease-in-out 380ms infinite;
+}
+.speech-stage.enter .bubble-spark {
+  animation:toki-spark-twinkle 2.6s ease-in-out 260ms infinite;
+}
+.speech-stage.enter .bubble-spark.s-b {animation-delay:.95s;}
+.speech-stage.leaving {
+  opacity:0;
+  transform:translate3d(0,-5px,0) scale(0.86);
+  transform-origin:20% 85%;
+  transition:opacity 170ms ease-in,transform 190ms ease-in;
+}
+:root[data-side=left] .speech-stage.leaving {transform-origin:80% 85%;}
+@keyframes toki-dot-pop {
+  0% {opacity:0;transform:scale(.15);}
+  100% {opacity:1;transform:scale(1);}
+}
+@keyframes toki-cloud-pop {
+  0% {opacity:0;transform:scale(.64) translateY(6px);}
+  65% {opacity:1;}
+  100% {opacity:1;transform:scale(1) translateY(0);}
+}
+@keyframes toki-cloud-drift {
+  0%,100% {transform:translate3d(0,0,0);}
+  50% {transform:translate3d(0,-2.8px,0);}
+}
+@keyframes toki-spark-twinkle {
+  0%,100% {opacity:.62;transform:scale(.82);}
+  50% {opacity:1;transform:scale(1.16);}
+}
+:root[data-reduced-motion=true] .speech-stage.enter .tail-a,
+:root[data-reduced-motion=true] .speech-stage.enter .tail-b,
+:root[data-reduced-motion=true] .speech-stage.enter .cloud-body-group,
+:root[data-reduced-motion=true] .speech-stage.enter .speech-text,
+:root[data-reduced-motion=true] .speech-stage.enter .speech-float,
+:root[data-reduced-motion=true] .speech-stage.enter .bubble-spark {animation:none;opacity:1;transform:none;}
+:root[data-reduced-motion=true] .speech-stage.leaving {transform:none;transition:opacity 90ms linear;}
+@media(prefers-reduced-motion:reduce) {
+  .speech-stage.enter .tail-a,
+  .speech-stage.enter .tail-b,
+  .speech-stage.enter .cloud-body-group,
+  .speech-stage.enter .speech-text,
+  .speech-stage.enter .speech-float,
+  .speech-stage.enter .bubble-spark {animation:none;opacity:1;transform:none;}
+  .speech-stage.leaving {transform:none;transition:opacity 90ms linear;}
+}

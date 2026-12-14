@@ -1,0 +1,16 @@
+body {
+  margin:0; min-height:100vh; display:grid; place-items:center;
+  color:var(--ink); background:radial-gradient(ellipse at 30% 0%,#64d6ff30,transparent 75%),var(--bg);
+}
+body::before {content:'';position:fixed;inset:0 0 auto;height:56px;-webkit-app-region:drag}
+main {width:min(510px,85vw); text-align:center}
+.brand {margin-top:14px; font-size:12px; font-weight:800; letter-spacing:.24em; color:var(--accent)}
+h1 {font-size:32px; margin:18px 0 14px}
+p {margin:9px 0; line-height:1.8}
+.hint {color:var(--muted); font-size:14px}
+.actions {display:flex; justify-content:center; gap:12px; margin:26px 0 18px}
+button {padding:12px 22px; border:1px solid var(--border); background:var(--raised); color:var(--ink); border-radius:12px; font-weight:700; box-shadow:var(--shadow)}
+button:first-child {background:#ffe042; color:#20384b; border-color:#eace30}
+button:hover {transform:translateY(-1px)}
+button:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+#feedback {font-size:14px; color:var(--muted); min-height:42px; max-height:110px; overflow:auto; overflow-wrap:anywhere; white-space:pre-line}

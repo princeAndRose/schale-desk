@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "ambientMinMs": 42000,
+    "ambientMaxMs": 70000,
+    "awayMultiplier": 2,
+    "wanderChance": 0.22,
+    "microCooldownMs": 16000,
+    "maxDeferralMs": 1800,
+    "completionPauseMs": 200,
+    "completionHoldMs": 650,
+    "touchCooldownMs": 800,
+    "speechCooldownMs": 18000,
+    "speechDurationMs": 3000,
+    "lowKeyVictory": false
+  },
+  "meta": {
+    "companionNote": "老师忙的时候，我会安静守候",
+    "id": "toki",
+    "name": "飞鸟马时",
+    "variant": "",
+    "displayName": "飞鸟马时",
+    "nativeName": "飛鳥馬 トキ",
+    "code": "CH0187",
+    "badge": "05",
+    "school": "千年",
+    "club": "C&C",
+    "bubbleStyle": "sharp",
+    "dialogueFile": "dialogue.json",
+    "avatar": "assets/avatar.png"
+  },
+  "theme": {
+    "stagePreset": "sky",
+    "accent": "#1ea8e0",
+    "accentBright": "#49cbf8",
+    "accentDeep": "#1378a6",
+    "cta": "#ffe042",
+    "ctaInk": "#113247",
+    "secondary": "#ff6fa4",
+    "watermarkText": "05",
+    "haloColor": "#58d8ff",
+    "cutinBg": [
+      "rgba(14,38,58,0.90)",
+      "rgba(22,130,178,0.93)",
+      "rgba(86,210,248,0.90)"
+    ],
+    "sparkColors": ["#5ce1ff", "#ffe042", "#5ce1ff", "#ffffff"],
+    "haloShapes": [
+      { "tag": "circle", "attrs": { "cx": 60, "cy": 60, "r": 44, "stroke": "currentColor", "stroke-width": 4.5, "stroke-dasharray": "50 16" } },
+      { "tag": "circle", "attrs": { "cx": 60, "cy": 60, "r": 28, "stroke": "currentColor", "stroke-width": 3.2 } },
+      { "tag": "circle", "attrs": { "cx": 60, "cy": 60, "r": 12, "stroke": "currentColor", "stroke-width": 3.8 } }
+    ]
+  },
+  "toon": {
+    "shadowTint": [0.76, 0.84, 0.98],
+    "rimColor": [0.58, 0.91, 1.0],
+    "rimStrength": 0.4,
+    "haloLift": [0.24, 0.5, 0.62],
+    "haloGlowInner": [0.56, 0.95, 1.0],
+    "haloGlowOuter": [0.44, 0.91, 1.0],
+    "haloPulseColor": [0.26, 0.56, 0.68],
+    "outlineColor": "#1c2638",
+    "outlineWidth": 0.0011,
+    "faceMaterialPattern": "Face|Eye|Mouth",
+    "haloMaterialPattern": "Halo"
+  },
+  "models": [
+    {
+      "key": "cafe",
+      "file": "models/toki-cafe.glb",
+      "standClip": "Cafe_Idle",
+      "headBone": "Bip001 Head",
+      "spineBone": "Bip001 Spine",
+      "haloNode": "bone_Halo",
+      "haloMesh": "CH0187_Halo",
+      "footBones": ["Bip001 L Foot", "Bip001 R Foot"],
+      "bodyMeshPattern": "Body",
+      "topMeshPattern": "Body|Hair",
+      "outlineExcludePattern": "Eye|Mouth|Halo",
+      "weaponMeshes": [],
+      "morphSwitches": ["CH0187_A_Body", "CH0187_B_Body", "Mouth_401", "Mouth_402"],
+      "scaleSwitches": []
+    },
+    {
+      "key": "normal",
+      "file": "models/toki.glb",
+      "standClip": "Formation_Idle",
+      "referenceHeight": true,
+      "headBone": "Bip001 Head",
+      "spineBone": "Bip001 Spine",
+      "haloNode": "bone_Halo",
+      "haloMesh": "CH0187_Halo",
+      "footBones": ["Bip001 L Foot", "Bip001 R Foot"],
+      "bodyMeshPattern": "Body",
+      "topMeshPattern": "Body|Hair",
+      "outlineExcludePattern": "Eye|Mouth|Halo",
+      "weaponMeshes": ["CH0187_Weapon", "CH0187_Machine"],
+      "morphSwitches": ["CH0187_A_Body", "CH0187_B_Body", "Mouth_401", "Mouth_402"],
+      "scaleSwitches": [
+        { "mesh": "CH0187_Machine", "node": "bone_root_Machine", "threshold": 0.01 }
+      ]
+    }
+  ],
+  "forms": [
+    { "key": "daily", "slot": "daily", "label": "日常", "strategyLabel": "纯日常", "model": "cafe" },
+    { "key": "maid", "slot": "combat", "label": "女仆", "strategyLabel": "战斗女仆", "model": "normal" },
+    {
+      "key": "mecha",
+      "slot": "special",
+      "label": "机甲",
+      "strategyLabel": "阿比·埃舒",
+      "model": "normal",
+      "large": true,
+      "vMargin": 1.16,
+      "hMargin": 1.04,
+      "yLift": 0.055,
+      "heavyTarget": true
+    }
+  ],
+  "formRules": {
+    "defaultForm": "maid",
+    "byModel": { "cafe": "daily" },
+    "matchers": [
+      { "pattern": "^Cafe_", "form": "daily" },
+      { "pattern": "Victory_.*_Random|Normal_Callsign_Random|02(?:_|$)|Exs0[12]|FormRelease", "form": "mecha" }
+    ],
+    "auxiliaryPattern": "Rootmotion|_Machine$|Take 001",
+    "gazeBlockedPattern": "Exs|Victory_Start|Death|FormRelease|Cafe_Walk|Move_",
+    "humanOutlierPattern": "^Vital_(Death|Retreat|Dying)",
+    "largeOutlierPattern": "^(Exs|FormRelease|Public02|Move_|Vital_Death|Vital_Retreat)",
+    "stableFraming": ["Cafe_Idle", "Cafe_Reaction", "Formation_Idle", "Normal_Idle01", "Normal_Callsign", "Victory_Start", "Victory_End", "Vital_Panic01"],
+    "largeFraming": ["Normal_Idle02", "Normal_Callsign_Random", "Normal_Reload02", "Normal_Reload02_Random", "Victory_Start_Random", "Victory_End_Random"],
+    "labels": {
+      "Cafe_Idle": "待机",
+      "Cafe_Reaction": "触摸反应",
+      "Cafe_Walk": "行走",
+      "Formation_Idle": "编队待机",
+      "Formation_Pickup": "被提起",
+      "Exs01": "EX · 变身",
+      "Exs02": "EX · 展开",
+      "Normal_Callsign": "呼号",
+      "Normal_Callsign_Random": "呼号",
+      "Public01": "展示",
+      "Public02": "展示",
+      "FormRelease": "解除形态",
+      "Take 001": "导出辅助轨道"
+    }
+  },
+  "motions": {
+    "daily": {
+      "idle": "Cafe_Idle",
+      "working": "Cafe_Idle",
+      "callsign": "Cafe_Reaction",
+      "victory": ["Cafe_Reaction"],
+      "victoryLight": ["Cafe_Reaction"],
+      "panic": "Cafe_Reaction",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "moveEnd": null,
+      "touch": ["Cafe_Reaction"],
+      "rapid": ["Cafe_Reaction"],
+      "ambient": ["Cafe_Reaction", "Public01"],
+      "ambientRandom": ["Cafe_Reaction", "Normal_Callsign"],
+      "activities": [
+        { "id": "maid-standby", "clips": ["Formation_Idle"], "holdMs": 13000, "sticker": "note", "lineKind": "activity", "quietSwap": true },
+        { "id": "ribbon-check", "clips": ["Public01"], "sticker": "sparkle", "lineKind": "activity", "quietSwap": true },
+        { "id": "cafe-stretch", "clips": ["Cafe_Reaction"], "sticker": "note", "lineKind": "activity" },
+        { "id": "gear-check", "clips": ["Normal_Callsign"], "sticker": "note", "lineKind": "activity", "periods": ["morning", "day", "afternoon"], "quietSwap": true }
+      ],
+      "rareActivities": [
+        { "id": "abi-eshuh-peek", "requiresSetting": "mechaEasterEggs", "clips": ["Exs01", "Normal_Idle02", "FormRelease"], "holdClipIndex": 1, "holdMs": 6500, "sticker": "sparkle", "lineKind": "rare", "noCutin": true, "quietSwap": false },
+        { "id": "victory-salute", "clips": ["Victory_Start", "Victory_End"], "holdClipIndex": 1, "holdMs": 5200, "sticker": "sparkle", "lineKind": "rare", "noCutin": true, "quietSwap": true }
+      ]
+    },
+    "maid": {
+      "idle": "Formation_Idle",
+      "working": "Normal_Idle01",
+      "callsign": "Normal_Callsign",
+      "victory": ["Victory_Start", "Victory_End"],
+      "victoryLight": ["Public01"],
+      "panic": "Vital_Panic01",
+      "reload": ["Normal_Reload01"],
+      "reloadRandom": ["Normal_Reload01"],
+      "attack": ["Normal_Attack_Start01", "Normal_Attack_Ing01", "Normal_Attack_End01"],
+      "combo": ["Normal_Attack_Start01", "Normal_Attack_Ing01", "Normal_Attack_Delay01", "Normal_Attack_End01"],
+      "pickup": "Formation_Pickup",
+      "moveIng": "Move_Ing01",
+      "moveEnd": "Move_End_Normal01",
+      "touch": ["Public01"],
+      "weapon": ["Normal_Reload01"],
+      "rapid": ["Vital_Panic01"],
+      "ambient": ["Public01", "Normal_Reload01", "Normal_Callsign"],
+      "ambientRandom": ["Public01", "Victory_Start"],
+      "activities": [
+        { "id": "maid-posture", "clips": ["Public01"], "sticker": "sparkle", "lineKind": "activity" },
+        { "id": "mag-check", "clips": ["Normal_Reload01"], "sticker": "note", "lineKind": "activity" },
+        { "id": "maid-callsign", "clips": ["Normal_Callsign"], "sticker": "note", "lineKind": "activity" }
+      ],
+      "rareActivities": [
+        { "id": "abi-eshuh-peek", "requiresSetting": "mechaEasterEggs", "clips": ["Exs01", "Normal_Idle02", "FormRelease"], "holdClipIndex": 1, "holdMs": 6500, "sticker": "sparkle", "lineKind": "rare", "noCutin": true, "quietSwap": false },
+        { "id": "victory-salute", "clips": ["Victory_Start", "Victory_End"], "holdClipIndex": 1, "holdMs": 5200, "sticker": "sparkle", "lineKind": "rare", "noCutin": true }
+      ]
+    },
+    "mecha": {
+      "idle": "Normal_Idle02",
+      "working": "Normal_Idle02",
+      "callsign": "Normal_Callsign_Random",
+      "victory": ["Victory_Start_Random", "Victory_End_Random"],
+      "victoryLight": ["Victory_Start_Random", "Victory_End_Random"],
+      "panic": "Vital_Panic02",
+      "reload": ["Normal_Reload02"],
+      "reloadRandom": ["Normal_Reload02_Random"],
+      "attack": ["Normal_Attack_Start02", "Normal_Attack_Ing02", "Normal_Attack_End02"],
+      "combo": ["Normal_Attack_Start02", "Normal_Attack_Ing02", "Normal_Attack_Delay02", "Normal_Attack_End02"],
+      "pickup": "Formation_Pickup",
+      "moveIng": "Move_Ing02",
+      "moveEnd": "Move_End_Normal02",
+      "touch": ["Victory_End_Random"],
+      "weapon": ["Normal_Reload02"],
+      "rapid": ["Vital_Panic02"],
+      "enter": ["Exs01"],
+      "exit": ["FormRelease"],
+      "ambient": ["Public02", "Normal_Reload02", "Normal_Callsign_Random"],
+      "ambientRandom": ["Normal_Reload02_Random", "Victory_Start_Random"],
+      "activities": [
+        { "id": "mecha-check", "clips": ["Public02"], "sticker": "sparkle", "lineKind": "activity" },
+        { "id": "mecha-reload", "clips": ["Normal_Reload02"], "sticker": "note", "lineKind": "activity" }
+      ],
+      "rareActivities": [
+        { "id": "mecha-salute", "clips": ["Victory_Start_Random", "Victory_End_Random"], "holdClipIndex": 1, "holdMs": 5500, "sticker": "sparkle", "lineKind": "rare", "noCutin": true }
+      ]
+    }
+  },
+  "cinematics": {
+    "ex": {
+      "Exs01": { "code": "EX SKILL", "title": "阿比·埃舒，着装", "zoom": 0.89 },
+      "Exs02": { "code": "EX SKILL", "title": "阿比·埃舒，全弹展开", "zoom": 0.87 }
+    }
+  },
+  "props": []
+}
