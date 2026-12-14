@@ -96,7 +96,7 @@ function validateCharacterPack(manifest, { packDir = null, dialogue = null } = {
   const theme = manifest.theme;
   if (!isObj(theme)) errors.push('theme is required');
   else {
-    if (!['sky', 'spotlight', 'pastel'].includes(theme.stagePreset)) errors.push('theme.stagePreset must be sky, spotlight, or pastel');
+    if (!['sky', 'spotlight', 'pastel', 'beach'].includes(theme.stagePreset)) errors.push('theme.stagePreset must be sky, spotlight, pastel, or beach');
     for (const field of ['accent', 'accentBright', 'accentDeep', 'cta', 'ctaInk', 'secondary', 'haloColor']) {
       if (!HEX_RE.test(theme[field] || '')) errors.push(`theme.${field} must be a 6-digit hex color`);
     }

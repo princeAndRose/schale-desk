@@ -171,3 +171,14 @@ test('validSettings validates M2 character, dutyMode, agent bindings, and model-
   assert.equal(out.formStrategy, 'combat');
   assert.deepEqual(out.favorites, ['main:0', 'cafe:2', 'normal:12']);
 });
+
+test('summer beach stagePreset validates cleanly and powers Swimsuit Mika', () => {
+  const realRoot = path.resolve(__dirname, '..');
+  const reg = loadCharacterRegistry(realRoot, null);
+  assert.deepEqual(reg.errors, []);
+  const summer = reg.get('mika-swimsuit');
+  assert.ok(summer, 'mika-swimsuit pack should be loaded');
+  assert.equal(summer.theme.stagePreset, 'beach');
+  const bad = validateCharacterPack({ ...summer, theme: { ...summer.theme, stagePreset: 'volcano' } });
+  assert.equal(bad.ok, false);
+});

@@ -96,6 +96,26 @@ html,body {margin:0;width:100%;height:100%;overflow:hidden;background:transparen
   --dock-bg:linear-gradient(180deg,rgba(255,254,255,0.96) 0%,color-mix(in srgb,var(--char-bright,#ff9ec4) 16%,#ffffff) 100%);
   --dock-border:color-mix(in srgb,var(--char-accent,#ff6fa4) 44%,rgba(255,255,255,0.9));
 }
+:root[data-stage-preset=beach][data-stage-tone=light] {
+  --dock-bg:linear-gradient(180deg,rgba(255,253,246,0.97) 0%,rgba(226,249,254,0.92) 100%);
+  --dock-border:rgba(104,218,238,0.62);
+  --dock-top-rim:rgba(255,252,235,0.98);
+  --dock-shadow:0 10px 24px rgba(16,116,146,0.16),0 2px 5px rgba(16,116,146,0.08);
+  --dock-ink:#12384b;
+  --dock-knob:#eefcff;
+  --dock-hover-bg:rgba(64,212,236,0.16);
+  --dock-hover-ink:var(--char-accent,#1089ac);
+}
+:root[data-stage-preset=beach][data-stage-tone=dark] {
+  --dock-bg:linear-gradient(180deg,rgba(22,58,86,0.94) 0%,rgba(12,34,56,0.96) 100%);
+  --dock-border:rgba(116,229,244,0.32);
+  --dock-top-rim:rgba(255,232,148,0.44);
+  --dock-shadow:0 12px 26px rgba(4,12,24,0.52),0 0 18px rgba(116,229,244,0.22);
+  --dock-ink:#eefaff;
+  --dock-knob:#143652;
+  --dock-hover-bg:rgba(116,229,244,0.18);
+  --dock-hover-ink:var(--char-cta,#ffe273);
+}
 #dock-toast {
   position:absolute;bottom:calc(3% + 42px);left:50%;transform:translate(-50%,5px) scale(.94);
   padding:3.5px 11px;border-radius:999px;

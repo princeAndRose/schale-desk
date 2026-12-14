@@ -169,6 +169,91 @@
   --flank-bg:color-mix(in srgb,var(--char-accent) 10%,rgba(255,255,255,0.5));
 }
 
+/* Sunlit summer beach cove stage (Swimsuit Mika & summer packs) */
+:root[data-stage-preset=beach][data-stage-tone=light] {
+  --stage-ink:#12384b;
+  --stage-muted:#477388;
+  --stage-faint:#6e95a8;
+  --titlebar-bg:rgba(248,253,255,0.62);
+  --titlebar-border:rgba(124,208,232,0.44);
+  --chrome-bg:rgba(255,254,250,0.82);
+  --chrome-border:rgba(128,210,232,0.56);
+
+  --drawer-bg:rgba(255,253,248,0.86);
+  --drawer-border:rgba(255,255,255,0.96);
+  --drawer-outer-border:rgba(118,206,228,0.48);
+  --drawer-top-glow:rgba(255,252,235,0.96);
+  --drawer-shadow:0 24px 58px rgba(16,104,138,0.16),0 3px 10px rgba(16,104,138,0.08);
+  --card-bg:rgba(255,254,250,0.94);
+  --card-soft:rgba(226,247,252,0.78);
+  --card-border:rgba(154,218,234,0.68);
+  --card-shadow:0 6px 18px rgba(16,104,138,0.08),0 1px 2px rgba(16,104,138,0.05);
+  --track-bg:rgba(216,242,249,0.82);
+  --tab-active-bg:linear-gradient(180deg,#2fd0e6 0%,#1098bc 100%);
+  --tab-active-ink:#ffffff;
+  --tab-active-shadow:0 4px 12px rgba(16,152,188,0.34);
+  --dock-tray-bg:rgba(255,252,245,0.88);
+  --dock-tray-border:rgba(255,255,255,0.96);
+  --dock-tray-shadow:0 16px 38px rgba(132,96,42,0.16),0 2px 8px rgba(16,112,142,0.10);
+  --standee-bg:linear-gradient(180deg,#e9fbff 0%,#fffdf8 100%);
+  --standee-border:rgba(148,216,232,0.74);
+  --standee-active-border:#28c8e2;
+  --standee-active-glow:0 8px 22px rgba(16,152,188,0.34);
+  --star-bg:#ffe273;
+  --star-ink:#6b4900;
+
+  --watermark-color:rgba(255,255,255,0.34);
+  --halo-opacity:0.22;
+  --halo-color:#ffffff;
+  --halo-glow:rgba(116,229,244,0.48);
+  --spark-fill:#fff4b5;
+  --spark-stroke:#74e5f4;
+  --reticle-stroke:rgba(255,255,255,0.42);
+  --flank-bg:rgba(248,253,255,0.24);
+  --flank-line:rgba(255,255,255,0.48);
+}
+
+/* Moonlit starry summer beach cove (Dark Mode) */
+:root[data-stage-preset=beach][data-stage-tone=dark] {
+  --stage-ink:#effaff;
+  --stage-muted:#9dc4d8;
+  --stage-faint:#7096ac;
+  --titlebar-bg:rgba(10,28,50,0.68);
+  --titlebar-border:rgba(116,224,244,0.18);
+  --chrome-bg:rgba(20,46,74,0.74);
+  --chrome-border:rgba(124,224,244,0.24);
+
+  --drawer-bg:rgba(16,38,62,0.82);
+  --drawer-border:rgba(132,230,248,0.22);
+  --drawer-outer-border:rgba(4,12,24,0.58);
+  --drawer-top-glow:rgba(132,238,255,0.34);
+  --drawer-shadow:0 28px 66px rgba(3,10,22,0.58),0 0 36px rgba(56,198,232,0.14);
+  --card-bg:rgba(26,54,84,0.72);
+  --card-soft:rgba(14,32,54,0.68);
+  --card-border:rgba(130,218,240,0.18);
+  --track-bg:rgba(12,28,48,0.68);
+  --tab-active-bg:linear-gradient(180deg,#259ec4 0%,#126f96 100%);
+  --tab-active-ink:#f6fdff;
+  --dock-tray-bg:rgba(14,34,56,0.72);
+  --dock-tray-border:rgba(124,224,244,0.24);
+  --standee-bg:linear-gradient(180deg,rgba(28,62,96,0.86) 0%,rgba(16,38,62,0.92) 100%);
+  --standee-border:rgba(128,220,244,0.28);
+  --standee-active-border:var(--char-cta);
+  --standee-active-glow:0 0 22px rgba(116,229,244,0.44),0 8px 18px rgba(4,12,24,0.46);
+  --star-bg:#ffe273;
+  --star-ink:#5c3f00;
+
+  --watermark-color:rgba(138,230,250,0.14);
+  --halo-opacity:0.28;
+  --halo-color:#7ceeff;
+  --halo-glow:rgba(116,229,244,0.46);
+  --spark-fill:#ffe999;
+  --spark-stroke:#74e5f4;
+  --reticle-stroke:rgba(136,228,248,0.22);
+  --flank-bg:rgba(10,26,46,0.46);
+  --flank-line:rgba(124,218,242,0.14);
+}
+
 html,body {
   margin:0;
   height:100%;
@@ -211,6 +296,14 @@ html,body {
   background:
     radial-gradient(ellipse 64% 66% at 32% 46%,#fffdfd 0%,color-mix(in srgb,var(--char-bright) 10%,#fff8fb) 55%,color-mix(in srgb,var(--char-accent) 18%,#f7f3ff) 100%);
 }
+:root[data-stage-preset=beach][data-stage-tone=light] .stage-wash {
+  background:
+    linear-gradient(180deg,#64caf6 0%,#a2e4ff 38%,#e0f8ff 56%,#f7e2be 100%);
+}
+:root[data-stage-preset=beach][data-stage-tone=dark] .stage-wash {
+  background:
+    linear-gradient(180deg,#081a34 0%,#10355a 48%,#15293e 100%);
+}
 
 /* Subtle architectural flank behind floating drawer (mirrors both concept renders) */
 .stage-flank {
@@ -237,6 +330,12 @@ body.drawer-collapsed .stage-flank {
   opacity:.85;
 }
 :root[data-stage-preset=spotlight][data-stage-tone=dark] .stage-rays {opacity:0;}
+:root[data-stage-preset=beach][data-stage-tone=light] .stage-rays {
+  background:
+    linear-gradient(122deg,transparent 0%,rgba(255,248,214,0.58) 10%,rgba(255,248,214,0.22) 19%,transparent 30%,rgba(255,252,232,0.42) 39%,rgba(255,252,232,0.12) 48%,transparent 58%);
+  opacity:.88;
+}
+:root[data-stage-preset=beach][data-stage-tone=dark] .stage-rays {opacity:0;}
 
 /* Twin crossed warm champagne-gold theater spotlight cones (spotlight preset) */
 .stage-spotlights {
@@ -247,6 +346,30 @@ body.drawer-collapsed .stage-flank {
 body.drawer-collapsed .stage-spotlights {right:0;}
 :root[data-stage-preset=spotlight][data-stage-tone=dark] .stage-spotlights {opacity:1;}
 .spot-svg {width:100%;height:100%;display:block;}
+
+/* Summer beach cove SVG layer (beach preset — full-bleed ocean horizon behind translucent flank) */
+.stage-beach {
+  inset:0;
+  opacity:0;
+  transition:opacity 380ms var(--ease-out);
+}
+:root[data-stage-preset=beach] .stage-beach {opacity:1;}
+:root[data-stage-preset=beach] .stage-flank {
+  z-index:2;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.beach-svg {width:100%;height:100%;display:block;}
+.beach-night {opacity:0;transition:opacity 360ms var(--ease-out);}
+.beach-day {opacity:1;transition:opacity 360ms var(--ease-out);}
+:root[data-stage-preset=beach][data-stage-tone=dark] .beach-day {opacity:0;}
+:root[data-stage-preset=beach][data-stage-tone=dark] .beach-night {opacity:1;}
+.beach-wave {animation:schale-wave-drift 6.8s ease-in-out infinite;}
+@keyframes schale-wave-drift {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(4px);}
+}
+body[data-reduced-motion=true] .beach-wave {animation:none;}
 
 /* Delicate Blue Archive Ben-Day halftone pattern */
 .stage-halftone {
@@ -265,6 +388,17 @@ body.drawer-collapsed .stage-halftone {right:0;}
   mask-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.55) 68%,transparent 72%);
   -webkit-mask-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.55) 68%,transparent 72%);
   opacity:.58;
+}
+:root[data-stage-preset=beach][data-stage-tone=light] .stage-halftone {
+  background-image:radial-gradient(rgba(255,255,255,0.44) 1.25px,transparent 1.25px);
+  background-size:9px 9px;
+  mask-image:linear-gradient(90deg,transparent 58%,rgba(0,0,0,0.42) 82%,#000 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 58%,rgba(0,0,0,0.42) 82%,#000 100%);
+  opacity:.52;
+}
+:root[data-stage-preset=beach][data-stage-tone=dark] .stage-halftone {
+  background-image:radial-gradient(rgba(124,230,248,0.22) 1.2px,transparent 1.2px);
+  opacity:.42;
 }
 
 /* Glossy horizon stage floor (spotlight concert preset) */
@@ -408,6 +542,12 @@ body.drawer-collapsed .stage-zone {right:0;}
   font-size:clamp(140px,18vw,216px);
   letter-spacing:10px;
 }
+:root[data-stage-preset=beach] .stage-watermark {
+  left:52%;
+  top:35%;
+  font-size:clamp(136px,17vw,206px);
+  letter-spacing:10px;
+}
 .stage-halo {
   position:absolute;
   top:39%;
@@ -436,6 +576,16 @@ body.drawer-collapsed .stage-zone {right:0;}
   width:380px;
   height:84px;
   background:radial-gradient(ellipse,rgba(218,132,255,0.42) 0%,rgba(246,206,105,0.14) 48%,transparent 76%);
+}
+:root[data-stage-preset=beach][data-stage-tone=light] .stage-floor-glow {
+  width:360px;
+  height:76px;
+  background:radial-gradient(ellipse,rgba(92,226,244,0.42) 0%,rgba(255,226,115,0.22) 52%,transparent 78%);
+}
+:root[data-stage-preset=beach][data-stage-tone=dark] .stage-floor-glow {
+  width:360px;
+  height:78px;
+  background:radial-gradient(ellipse,rgba(88,228,255,0.34) 0%,rgba(255,232,140,0.14) 50%,transparent 78%);
 }
 .stage-sparkles {
   position:absolute;

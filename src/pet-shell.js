@@ -134,7 +134,7 @@ window.TokiPetShell=class {
     const display=value.character?.meta?.displayName || '角色';
     const root=document.documentElement;
     const theme=value.character?.theme || {};
-    const preset=['sky','spotlight','pastel'].includes(theme.stagePreset)?theme.stagePreset:'sky';
+    const preset=['sky','spotlight','pastel','beach'].includes(theme.stagePreset)?theme.stagePreset:'sky';
     const pref=value.settings?.theme || 'system';
     const tone=pref==='light'?'light':pref==='dark'?'dark':(preset==='spotlight'?'dark':'light');
     root.dataset.stagePreset=preset;

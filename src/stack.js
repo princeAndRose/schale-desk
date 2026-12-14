@@ -201,7 +201,7 @@
   function applyStageTheme(value) {
     const root=document.documentElement;
     const theme=value.character?.theme || {};
-    const preset=['sky','spotlight','pastel'].includes(theme.stagePreset)?theme.stagePreset:'sky';
+    const preset=['sky','spotlight','pastel','beach'].includes(theme.stagePreset)?theme.stagePreset:'sky';
     const pref=value.settings?.theme || 'system';
     const tone=pref==='light'?'light':pref==='dark'?'dark':(preset==='spotlight'?'dark':'light');
     root.dataset.theme=value.theme || tone;

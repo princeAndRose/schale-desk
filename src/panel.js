@@ -65,7 +65,7 @@
   function applyStageTheme(character,settingsTheme,resolvedTheme) {
     const root=document.documentElement;
     const theme=character?.theme || {};
-    const preset=['sky','spotlight','pastel'].includes(theme.stagePreset)?theme.stagePreset:'sky';
+    const preset=['sky','spotlight','pastel','beach'].includes(theme.stagePreset)?theme.stagePreset:'sky';
     // Honor explicit user light/dark override; under "system", let spotlight characters shine in twilight.
     const tone=settingsTheme==='light'
       ? 'light'

@@ -37,6 +37,10 @@
       topFill='#312c52';botFill='#191830';
       rimTop=palette.cta;rimBot=palette.accentBright;
       sheen='#ffeac0';sheenOp='0.18';
+    } else if(stagePreset==='beach' && isDark) {
+      topFill='#183f5e';botFill='#0f253b';
+      rimTop=palette.cta;rimBot=palette.accentBright;
+      sheen='#d4f9ff';sheenOp='0.20';
     } else if(isDark) {
       topFill='#213452';botFill='#132036';
       rimTop=palette.accentBright;rimBot=palette.accent;
@@ -45,6 +49,10 @@
       topFill='#ffffff';botFill='#f0e6ff';
       rimTop=palette.accent;rimBot=palette.accentBright;
       sheen='#ffffff';sheenOp='0.78';
+    } else if(stagePreset==='beach') {
+      topFill='#fffef8';botFill='#e1f9ff';
+      rimTop=palette.accentBright;rimBot=palette.accent;
+      sheen='#fff8de';sheenOp='0.80';
     } else if(stagePreset==='pastel') {
       topFill='#ffffff';botFill='#fff0f6';
       rimTop=palette.accentBright;rimBot=palette.accent;
@@ -295,7 +303,7 @@
   function applyTheme(value) {
     const root=document.documentElement;
     const theme=value.character?.theme || {};
-    const preset=['sky','spotlight','pastel'].includes(theme.stagePreset)?theme.stagePreset:'sky';
+    const preset=['sky','spotlight','pastel','beach'].includes(theme.stagePreset)?theme.stagePreset:'sky';
     const pref=value.settings?.theme || 'system';
     const tone=pref==='light'?'light':pref==='dark'?'dark':(preset==='spotlight'?'dark':'light');
     const nextStyle=['cloud','soft','sharp'].includes(value.character?.meta?.bubbleStyle)?value.character.meta.bubbleStyle:'cloud';

@@ -62,7 +62,7 @@ const profiles={
 
 profiles['mika-swimsuit']={
   ...profiles.mika,name:'泳装未花',nativeName:'聖園 ミカ（水着）',file:'Mika (Swimsuit).glb',badge:'MIKA',
-  stagePreset:'sky',colors:['#1089ac','#74e5f4','#285886','#ffe273','#fa86ad'],
+  stagePreset:'beach',colors:['#1089ac','#74e5f4','#285886','#ffe273','#fa86ad'],
   exTitle:'海边的约定',gesture:'听海螺',companionNote:'老师，等这阵忙完，一起去听海吧',
   activity:['嘘，海螺里还有浪花的声音','老师，猜猜我捡到了什么☆','风把云吹成了蛋糕的形状呢'],
   rare:['今天的海风，分一半给老师','这枚贝壳先替我保管吧☆'],

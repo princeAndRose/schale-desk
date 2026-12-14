@@ -790,7 +790,7 @@ function openPanel(tab='overview') {
   if(panel && !panel.isDestroyed()){panel.show();panel.focus();send(panel,{type:'tab',tab});return;}
   preview=null;
   const preset=seatPack('primary')?.theme?.stagePreset || 'sky';
-  const bg=preset==='spotlight'?'#15182b':(nativeTheme.shouldUseDarkColors?'#111e2d':'#eef7fd');
+  const bg=preset==='spotlight'?'#15182b':(nativeTheme.shouldUseDarkColors?(preset==='beach'?'#0d2238':'#111e2d'):(preset==='beach'?'#d8f4ff':'#eef7fd'));
   panel=new BrowserWindow({width:1120,height:760,minWidth:940,minHeight:660,
     title:'SCHALE Desk',backgroundColor:bg,titleBarStyle:'hiddenInset',
     trafficLightPosition:{x:18,y:15},show:false,

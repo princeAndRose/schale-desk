@@ -85,6 +85,14 @@
       stageSideMat.diffuseColor=B.Color3.FromHexString('#2f2a4a');
       stageSideMat.emissiveColor=B.Color3.FromHexString(theme?.accentDeep || '#4c2c7a').scale(.44);
       stageSideMat.alpha=.78;
+    } else if(isDark && preset==='beach') {
+      tg.addColorStop(0,'rgba(196,248,255,0.46)');
+      tg.addColorStop(.50,'rgba(28,116,148,0.52)');
+      tg.addColorStop(.84,'rgba(98,224,244,0.42)');
+      tg.addColorStop(1,'rgba(220,252,255,0.86)');
+      stageSideMat.diffuseColor=B.Color3.FromHexString('#144862');
+      stageSideMat.emissiveColor=B.Color3.FromHexString('#1a8fb0').scale(.48);
+      stageSideMat.alpha=.80;
     } else if(isDark) {
       tg.addColorStop(0,'rgba(232,248,255,0.44)');
       tg.addColorStop(.54,`rgba(${Math.round(ar*.42)},${Math.round(agC*.52)},${Math.round(ab*.62)},0.44)`);
@@ -93,6 +101,14 @@
       stageSideMat.diffuseColor=B.Color3.FromHexString('#1b3650');
       stageSideMat.emissiveColor=B.Color3.FromHexString(theme?.accentDeep || '#1378a6').scale(.48);
       stageSideMat.alpha=.78;
+    } else if(preset==='beach') {
+      tg.addColorStop(0,'rgba(255,253,245,0.92)');
+      tg.addColorStop(.46,'rgba(164,244,252,0.82)');
+      tg.addColorStop(.80,'rgba(82,216,238,0.72)');
+      tg.addColorStop(1,'rgba(255,248,228,0.98)');
+      stageSideMat.diffuseColor=B.Color3.FromHexString('#94e4f0');
+      stageSideMat.emissiveColor=B.Color3.FromHexString('#48d4ea').scale(.34);
+      stageSideMat.alpha=.80;
     } else {
       tg.addColorStop(0,'rgba(255,255,255,0.95)');
       tg.addColorStop(.60,'rgba(234,248,255,0.89)');
@@ -103,6 +119,15 @@
       stageSideMat.alpha=.78;
     }
     tctx.fillStyle=tg;tctx.beginPath();tctx.arc(128,128,126,0,Math.PI*2);tctx.fill();
+    if(preset==='beach') {
+      // Subtle translucent sea-foam caustic water ripple rings on the acrylic cap.
+      tctx.save();tctx.beginPath();tctx.arc(128,128,122,0,Math.PI*2);tctx.clip();
+      tctx.strokeStyle=isDark?'rgba(164,246,255,0.22)':'rgba(255,255,255,0.52)';
+      tctx.lineWidth=3.2;
+      tctx.beginPath();tctx.arc(128,128,74,0.3,2.35);tctx.stroke();
+      tctx.beginPath();tctx.arc(128,128,98,3.25,5.35);tctx.stroke();
+      tctx.restore();
+    }
     // Subtle glossy diagonal acrylic sweep across top cap.
     tctx.save();tctx.beginPath();tctx.arc(128,128,122,0,Math.PI*2);tctx.clip();
     const sg=tctx.createLinearGradient(32,20,210,196);
