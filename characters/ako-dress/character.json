@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "ako-dress",
+    "name": "礼服亚子",
+    "displayName": "礼服亚子",
+    "nativeName": "天雨 アコ（ドレス）",
+    "code": "CH0231",
+    "badge": "AKO",
+    "school": "格黑娜",
+    "club": "风纪委员会",
+    "companionNote": "今晚的日程已经核对好，老师的座位也留好了",
+    "bubbleStyle": "soft",
+    "dialogueFile": "dialogue.json",
+    "avatar": "assets/avatar.png",
+    "avatarClip": "Cafe_Idle",
+    "avatarHeight": 0.86,
+    "avatarLift": 0.177,
+    "avatarYaw": 3,
+    "avatarFraction": 0.25
+  },
+  "theme": {
+    "stagePreset": "spotlight",
+    "accent": "#786ac7",
+    "accentBright": "#bcbfff",
+    "accentDeep": "#493880",
+    "secondary": "#ec95ba",
+    "cta": "#f6d79a",
+    "ctaInk": "#22213c",
+    "haloColor": "#bcbfff",
+    "watermarkText": "AKO",
+    "sparkColors": [
+      "#bcbfff",
+      "#f6d79a",
+      "#ec95ba",
+      "#ffffff"
+    ],
+    "cutinBg": [
+      "#493880",
+      "#786ac7",
+      "#bcbfff"
+    ],
+    "haloShapes": [
+      {
+        "tag": "ellipse",
+        "attrs": {
+          "cx": 60,
+          "cy": 60,
+          "rx": 22,
+          "ry": 15,
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M 9 61 A 51 37 0 1 1 33 92 M 91 32 L 116 19 L 102 44",
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      }
+    ]
+  },
+  "toon": {
+    "faceMaterialPattern": "Face|Eye|Mouth|Eyebrow",
+    "outlineColor": "#25273e",
+    "rimStrength": 0.32,
+    "haloGlowInner": [
+      0.62,
+      0.8,
+      1
+    ]
+  },
+  "models": [
+    {
+      "key": "ako-dress",
+      "file": "models/ako-dress.glb",
+      "standClip": "Cafe_Idle",
+      "referenceHeight": true,
+      "headBone": "Bip001 Head",
+      "footBones": [
+        "Bip001 L Foot",
+        "Bip001 R Foot"
+      ],
+      "spineBone": "Bip001 Spine1",
+      "haloNode": "Ako_Original_Halo",
+      "haloMesh": "Ako_Original_Halo",
+      "bodyMeshPattern": "[Bb]ody|BODY",
+      "topMeshPattern": "[Bb]ody|BODY",
+      "outlineExcludePattern": "Eye|Mouth|Eyebrow|Halo|Frill|Ribbon|Veil|Ticket",
+      "morphSwitches": [
+        "Mouth_205",
+        "Mouth_305",
+        "Mouth_401",
+        "Mouth_402",
+        "Mouth_404",
+        "Mouth_407",
+        "Mouth_500",
+        "Mouth_502",
+        "Mouth_503",
+        "Mouth_506",
+        "Mouth_507",
+        "Mouth_602",
+        "Mouth_704",
+        "Mouth_707"
+      ],
+      "weaponMeshes": [
+        "CH0231_Weapon"
+      ],
+      "scaleSwitches": [
+        {
+          "mesh": "CH0231_Weapon",
+          "node": "Bip001_Weapon",
+          "threshold": 0.03
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "key": "daily",
+      "slot": "daily",
+      "label": "日常",
+      "strategyLabel": "纯日常",
+      "model": "ako-dress"
+    },
+    {
+      "key": "combat",
+      "slot": "combat",
+      "label": "执勤",
+      "strategyLabel": "执勤常驻",
+      "model": "ako-dress"
+    }
+  ],
+  "motions": {
+    "daily": {
+      "idle": "Cafe_Idle",
+      "working": "Cafe_Idle",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "callsign": "Cafe_Reaction",
+      "panic": "Cafe_Reaction",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Public01"
+      ],
+      "combo": [
+        "Victory_Start_Random",
+        "Victory_End_Random"
+      ],
+      "victory": [
+        "Victory_Start_Random",
+        "Victory_End_Random"
+      ],
+      "victoryLight": [
+        "Public01"
+      ],
+      "ambient": [
+        "Cafe_Reaction",
+        "Public01",
+        "Formation_Idle_Random"
+      ],
+      "activities": [
+        {
+          "id": "daily-0",
+          "clips": [
+            "Cafe_Reaction"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        },
+        {
+          "id": "daily-1",
+          "clips": [
+            "Public01"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        },
+        {
+          "id": "daily-2",
+          "clips": [
+            "Formation_Idle_Random"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Victory_Start_Random",
+            "Victory_End_Random"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ]
+    },
+    "combat": {
+      "idle": "Formation_Idle",
+      "working": "Normal_Idle",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Move_Ing",
+      "callsign": "Normal_Callsign",
+      "panic": "Vital_Panic",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Vital_Panic"
+      ],
+      "combo": [
+        "Normal_Attack_Start",
+        "Normal_Attack_Ing",
+        "Normal_Attack_Delay",
+        "Normal_Attack_End"
+      ],
+      "victory": [
+        "Victory_Start",
+        "Victory_End"
+      ],
+      "victoryLight": [
+        "Public01"
+      ],
+      "ambient": [
+        "Normal_Callsign",
+        "Public01",
+        "Normal_Reload"
+      ],
+      "activities": [
+        {
+          "id": "duty-0",
+          "clips": [
+            "Normal_Callsign"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        },
+        {
+          "id": "duty-1",
+          "clips": [
+            "Public01"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        },
+        {
+          "id": "duty-2",
+          "clips": [
+            "Normal_Reload"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Victory_Start_Random",
+            "Victory_End_Random"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ],
+      "moveEnd": "Move_End_Normal",
+      "reload": [
+        "Normal_Reload"
+      ],
+      "reloadRandom": [
+        "Normal_Reload_Random"
+      ],
+      "attack": [
+        "Normal_Attack_Start",
+        "Normal_Attack_Ing",
+        "Normal_Attack_End"
+      ]
+    }
+  },
+  "formRules": {
+    "defaultForm": "combat",
+    "matchers": [
+      {
+        "pattern": "^Cafe_",
+        "form": "daily"
+      }
+    ],
+    "stableFraming": [
+      "Cafe_Idle",
+      "Formation_Idle",
+      "Normal_Idle"
+    ],
+    "auxiliaryPattern": "Rootmotion|_Machine$|Take 001|^Mesh$",
+    "humanOutlierPattern": "^Exs|^Cutin$|^Vital_(Death|Retreat|Dying)|^Move_Jump",
+    "clipOverrides": {
+      "Cafe_Idle": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0231_Weapon"
+          ]
+        }
+      },
+      "Cafe_Walk": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0231_Weapon"
+          ]
+        }
+      },
+      "Formation_Pickup": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0231_Weapon"
+          ]
+        }
+      },
+      "Cafe_Reaction": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0231_Weapon"
+          ]
+        }
+      },
+      "Public01": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0231_Weapon"
+          ]
+        }
+      },
+      "Formation_Idle_Random": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0231_Weapon"
+          ]
+        }
+      },
+      "Victory_Start_Random": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0231_Weapon"
+          ]
+        }
+      },
+      "Victory_End_Random": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0231_Weapon"
+          ]
+        }
+      }
+    },
+    "labels": {
+      "Cafe_Walk": "漫步",
+      "Formation_Idle": "执勤待机",
+      "Normal_Callsign": "回应呼叫",
+      "Public01": "晚宴致意",
+      "Kneel_Idle": "蹲姿待机",
+      "Kneel_Reload": "蹲姿整理",
+      "Move_End_Kneel": "移动 · 蹲下",
+      "Move_End_Normal": "移动 · 站定",
+      "Formation_Pickup": "提起",
+      "Cafe_Reaction": "互动回应",
+      "Cafe_Idle": "待机",
+      "Exs": "EX · 晚宴序曲",
+      "Kneel_Attack_Delay": "蹲姿 · 间隔",
+      "Kneel_Attack_End": "蹲姿 · 结束",
+      "Kneel_Attack_Ing": "蹲姿 · 持续",
+      "Kneel_Attack_Start": "蹲姿 · 开始",
+      "Cutin": "演出 · 晚宴序曲"
+    }
+  },
+  "cinematics": {
+    "ex": {
+      "Exs": {
+        "code": "EX SKILL",
+        "title": "晚宴序曲",
+        "zoom": 0.92
+      },
+      "Cutin": {
+        "code": "EX CUT-IN",
+        "title": "晚宴序曲",
+        "zoom": 0.92
+      }
+    }
+  },
+  "props": [
+    {
+      "id": "tea-cart",
+      "label": "午后茶点车",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "tea-cart",
+      "characterClip": "Cafe_Reaction"
+    },
+    {
+      "id": "grand-piano",
+      "label": "暮光三角钢琴",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "piano",
+      "characterClip": "Victory_End_Random"
+    }
+  ]
+}

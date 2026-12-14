@@ -90,6 +90,6 @@ jobs:
           if [[ "$tag" == *-* ]]; then
             flags+=(--prerelease --latest=false)
           fi
-          notes="适用于 Apple Silicon Mac。下载 $zip 并解压。可用 shasum -a 256 -c $zip.sha256 校验下载。"
-          notes+=$'\n\n公开版不含角色模型和头像。首次启动请导入你有权使用的角色包。此构建采用本地临时签名，未经过 Apple 公证。'
+          notes="适用于 Apple Silicon Mac。下载 $zip 并解压，将 SCHALE Desk.app 拖入「应用程序」即可使用。可用 shasum -a 256 -c $zip.sha256 校验下载。"
+          notes+=$'\n\n内置 7 位学生角色（飞鸟马时、礼服日奈、橘光、圣园未花、泳装未花、天雨亚子、礼服亚子）与暮光三角钢琴 / 午后茶点车互动家具，开箱即用；也支持在设置中继续导入自定义 GLB 或角色包。此构建采用本地临时签名，未经过 Apple 公证。'
           gh release create "$tag" "$zip" "$zip.sha256" "${flags[@]}" --notes "$notes"

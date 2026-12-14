@@ -32,18 +32,7 @@ hooks.json
 strict-privacy
 __pycache__/
 
-# Keep runtime assets local. Only the two example manifests and dialogues are public.
-*.glb
-*.gltf
-*.fbx
-*.blend
-/characters/*
-!/characters/character.schema.json
-!/characters/toki/
-!/characters/hina-dress/
-/characters/*/*
-!/characters/*/character.json
-!/characters/*/dialogue.json
+# Local helper manifest and debug output
 /assets/manifest.json
 
 # Local review notes, profiling and screenshots from test runs

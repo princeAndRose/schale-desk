@@ -49,6 +49,7 @@ function findPackDir(id, userDir) {
   const candidates = [
     ...(userDir ? [path.join(userDir, id)] : []),
     path.join(ROOT, 'characters', id),
+    path.join(os.homedir(), 'Library', 'Application Support', 'SCHALE Desk', 'characters', id),
     path.join(os.homedir(), 'Library', 'Application Support', 'Toki Companion', 'characters', id),
   ];
   return candidates.find(dir => fs.existsSync(path.join(dir, 'character.json'))) || null;
@@ -259,6 +260,9 @@ async function main() {
   }
 
   const referenced = new Set();
+  for(const p of Array.isArray(manifest.props)?manifest.props:[]) {
+    if(p?.status==='ready' && p.characterClip)referenced.add(p.characterClip);
+  }
   collectStrings(manifest.formRules?.stableFraming, referenced);
   collectStrings(manifest.formRules?.largeFraming, referenced);
   for (const k of Object.keys(manifest.formRules?.clipOverrides || {})) referenced.add(k);

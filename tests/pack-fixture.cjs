@@ -10,7 +10,9 @@ const root=path.resolve(__dirname,'..');
 const ids=['toki','hina-dress'];
 const hasModels=id=>fs.existsSync(path.join(root,'characters',id,'models'));
 function packFixture() {
-  if(ids.every(hasModels))return root;
+  // Keep two-pack tests deterministic even in a checkout with other local students.
+  const packs=fs.readdirSync(path.join(root,'characters'),{withFileTypes:true}).filter(entry=>entry.isDirectory());
+  if(ids.every(hasModels) && packs.every(entry=>ids.includes(entry.name)))return root;
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'schale-manifests-'));
   after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
   for(const id of ids) {

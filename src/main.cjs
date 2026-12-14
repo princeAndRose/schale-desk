@@ -1,5 +1,5 @@
 'use strict';
-const {app,BrowserWindow,ipcMain,Menu,Tray,nativeImage,screen,shell,powerMonitor,globalShortcut,nativeTheme,clipboard,protocol}=require('electron');
+const {app,BrowserWindow,ipcMain,Menu,Tray,nativeImage,screen,shell,powerMonitor,globalShortcut,nativeTheme,clipboard,protocol,dialog}=require('electron');
 const fs=require('node:fs');
 const path=require('node:path');
 const {DEFAULTS,validSettings,SessionStore,STATES,effectiveFPS,facingYaw,normalizeEvent,stripRich,cleanString}=require('./state.cjs');
@@ -8,8 +8,10 @@ const {installHooks,hookStatus}=require('./hooks.cjs');
 const {antigravityStatus,installAntigravity}=require('./antigravity.cjs');
 const {TitleIndex,displayTitle,threadURL}=require('./titles.cjs');
 const {stackBounds,speechBounds,cutinBounds,agentForBundle,startForegroundMonitor,notificationAllowed}=require('./desktop.cjs');
-const {ID_RE,normalizeStrategy,loadCharacterRegistry,pickDailyCharacter,localDateKey}=require('./characters.cjs');
+const {ID_RE,normalizeStrategy,loadCharacterRegistry,resolveDuty,dutyPatch,localDateKey}=require('./characters.cjs');
 const {profileFor,ambientDelay,AttentionQueue}=require('./rhythm.js');
+const Furniture=require('./furniture.js');
+const {installStudents}=require('./students.cjs');
 const {timePeriod,idlePhase,LifeStore,pickActivity,pickWanderTarget}=require('./life.cjs');
 
 protocol.registerSchemesAsPrivileged([{
@@ -52,6 +54,7 @@ if(process.env.TOKI_TEST==='1' && ['single','rotate','dual'].includes(process.en
 let registry=loadCharacterRegistry(root,dataDir,extraCharacterRoots);
 let registryVersion=1;
 let currentDateKey=localDateKey();
+if(settings.dutyOverride?.date!==currentDateKey)settings.dutyOverride=null;
 let lastResolvedPrimary='';
 
 const seats={primary:null,secondary:null};
@@ -85,13 +88,7 @@ const allWindows=()=>[panel,...allPetWindows(),...allOverlayWindows()].filter(w=
 const primarySeat=()=>seats.primary;
 
 function resolvedSeatCharacters() {
-  const available=registry.list.map(p=>p.meta.id);
-  const primary=settings.dutyMode==='rotate'
-    ? pickDailyCharacter(available,settings.dutyPool,currentDateKey)
-    : (registry.has(settings.activeCharacter)?settings.activeCharacter:available[0] || 'toki');
-  let secondary=registry.has(settings.secondaryCharacter)?settings.secondaryCharacter:null;
-  if(!secondary)secondary=available.find(id=>id!==primary) || primary;
-  return {primary,secondary};
+  return resolveDuty(registry.summaries.map(c=>c.id),settings,currentDateKey);
 }
 function seatPack(slot) {
   const resolved=resolvedSeatCharacters();
@@ -510,6 +507,10 @@ function broadcast(force=false) {
   const nextDate=localDateKey();
   if(nextDate!==currentDateKey) {
     currentDateKey=nextDate;
+    if(settings.dutyOverride && settings.dutyOverride.date!==nextDate) {
+      settings.dutyOverride=null;
+      saveSettings();
+    }
     life.recordDay();
     if(settings.dutyMode==='rotate')force=true;
   }
@@ -956,20 +957,38 @@ function petMenuTemplate(seat=seats.primary) {
   ];
   const charField=slot==='secondary'?'secondaryCharacter':'activeCharacter';
   const currentCharId=pack?.meta?.id;
+  const furniture=Furniture.choice(pack,settings);
+  const setFurniture=change=>applySettings({furniture:{[currentCharId]:{...furniture,...change}}});
   return [
     {label:'打开 Agent',click:()=>{openPrimaryAgent(seat).catch(err=>showSpeech(seat,err.message,3600,'error'));}},
     {label:'打开舞台面板',click:()=>openPanel('overview')},
-    {label:'切换角色',submenu:[
+    {label:slot==='primary' && settings.dutyMode==='rotate'?'切换今日值班':'切换角色',submenu:[
       ...registry.summaries.map(c=>({
         label:c.displayName,type:'radio',checked:c.id===currentCharId,
-        click:()=>applySettings(slot==='primary' && settings.dutyMode==='rotate'?{dutyMode:'single',activeCharacter:c.id}:{[charField]:c.id}),
+        click:()=>applySettings({[charField]:c.id}),
       })),
       {type:'separator'},
+      ...(slot==='primary' && settings.dutyMode==='rotate'?[{
+        label:'恢复今日排班',enabled:resolvedSeatCharacters().substituted,click:()=>applySettings({dutyOverride:null}),
+      }]:[]),
       {label:'重新扫描角色包',click:reloadCharacters},
     ]},
     {label:'值班模式',submenu:[['single','单人固定'],['rotate','每日轮换'],['dual','双席并行']].map(([dutyMode,label])=>({
       label,type:'radio',checked:settings.dutyMode===dutyMode,click:()=>applySettings({dutyMode})}))},
     {label:'隐藏桌宠',click:()=>setPetVisible(false)},
+    ...(furniture.prop?[{label:'家具',submenu:[
+      {label:'打开家具面板',click:()=>openPanel('furniture')},
+      {label:'互动一次',enabled:furniture.scope!=='stage' && !seat?.walk && !seat?.drag &&
+        !Furniture.interactionBlock(pack,settings,furniture,snapshotForSeat(slot).state) &&
+        !(slot==='primary'&&(manual || demonstration)),
+        click:()=>send(seat?.pet,{type:'furniture'})},
+      {type:'separator'},
+      ...Object.entries(Furniture.displays).map(([display,label])=>({label,type:'radio',checked:display===furniture.display,
+        click:()=>setFurniture({display})})),
+      {type:'separator'},
+      ...Furniture.props(pack).map(p=>({label:p.label,type:'radio',checked:p.id===furniture.id,
+        click:()=>setFurniture({id:p.id})})),
+    ]}]:[]),
     {label:'形态策略',submenu:strategyItems.map(([formStrategy,label])=>({
       label,type:'radio',checked:currentStrategy===formStrategy,click:()=>applySettings({formStrategy})}))},
     {label:'朝向',submenu:[['center','自动朝向屏幕中央'],['left','朝左'],['right','朝右'],['manual','自定义角度']].map(([facing,label])=>({
@@ -995,7 +1014,8 @@ function applyFullscreenPolicy() {
 }
 function applySettings(patch) {
   const old=settings;
-  const clean=validSettings(patch);
+  const clean=dutyPatch(registry.summaries.map(c=>c.id),old,validSettings(patch));
+  if(clean.furniture)clean.furniture={...old.furniture,...clean.furniture};
   settings={...settings,...clean};
   if(patch?.residentForm && !patch.formStrategy)settings.formStrategy=settings.residentForm;
   if(old.dutyMode!=='dual' && settings.dutyMode==='dual' && !clean.primaryAgent && settings.primaryAgent==='all') {
@@ -1341,8 +1361,11 @@ ipcMain.handle('toki:command',async(event,command)=>{
       manual=null;preview=null;
       demonstration={state:command.state,until:Date.now()+18000};broadcast();break;
     case 'clear-session':store.clear(command.agent,command.sessionId);demonstration=null;broadcast();break;
+    case 'furniture':
+      if(event.sender!==panel?.webContents || !seat || seat.drag || seat.walk || manual || demonstration)throw new Error('请等待桌宠回到待机');
+      send(seat.pet,{type:'furniture'});break;
     case 'react':emitSeat(seat,{type:'react'});break;
-    case 'panel':openPanel(['overview','motion','settings'].includes(command.tab)?command.tab:'overview');break;
+    case 'panel':openPanel(['overview','motion','furniture','settings'].includes(command.tab)?command.tab:'overview');break;
     case 'show':setPetVisible(true);break;
     case 'hide':setPetVisible(false);break;
     case 'toggle-visible':togglePet();break;
@@ -1433,6 +1456,26 @@ ipcMain.handle('toki:command',async(event,command)=>{
     }
     case 'reload-characters':
       reloadCharacters();break;
+    case 'import-students': {
+      if(event.sender!==panel?.webContents)throw new Error('只能从角色面板导入');
+      const selected=await dialog.showOpenDialog(panel,{
+        title:'导入橘光、未花或亚子',buttonLabel:'导入本机角色',
+        message:'支持 Hikari.glb、Mika.glb、Mika (Swimsuit).glb、Ako.glb 和 Ako (Dress).glb。请选用有权使用的本机文件，已有角色包会保留。',
+        properties:['openFile','multiSelections'],filters:[{name:'Binary glTF',extensions:['glb']}],
+      });
+      if(selected.canceled || !selected.filePaths.length)return null;
+      const result=await installStudents(selected.filePaths,userCharactersDir,registry.summaries.map(c=>c.id));
+      if(result.added.length) {
+        // The first successful import replaces the welcome page. Deliver any
+        // partial failures to the new page after it has subscribed.
+        if(!registry.list.length && panel && !panel.isDestroyed()) {
+          const target=panel;
+          target.webContents.once('did-finish-load',()=>send(target,{type:'student-import',result}));
+        }
+        reloadCharacters();
+      }
+      return result;
+    }
     case 'open-characters-dir':
       fs.mkdirSync(userCharactersDir,{recursive:true});
       if(process.env.TOKI_TEST!=='1')await shell.openPath(userCharactersDir);

@@ -2,6 +2,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {LIMITS:BEHAVIOR_LIMITS}=require('./rhythm.js');
+const Furniture=require('./furniture.js');
+const {readGlb}=require('./glb.cjs');
 
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,47}$/;
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
@@ -203,16 +205,16 @@ function validateCharacterPack(manifest, { packDir = null, dialogue = null } = {
     }
   }
 
-  if (manifest.props !== undefined) {
-    if (!Array.isArray(manifest.props)) errors.push('props must be an array');
-    else for (const prop of manifest.props) {
-      if (!isObj(prop) || typeof prop.id !== 'string' || typeof prop.label !== 'string' || !['idle-long', 'night', 'focus'].includes(prop.mode)) {
-        errors.push('each prop slot requires id, label, and valid mode');
-      } else if (prop.status === 'ready' && packDir) {
-        const file = resolveInside(packDir, prop.file);
-        if (!file || !fs.existsSync(file)) errors.push(`ready prop ${prop.id} file missing: ${prop.file}`);
-      }
-    }
+  const propErrors=Furniture.validate(manifest.props);
+  errors.push(...propErrors);
+  if (!propErrors.length && packDir) for (const prop of Furniture.props(manifest)) {
+    if (!prop.file) continue;
+    const file=resolveInside(packDir,prop.file);
+    try {
+      if (!file || !fs.realpathSync(file).startsWith(fs.realpathSync(packDir)+path.sep)) throw new Error('invalid path');
+      const doc=readGlb(file);
+      if (prop.propClip && !doc.animations?.some(clip=>clip.name===prop.propClip)) throw new Error('missing clip '+prop.propClip);
+    } catch (e) { errors.push('prop '+prop.id+': '+e.message); }
   }
 
   if (manifest.behavior !== undefined) {
@@ -289,7 +291,7 @@ function summarizePack(pack) {
     avatarUrl: pack.avatarUrl || null,
     theme: pack.theme,
     forms: pack.forms.map(f => ({ key: f.key, slot: f.slot, label: f.label, strategyLabel: f.strategyLabel })),
-    propCount: (pack.props || []).length,
+    propCount: Furniture.props(pack).length,
   };
 }
 
@@ -325,6 +327,18 @@ function loadCharacterRegistry(rootDir, userDataDir, extraUserDirs = []) {
       }
       if (!loaded) continue;
       if (loaded.error) { errors.push(loaded.error); continue; }
+      // Upgrade v2 example slots in memory. Never rewrite existing user packs.
+      const oldSlots=loaded.pack.props || [];
+      if (!builtin && ((loaded.id==='toki' && !oldSlots.length) ||
+          (loaded.id==='hina-dress' && oldSlots.length===1 && oldSlots[0].id==='grand-piano' && oldSlots[0].status==='reserved'))) {
+        const example=path.join(rootDir,'characters',loaded.id,'character.json');
+        if(fs.existsSync(example)) {
+          try {
+            const defaults=JSON.parse(fs.readFileSync(example,'utf8')).props;
+            if(!Furniture.validate(defaults).length)loaded.pack.props=defaults?.filter(p=>p.builtin) || [];
+          } catch { /* Missing or invalid example data never disables the user pack. */ }
+        }
+      }
       dirs.set(loaded.id, loaded.dir);
       packs.set(loaded.id, loaded.pack);
     }
@@ -371,9 +385,44 @@ function pickDailyCharacter(availableIds, dutyPool = [], date = new Date()) {
   if (!candidates.length) return null;
   if (candidates.length === 1) return candidates[0];
   const key = typeof date === 'string' ? date : localDateKey(date);
-  let hash = 0;
-  for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-  return candidates[hash % candidates.length];
+  // Convert the local calendar date to a day number, independent of DST.
+  // A date-string hash could repeat or skip a turn at a month boundary.
+  const day = Date.parse(key + 'T00:00:00Z') / 86400000;
+  if (!Number.isInteger(day)) return candidates[0];
+  return candidates[((day % candidates.length) + candidates.length) % candidates.length];
+}
+
+function resolveDuty(available,settings,date=localDateKey()) {
+  const rotating=settings.dutyMode==='rotate';
+  const scheduled=rotating?pickDailyCharacter(available,settings.dutyPool,date):null;
+  const today=settings.dutyOverride;
+  const override=rotating && today?.date===date && available.includes(today.id)?today.id:null;
+  const fixed=available.includes(settings.activeCharacter)?settings.activeCharacter:available[0];
+  const primary=override || scheduled || fixed || 'toki';
+  const secondary=available.includes(settings.secondaryCharacter)?settings.secondaryCharacter:
+    available.find(id=>id!==primary) || primary;
+  return {primary,secondary,scheduled,substituted:!!override && override!==scheduled};
+}
+
+// Both the roster and the native menu select a primary through this path.
+// A daily substitution never overwrites the fixed seat or the rotation pool.
+function dutyPatch(available,settings,patch,date=localDateKey()) {
+  const next={...patch};
+  const mode=next.dutyMode || settings.dutyMode;
+  // Only a validated selection may set the date. The UI can request a reset.
+  if(next.dutyOverride)delete next.dutyOverride;
+  if(next.dutyPool || mode!=='rotate' || (settings.dutyOverride && settings.dutyOverride.date!==date)) {
+    next.dutyOverride=null;
+  }
+  if(mode==='rotate' && next.activeCharacter) {
+    const id=next.activeCharacter;
+    delete next.activeCharacter;
+    if(available.includes(id)) {
+      const scheduled=pickDailyCharacter(available,next.dutyPool || settings.dutyPool,date);
+      next.dutyOverride=id===scheduled?null:{id,date};
+    }
+  }
+  return next;
 }
 
 module.exports = {
@@ -387,5 +436,7 @@ module.exports = {
   loadCharacterRegistry,
   summarizePack,
   pickDailyCharacter,
+  resolveDuty,
+  dutyPatch,
   localDateKey,
 };

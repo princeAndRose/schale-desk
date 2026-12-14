@@ -1,4 +1,5 @@
 'use strict';
+const Furniture=require('./furniture.js');
 
 const STATES = new Set(['idle', 'working', 'waiting', 'completed', 'error', 'closed']);
 const KINDS = new Set(['turn_start', 'tool_start', 'tool_end', 'tool_error', 'compact', 'waiting', 'completed', 'error', 'idle']);
@@ -18,7 +19,8 @@ const DEFAULTS = Object.freeze({
   formStrategy:'smart', preset:'bright', theme:'system', strictPrivacy:false,
   gaze:true, contactShadow:true, exCutin:true, notificationMode:'background', trayPinned:false,
   doubleClickAgent:'auto', favorites:[], onboardingSeen:false,
-  activeCharacter:'toki', dutyMode:'single', dutyPool:['toki','hina-dress'],
+  activeCharacter:'toki', dutyMode:'single', dutyPool:[], dutyOverride:null,
+  furniture:{},
   secondaryCharacter:'hina-dress', primaryAgent:'all', secondaryAgent:'antigravity',
 });
 
@@ -190,6 +192,7 @@ class SessionStore {
 
 function validSettings(patch) {
   const result={};
+  if (patch?.furniture) result.furniture=Furniture.sanitize(patch.furniture);
   for (const key of ['autonomous','reducedMotion','stage','bubble','alwaysOnTop','paused',
     'startQuiet','hideInFullscreen','batterySaver','randomVariants','mechaEasterEggs',
     'strictPrivacy','gaze','contactShadow','exCutin','trayPinned','onboardingSeen']) {
@@ -210,9 +213,16 @@ function validSettings(patch) {
   const charId=/^[a-z0-9][a-z0-9-]{0,47}$/;
   if (typeof patch?.activeCharacter==='string' && charId.test(patch.activeCharacter)) result.activeCharacter=patch.activeCharacter;
   if (typeof patch?.secondaryCharacter==='string' && charId.test(patch.secondaryCharacter)) result.secondaryCharacter=patch.secondaryCharacter;
+  const today=patch?.dutyOverride;
+  if (today===null) result.dutyOverride=null;
+  else if (typeof today?.id==='string' && charId.test(today.id) &&
+           typeof today.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(today.date)) {
+    result.dutyOverride={id:today.id,date:today.date};
+  }
   if (Array.isArray(patch?.dutyPool)) {
     const pool=[...new Set(patch.dutyPool.filter(x=>typeof x==='string' && charId.test(x)))].slice(0,32);
-    if (pool.length) result.dutyPool=pool;
+    // An explicitly empty array is the all-students pool, including future imports.
+    if (pool.length || !patch.dutyPool.length) result.dutyPool=pool;
   }
   if (Array.isArray(patch?.favorites)) result.favorites=[...new Set(patch.favorites.filter(x=>typeof x==='string' && /^[a-z0-9_-]{1,24}:\d{1,3}$/.test(x)))].slice(0,64);
   return result;

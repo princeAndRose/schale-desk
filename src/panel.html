@@ -145,6 +145,7 @@
       <nav class="tabs" role="tablist" aria-label="控制分类">
         <button id="tab-overview" type="button" role="tab" aria-controls="overview-pane" aria-selected="true">总览</button>
         <button id="tab-motion" type="button" role="tab" aria-controls="motion-pane" aria-selected="false" tabindex="-1">动作</button>
+        <button id="tab-furniture" type="button" role="tab" aria-controls="furniture-pane" aria-selected="false" tabindex="-1">家具</button>
         <button id="tab-settings" type="button" role="tab" aria-controls="settings-pane" aria-selected="false" tabindex="-1">设置</button>
       </nav>
 
@@ -237,7 +238,32 @@
         </div>
       </div>
 
-      <!-- Tab 3: Settings -->
+      <div id="furniture-pane" class="pane scroll-pane" role="tabpanel" aria-labelledby="tab-furniture" hidden>
+        <section class="group">
+          <h2 id="furniture-title">家具</h2>
+          <div id="furniture-list" aria-label="选择家具"></div>
+          <p class="hint-line" id="furniture-empty" hidden>这个角色包还没有可用家具。可在角色包的 props 中添加。</p>
+        </section>
+        <section class="group" id="furniture-options">
+          <h2>摆放方式</h2>
+          <div id="furniture-display" class="segmented" aria-label="家具显示方式">
+            <button type="button" data-display="auto">空闲偶遇</button>
+            <button type="button" data-display="pinned">常驻</button>
+            <button type="button" data-display="off">关闭</button>
+          </div>
+          <p class="hint-line" id="furniture-hint"></p>
+          <label class="row-field"><span>显示位置</span><select id="furniture-scope">
+            <option value="both">桌面和舞台</option><option value="desktop">仅桌面</option><option value="stage">仅舞台</option>
+          </select></label>
+          <label class="row-field"><span>摆放方向</span><select id="furniture-side">
+            <option value="right">角色右侧</option><option value="left">角色左侧</option>
+          </select></label>
+          <p class="hint-line" id="furniture-feedback" role="status"></p>
+          <button type="button" class="pill-btn soft" id="furniture-desktop">在桌面互动一次</button>
+        </section>
+      </div>
+
+      <!-- Settings -->
       <div id="settings-pane" class="pane scroll-pane" role="tabpanel" aria-labelledby="tab-settings" hidden>
         <section class="group" id="connection-settings"><h2>Agent 联动</h2>
         <div class="agent-grid">
@@ -284,6 +310,10 @@
 
         </section>
         <section class="group"><h2>角色与值班</h2>
+        <div class="quick-card">
+          <button type="button" class="pill-btn soft" id="import-students">从本机导入 GLB</button>
+          <p class="hint-line">支持橘光、未花、泳装未花、亚子和礼服亚子，可多选。</p>
+        </div>
         <!-- Duty mode segmented selector -->
         <div class="block">
           <div class="block-head">
@@ -296,8 +326,15 @@
             <button type="button" role="radio" data-duty="dual" aria-checked="false">双席并行</button>
           </div>
           <div id="duty-pool-row" class="sub-card" hidden>
-            <span class="sub-label">每日轮换池</span>
+            <div class="duty-row">
+              <span>每日轮换池</span>
+              <button type="button" class="link-btn" id="duty-all" title="使用全部角色，今后新导入的角色也会自动加入">全员轮换</button>
+            </div>
             <div id="duty-pool" class="pool-checks"></div>
+            <div class="duty-row">
+              <span id="duty-today" aria-live="polite"></span>
+              <button type="button" class="link-btn" id="duty-restore" hidden>恢复今日排班</button>
+            </div>
           </div>
           <div id="dual-config-row" class="sub-card dual-grid" hidden>
             <label class="row-field"><span>副席角色</span><select id="secondaryCharacter" aria-label="副席角色"></select></label>
@@ -394,6 +431,8 @@
   <script src="rhythm.js"></script><script src="choreography.js"></script>
   <script src="toon.js"></script>
   <script src="gaze.js"></script>
+  <script src="furniture.js"></script>
+  <script src="furniture-view.js"></script>
   <script src="renderer.js"></script>
   <script src="panel.js"></script>
 </body>

@@ -9,6 +9,14 @@ function update(status,scanned=false) {
   }
 }
 function showError(error) { feedback.textContent=error.message; }
+document.getElementById('import-students').addEventListener('click',async e=>{
+  const button=e.currentTarget;button.disabled=true;
+  try {
+    const result=await window.toki.command({type:'import-students'});
+    if(result)feedback.textContent=result.errors.join('\n');
+  }catch(error){showError(error);}
+  finally{button.disabled=false;}
+});
 document.getElementById('open-chars-dir').addEventListener('click',()=>{
   window.toki.command({type:'open-characters-dir'}).catch(showError);
 });

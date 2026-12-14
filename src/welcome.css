@@ -10,7 +10,8 @@ p {margin:9px 0; line-height:1.8}
 .hint {color:var(--muted); font-size:14px}
 .actions {display:flex; justify-content:center; gap:12px; margin:26px 0 18px}
 button {padding:12px 22px; border:1px solid var(--border); background:var(--raised); color:var(--ink); border-radius:12px; font-weight:700; box-shadow:var(--shadow)}
-button:first-child {background:#ffe042; color:#20384b; border-color:#eace30}
+.import {margin:18px 0 24px;padding:18px 14px 7px;background:var(--surface);border:1px solid var(--border);border-radius:18px}
+#import-students {background:#ffe042; color:#20384b; border-color:#eace30}
 button:hover {transform:translateY(-1px)}
 button:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
 #feedback {font-size:14px; color:var(--muted); min-height:42px; max-height:110px; overflow:auto; overflow-wrap:anywhere; white-space:pre-line}

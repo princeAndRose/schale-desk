@@ -12,7 +12,13 @@
     <img src="../assets/app-icon.png" alt="" width="72" height="72">
     <div class="brand">SCHALE DESK</div>
     <h1>添加第一位角色</h1>
-    <p>公开版不含角色模型。把有权使用的完整角色包文件夹放入角色目录，然后刷新即可上桌。</p>
+    <p>公开版不含模型。选择你有权使用的本机模型，可一次导入多位角色。</p>
+    <div class="import">
+      <button type="button" id="import-students">从本机导入 GLB</button>
+      <p class="hint">橘光 · Hikari.glb　 未花 · Mika.glb　 亚子 · Ako.glb</p>
+      <p class="hint">泳装未花 · Mika (Swimsuit).glb　 礼服亚子 · Ako (Dress).glb</p>
+    </div>
+    <p>已有完整角色包？放入角色目录后，点击刷新。</p>
     <p class="hint">每个角色文件夹应包含 <code>character.json</code>、<code>dialogue.json</code> 和配置中指定的 <code>.glb</code> 模型。</p>
     <div class="actions">
       <button id="open-chars-dir" type="button">打开角色目录</button>

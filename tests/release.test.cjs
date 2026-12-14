@@ -15,20 +15,28 @@ test('release version and ZIP name come from the pushed tag', () => {
   }
 });
 
-test('public bundle requires the onboarding flow and rejects private assets, reports and settings', () => {
+test('public bundle requires built-in student packs and rejects private reports and settings', () => {
+  const packs = ['toki', 'hina-dress', 'ako', 'ako-dress', 'hikari', 'mika', 'mika-swimsuit'];
   const files = [
     'LICENSE', 'package.json', 'THIRD_PARTY.md', 'scripts/hook-relay.py',
     'assets/foreground-monitor', 'assets/tray.png', 'src/main.cjs', 'src/panel.html', 'src/pet.html',
+    'src/glb.cjs', 'src/students.cjs', 'src/furniture.js', 'src/furniture-view.js',
     'src/welcome.html', 'src/welcome.js', 'src/welcome.css', 'characters/character.schema.json',
-    'characters/toki/character.json', 'characters/hina-dress/dialogue.json',
+    ...packs.flatMap(id => [
+      `characters/${id}/character.json`,
+      `characters/${id}/dialogue.json`,
+      `characters/${id}/assets/avatar.png`,
+      `characters/${id}/models/${id}.glb`,
+    ]),
+    'characters/toki/models/toki-cafe.glb',
     'node_modules/babylonjs/babylon.js', 'node_modules/babylonjs-loaders/babylonjs.loaders.js',
   ];
   checkPublicFiles(files);
   assert.throws(() => checkPublicFiles(files.filter(file => file !== 'src/welcome.js')), /Missing/);
+  assert.throws(() => checkPublicFiles(files.filter(file => file !== 'characters/mika/models/mika.glb')), /Missing model GLB/);
   for (const file of [
-    'characters/toki/models/toki.glb', 'characters/hina-dress/assets/avatar.png',
     'characters/extra/character.json', 'assets/manifest.json', 'src/settings.json',
-    'hooks.json', '.env', 'tests/package-audit.json', 'private/before.bundle',
+    'life.json', 'hooks.json', '.env', 'tests/package-audit.json', 'private/before.bundle',
   ]) {
     assert.throws(() => checkPublicFiles([...files, file]), /Unexpected/);
   }

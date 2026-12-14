@@ -284,15 +284,17 @@
   "props": [
     {
       "id": "grand-piano",
-      "label": "大三角钢琴",
-      "status": "reserved",
+      "label": "暮光三角钢琴",
+      "status": "ready",
+      "builtin": "piano",
+      "side": "left",
       "mode": "idle-long",
       "file": null,
-      "anchorOffset": [0, 0, 0.35],
-      "characterClip": null,
+      "characterClip": "Public01",
       "propClip": null,
       "scale": 1
-    }
+    },
+    { "id": "tea-cart", "label": "午后茶点车", "status": "ready", "mode": "idle-long", "builtin": "tea-cart", "characterClip": "Cafe_Reaction" }
   ],
   "attribution": {
     "source": "lihaohong6/BlueArchiveModels — Hina (Dress).glb",

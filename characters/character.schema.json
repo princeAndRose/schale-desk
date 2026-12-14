@@ -237,20 +237,23 @@
     },
     "props": {
       "type": "array",
-      "description": "Reserved Phase 3 interactive cafe furniture/prop slots.",
+      "description": "Interactive furniture. A ready item uses either a built-in design or a local, self-contained GLB. Distances are in standing character heights.",
+      "maxItems": 32,
       "items": {
         "type": "object",
         "required": ["id", "label", "mode"],
         "properties": {
-          "id": { "type": "string" },
-          "label": { "type": "string" },
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,47}$" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 48 },
+          "builtin": { "enum": ["piano", "tea-cart"] },
+          "side": { "enum": ["left", "right"] },
           "status": { "type": "string", "enum": ["reserved", "ready"] },
           "mode": { "type": "string", "enum": ["idle-long", "night", "focus"] },
           "file": { "type": ["string", "null"] },
           "anchorOffset": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
           "characterClip": { "type": ["string", "null"] },
           "propClip": { "type": ["string", "null"] },
-          "scale": { "type": "number" }
+          "scale": { "type": "number", "minimum": 0.1, "maximum": 3 }
         }
       }
     },

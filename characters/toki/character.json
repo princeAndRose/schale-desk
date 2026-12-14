@@ -237,5 +237,8 @@
       "Exs02": { "code": "EX SKILL", "title": "阿比·埃舒，全弹展开", "zoom": 0.87 }
     }
   },
-  "props": []
+  "props": [
+    { "id": "tea-cart", "label": "午后茶点车", "status": "ready", "mode": "idle-long", "builtin": "tea-cart", "characterClip": "Cafe_Reaction" },
+    { "id": "grand-piano", "label": "暮光三角钢琴", "status": "ready", "mode": "idle-long", "builtin": "piano", "characterClip": "Cafe_Reaction" }
+  ]
 }

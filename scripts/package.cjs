@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const {packager}=require('@electron/packager');
 const root=path.resolve(__dirname,'..');
 const pkg=require('../package.json');
-async function packageApp({localPacks=false,version=pkg.version,outDir}={}) {
+async function packageApp({localPacks=true,version=pkg.version,outDir}={}) {
   if(process.platform==='darwin') {
     const helper=path.join(root,'assets','foreground-monitor');
     execFileSync('/usr/bin/xcrun',['swiftc',path.join(root,'scripts','foreground.swift'),'-O','-framework','AppKit','-o',helper]);
@@ -13,14 +13,19 @@ async function packageApp({localPacks=false,version=pkg.version,outDir}={}) {
   }
   const stage=fs.mkdtempSync(path.join(os.tmpdir(),'toki-package-'));
   try {
-    // Never ship ignored character files just because this checkout has private packs.
+    // Ship built-in character packs (configs, models, avatars) while excluding dotfiles, symlinks and local debug artifacts.
     for(const name of ['src','assets','scripts','characters']) {
       fs.cpSync(path.join(root,name),path.join(stage,name),{recursive:true,filter:file=>{
         const rel=path.relative(root,file).split(path.sep).join('/');
         if(path.basename(file).startsWith('.') || fs.lstatSync(file).isSymbolicLink())return false;
         if(!rel.includes('/'))return true;
-        if(name==='characters')return localPacks || rel==='characters/character.schema.json' ||
-          /^characters\/(toki|hina-dress)(\/(character|dialogue)\.json)?$/.test(rel);
+        if(name==='characters') {
+          if(rel==='characters/character.schema.json')return true;
+          if(localPacks) {
+            return /^characters\/[a-z0-9][a-z0-9-]{0,47}(\/(character|dialogue)\.json|\/models(\/[\w .()-]+\.glb)?|\/assets(\/avatar\.png)?|\/props(\/[\w .()-]+\.glb)?)?$/.test(rel);
+          }
+          return /^characters\/(toki|hina-dress)(\/(character|dialogue)\.json)?$/.test(rel);
+        }
         if(name==='assets')return /^assets\/(app-icon\.(svg|png)|app\.icns|tray\.png|foreground-monitor)$/.test(rel);
         if(name==='scripts')return rel==='scripts/hook-relay.py';
         return /^src\/[\w-]+\.(cjs|js|html|css)$/.test(rel);
@@ -34,7 +39,7 @@ async function packageApp({localPacks=false,version=pkg.version,outDir}={}) {
       for(const extra of ['license.md','LICENSE','package.json'])if(fs.existsSync(path.join(root,'node_modules',name,extra)))fs.copyFileSync(path.join(root,'node_modules',name,extra),path.join(target,extra));
     }
     for(const name of ['THIRD_PARTY.md','LICENSE','README.md'])fs.copyFileSync(path.join(root,name),path.join(stage,name));
-    const output=await packager({dir:stage,out:outDir || path.resolve(root,'..',localPacks?'macOS-local':'macOS'),
+    const output=await packager({dir:stage,out:outDir || path.resolve(root,'..','macOS'),
       name:'SCHALE Desk',platform:'darwin',arch:'arm64',electronVersion:pkg.devDependencies.electron,
       appBundleId:'local.schale.desk',appCategoryType:'public.app-category.entertainment',
       icon:path.join(root,'assets','app.icns'),asar:{unpack:'**/assets/foreground-monitor'},prune:false,overwrite:true,
@@ -52,7 +57,7 @@ async function packageApp({localPacks=false,version=pkg.version,outDir}={}) {
 module.exports={packageApp};
 if(require.main===module) {
   const outDir=process.env.SCHALE_PACKAGE_OUT?path.resolve(process.env.SCHALE_PACKAGE_OUT):undefined;
-  packageApp({localPacks:process.argv.includes('--local-packs'),outDir})
+  packageApp({localPacks:!process.argv.includes('--no-packs'),outDir})
     .then(output=>console.log(output.join('\n')))
     .catch(error=>{console.error(error);process.exitCode=1;});
 }

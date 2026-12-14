@@ -17,21 +17,33 @@ function releaseInfo(tag) {
   return { version, archive: 'SCHALE-Desk-' + tag + '-macOS-arm64.zip' };
 }
 
+const BUILTIN_PACKS = ['toki', 'hina-dress', 'ako', 'ako-dress', 'hikari', 'mika', 'mika-swimsuit'];
+
 // Independent of the packager filter. Verify what customers will actually unzip.
 function checkPublicFiles(files) {
   const required = [
     'package.json', 'LICENSE', 'THIRD_PARTY.md', 'scripts/hook-relay.py',
     'src/main.cjs', 'src/welcome.html', 'src/welcome.js', 'src/welcome.css',
+    'src/glb.cjs', 'src/students.cjs', 'src/furniture.js', 'src/furniture-view.js',
     'src/panel.html', 'src/pet.html', 'assets/foreground-monitor', 'assets/tray.png',
     'characters/character.schema.json',
     'node_modules/babylonjs/babylon.js', 'node_modules/babylonjs-loaders/babylonjs.loaders.js',
+    ...BUILTIN_PACKS.flatMap(id => [
+      `characters/${id}/character.json`,
+      `characters/${id}/dialogue.json`,
+      `characters/${id}/assets/avatar.png`,
+    ]),
   ];
   for (const file of required) assert(files.includes(file), 'Missing public file: ' + file);
+  for (const id of BUILTIN_PACKS) {
+    assert(files.some(f => f.startsWith(`characters/${id}/models/`) && f.endsWith('.glb')), 'Missing model GLB for built-in pack: ' + id);
+  }
+  const packRe = new RegExp(`^characters\\/(?:${BUILTIN_PACKS.join('|')})\\/(?:(?:character|dialogue)\\.json|assets\\/avatar\\.png|(?:models|props)\\/[\\w .()-]+\\.glb)$`);
   for (const file of files) {
     if (required.includes(file) || file === 'README.md' ||
         /^src\/[\w-]+\.(?:cjs|css|html|js)$/.test(file) ||
         /^assets\/(?:app\.icns|app-icon\.(?:png|svg))$/.test(file) ||
-        /^characters\/(?:toki|hina-dress)\/(?:character|dialogue)\.json$/.test(file) ||
+        packRe.test(file) ||
         /^node_modules\/babylonjs(?:-loaders)?\/(?:license\.md|LICENSE|package\.json)$/.test(file)) continue;
     throw new Error('Unexpected file in public app: ' + file);
   }
@@ -68,7 +80,7 @@ async function buildRelease(tag) {
   const output = path.resolve(process.env.SCHALE_RELEASE_OUT || path.join(__dirname, '..', 'dist'));
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'schale-release-'));
   try {
-    const [dir] = await packageApp({ outDir: path.join(temp, 'build'), version, localPacks: false });
+    const [dir] = await packageApp({ outDir: path.join(temp, 'build'), version, localPacks: true });
     const app = pkg.productName + '.app';
     const zip = path.join(temp, archive);
     const extracted = path.join(temp, 'verify');

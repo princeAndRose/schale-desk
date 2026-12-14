@@ -57,7 +57,8 @@ test('built-in toki and hina-dress character packs load cleanly without errors',
   assert.equal(hina.models[0].rootUrl, 'toki-char://hina-dress/models/');
   assert.equal(hina.models[0].fileName, 'hina-dress.glb');
   assert.equal(hina.props?.[0]?.id, 'grand-piano');
-  assert.equal(hina.props?.[0]?.status, 'reserved');
+  assert.equal(hina.props?.[0]?.status, 'ready');
+  assert.equal(hina.props?.[0]?.builtin, 'piano');
   assert.equal(hina.props?.[0]?.file, null);
 
   for (const pack of [toki, hina]) {

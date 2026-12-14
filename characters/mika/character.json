@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "mika",
+    "name": "圣园未花",
+    "displayName": "圣园未花",
+    "nativeName": "聖園 ミカ",
+    "code": "CH0069",
+    "badge": "MIKA",
+    "school": "三一",
+    "club": "茶话会",
+    "companionNote": "给老师留了靠窗的位置，茶也刚刚好",
+    "bubbleStyle": "cloud",
+    "dialogueFile": "dialogue.json",
+    "avatar": "assets/avatar.png",
+    "avatarClip": "Cafe_Idle",
+    "avatarHeight": 0.84,
+    "avatarLift": 0.161,
+    "avatarYaw": 3,
+    "avatarFraction": 0.25
+  },
+  "theme": {
+    "stagePreset": "pastel",
+    "accent": "#bf5083",
+    "accentBright": "#ff9ec5",
+    "accentDeep": "#914577",
+    "secondary": "#8973ce",
+    "cta": "#ffe293",
+    "ctaInk": "#22213c",
+    "haloColor": "#ff9ec5",
+    "watermarkText": "MIKA",
+    "sparkColors": [
+      "#ff9ec5",
+      "#ffe293",
+      "#8973ce",
+      "#ffffff"
+    ],
+    "cutinBg": [
+      "#914577",
+      "#bf5083",
+      "#ff9ec5"
+    ],
+    "haloShapes": [
+      {
+        "tag": "ellipse",
+        "attrs": {
+          "cx": 60,
+          "cy": 60,
+          "rx": 51,
+          "ry": 36,
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      },
+      {
+        "tag": "ellipse",
+        "attrs": {
+          "cx": 60,
+          "cy": 65,
+          "rx": 32,
+          "ry": 26,
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M 60 6 L 68 44 L 85 56 L 68 68 L 60 105 L 52 68 L 35 56 L 52 44 Z",
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      }
+    ]
+  },
+  "toon": {
+    "faceMaterialPattern": "Face|Eye|Mouth|Eyebrow",
+    "outlineColor": "#25273e",
+    "rimStrength": 0.21,
+    "haloGlowInner": [
+      1,
+      0.75,
+      0.88
+    ]
+  },
+  "models": [
+    {
+      "key": "mika",
+      "file": "models/mika.glb",
+      "standClip": "Cafe_Idle",
+      "referenceHeight": true,
+      "headBone": "Bip001 Head",
+      "footBones": [
+        "Bip001 R Foot",
+        "Bip001 L Foot"
+      ],
+      "spineBone": "Bip001 Spine1",
+      "haloNode": "CH0069_Halo",
+      "haloMesh": "CH0069_Halo",
+      "bodyMeshPattern": "[Bb]ody|BODY",
+      "topMeshPattern": "[Bb]ody|BODY",
+      "outlineExcludePattern": "Eye|Mouth|Eyebrow|Halo|Frill|Ribbon|Veil|Ticket",
+      "morphSwitches": [
+        "Mouth_300",
+        "Mouth_305",
+        "Mouth_401",
+        "Mouth_402",
+        "Mouth_404",
+        "Mouth_405",
+        "Mouth_604",
+        "Mouth_605",
+        "Mouth_705",
+        "Mouth_706"
+      ],
+      "weaponMeshes": [
+        "CH0069_Weapon",
+        "CH0069_Weapon001"
+      ],
+      "scaleSwitches": [
+        {
+          "mesh": "CH0069_Weapon",
+          "node": "Bip001_Weapon",
+          "threshold": 0.03
+        },
+        {
+          "mesh": "CH0069_Weapon001",
+          "node": "bone_magazine_02",
+          "threshold": 0.03
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "key": "daily",
+      "slot": "daily",
+      "label": "日常",
+      "strategyLabel": "纯日常",
+      "model": "mika"
+    },
+    {
+      "key": "combat",
+      "slot": "combat",
+      "label": "执勤",
+      "strategyLabel": "执勤常驻",
+      "model": "mika"
+    }
+  ],
+  "motions": {
+    "daily": {
+      "idle": "Cafe_Idle",
+      "working": "Cafe_Idle",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "callsign": "Cafe_Reaction",
+      "panic": "Cafe_Reaction",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Public01"
+      ],
+      "combo": [
+        "Victory_Start_Random",
+        "Victory_End_Random"
+      ],
+      "victory": [
+        "Victory_Start_Random",
+        "Victory_End_Random"
+      ],
+      "victoryLight": [
+        "Public01"
+      ],
+      "ambient": [
+        "Cafe_Reaction",
+        "Public01"
+      ],
+      "activities": [
+        {
+          "id": "daily-0",
+          "clips": [
+            "Cafe_Reaction"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        },
+        {
+          "id": "daily-1",
+          "clips": [
+            "Public01"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Victory_Start_Random",
+            "Victory_End_Random"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ]
+    },
+    "combat": {
+      "idle": "Formation_Idle",
+      "working": "Normal_Idle",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Move_Ing",
+      "callsign": "Normal_Callsign",
+      "panic": "Vital_Panic",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Vital_Panic"
+      ],
+      "combo": [
+        "Normal_Attack_Start",
+        "Normal_Attack_Ing",
+        "Normal_Attack_Delay",
+        "Normal_Attack_End"
+      ],
+      "victory": [
+        "Victory_Start",
+        "Victory_End"
+      ],
+      "victoryLight": [
+        "Public01"
+      ],
+      "ambient": [
+        "Normal_Callsign",
+        "Public01",
+        "Normal_Reload"
+      ],
+      "activities": [
+        {
+          "id": "duty-0",
+          "clips": [
+            "Normal_Callsign"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        },
+        {
+          "id": "duty-1",
+          "clips": [
+            "Public01"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        },
+        {
+          "id": "duty-2",
+          "clips": [
+            "Normal_Reload"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Victory_Start_Random",
+            "Victory_End_Random"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ],
+      "moveEnd": "Move_End_Normal",
+      "reload": [
+        "Normal_Reload"
+      ],
+      "reloadRandom": [
+        "Normal_Reload_Random"
+      ],
+      "attack": [
+        "Normal_Attack_Start",
+        "Normal_Attack_Ing",
+        "Normal_Attack_End"
+      ]
+    }
+  },
+  "formRules": {
+    "defaultForm": "combat",
+    "matchers": [
+      {
+        "pattern": "^Cafe_",
+        "form": "daily"
+      }
+    ],
+    "stableFraming": [
+      "Cafe_Idle",
+      "Formation_Idle",
+      "Normal_Idle"
+    ],
+    "humanOutlierPattern": "^Exs|^Vital_(Death|Retreat|Dying)|^Move_Jump",
+    "clipOverrides": {
+      "Cafe_Idle": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0069_Weapon",
+            "CH0069_Weapon001"
+          ]
+        }
+      },
+      "Cafe_Walk": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0069_Weapon",
+            "CH0069_Weapon001"
+          ]
+        }
+      },
+      "Formation_Pickup": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0069_Weapon",
+            "CH0069_Weapon001"
+          ]
+        }
+      },
+      "Cafe_Reaction": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0069_Weapon",
+            "CH0069_Weapon001"
+          ]
+        }
+      },
+      "Public01": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0069_Weapon",
+            "CH0069_Weapon001"
+          ]
+        }
+      },
+      "Victory_Start_Random": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0069_Weapon",
+            "CH0069_Weapon001"
+          ]
+        }
+      },
+      "Victory_End_Random": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0069_Weapon",
+            "CH0069_Weapon001"
+          ]
+        }
+      }
+    },
+    "labels": {
+      "Cafe_Walk": "漫步",
+      "Formation_Idle": "执勤待机",
+      "Normal_Callsign": "回应呼叫",
+      "Public01": "轻盈转身",
+      "Kneel_Idle": "蹲姿待机",
+      "Kneel_Reload": "蹲姿整理",
+      "Move_Jump": "跃起",
+      "Move_End_Kneel": "移动 · 蹲下",
+      "Move_End_Normal": "移动 · 站定",
+      "Formation_Pickup": "提起",
+      "Cafe_Reaction": "互动回应",
+      "Cafe_Idle": "待机",
+      "Exs": "EX · 星光约定",
+      "Kneel_Attack_Delay": "蹲姿 · 间隔",
+      "Kneel_Attack_End": "蹲姿 · 结束",
+      "Kneel_Attack_Ing": "蹲姿 · 持续",
+      "Kneel_Attack_Start": "蹲姿 · 开始"
+    }
+  },
+  "cinematics": {
+    "ex": {
+      "Exs": {
+        "code": "EX SKILL",
+        "title": "星光约定",
+        "zoom": 0.92
+      }
+    }
+  },
+  "props": [
+    {
+      "id": "tea-cart",
+      "label": "午后茶点车",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "tea-cart",
+      "characterClip": "Cafe_Reaction",
+      "anchorOffset": [
+        0.13,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "grand-piano",
+      "label": "暮光三角钢琴",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "piano",
+      "characterClip": "Victory_End_Random",
+      "anchorOffset": [
+        0.13,
+        0,
+        0
+      ]
+    }
+  ]
+}

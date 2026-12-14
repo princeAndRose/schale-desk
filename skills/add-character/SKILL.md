@@ -7,7 +7,7 @@ description: Onboard a new 3D Blue Archive student (GLB 2.0) into Toki Companion
 
 Character packs live in either:
 - Built-in repository path: `characters/<id>/`
-- User runtime directory (no repackage needed): `~/Library/Application Support/Toki Companion/characters/<id>/`
+- Open the active user directory from the roster. New installations use `~/Library/Application Support/SCHALE Desk/characters/<id>/`. Older installations can still use the Toki Companion directory.
 
 `<id>` must match `/^[a-z0-9][a-z0-9-]{0,47}$/` (for example `hina-dress`, `aris-maid`).
 
@@ -56,8 +56,24 @@ Checklist:
     "Formation_Pickup": { "hideMeshesWhenForm": { "daily": ["<WeaponMesh>"] } }
   }
   ```
-- If the character has an EX pose expecting external furniture (e.g., a piano not present in the GLB), record it under `props[]` with `"status": "reserved"` and `"file": null` — never claim bundled furniture unless the asset file exists.
+- Keep missing companion assets in `props[]` with `"status": "reserved"` and `"file": null`. Only enable paired motion after checking the model and its clips.
 - Author `dialogue.json` with all required pools (`touch`, `cheek`, `halo`, `weapon`, `rapid`, `working`, `transform`, `compact`, `waiting`, `completed`, `error`, `night`, plus optional `rub` and `comeback`). Keep lines crisp, in-character, and **omit trailing Chinese periods (`。`)**.
+
+## Interactive furniture
+
+Each ready entry in `character.json` → `props` uses one source. Pick a built-in object (`piano` or `tea-cart`) or a self-contained local GLB under the character directory. For example, a pack with a `Cafe_Reaction` clip and a globe with a `Turn` clip can use the following array.
+
+```json
+[
+  { "id": "tea-cart", "label": "午后茶点车", "status": "ready", "mode": "idle-long", "builtin": "tea-cart", "characterClip": "Cafe_Reaction" },
+  { "id": "globe", "label": "地球仪", "status": "ready", "mode": "idle-long", "file": "props/globe.glb", "propClip": "Turn", "characterClip": "Cafe_Reaction", "side": "left", "anchorOffset": [0, 0, 0], "scale": 1 }
+]
+```
+
+- Inspect the actual files first with `node scripts/inspect-character.cjs <path.glb>`. Both clip fields are optional. Use the exact character and furniture clip names. Keep static furniture free of `propClip`.
+- Use `idle-long` for ordinary encounters, `night` for late encounters, and `focus` for a prop visible during work. Work retains priority over the character's furniture reaction.
+- The default largest dimension of a custom GLB is 0.75 times the character height. Adjust `scale` and use `anchorOffset` in character heights for outward distance from the character, height above ground and scene Z.
+- Refresh the roster and verify both sides on the stage and desktop. Click the object, test interruption by an Agent event and switch characters during the interaction. Check contact points visually before describing a synchronized action.
 
 ## Step 3 — Validate & Capture Bust Avatar
 
