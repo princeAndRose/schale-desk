@@ -176,6 +176,8 @@
   const rub={lastX:null,dir:0,turns:[],cooldownAt:-6000,lastAt:0};
   const tmpAxis=new B.Vector3(),tmpPivot=new B.Vector3(),tmpOffset=new B.Vector3(),tmpQuat=new B.Quaternion(),tmpMat=new B.Matrix();
   let viewHeight=1.5,goalHeight=1.5,humanMetrics=null,largeMetrics=null,humanViewHeight=1.5,groundY=0;
+  let stageInsetR=!isPet?Math.max(0,Number(document.documentElement.dataset.stageInsetR) || 0):0;
+  let goalStageInsetR=stageInsetR;
   let scaleDiag={};
   let shadowBaseScale=1,stageBaseScale=1;
   const target=new B.Vector3(0,.5,0),goalTarget=target.clone();
@@ -943,10 +945,26 @@
       }
     }
     const h=viewHeight*zoomMul;
+    const worldPerPx=h/Math.max(1,canvas.clientHeight || 450);
+    const shiftWorld=(!isPet && !bustOverride)?(stageInsetR*0.5)*worldPerPx:0;
     camera.orthoTop=h/2;camera.orthoBottom=-h/2;
-    camera.orthoLeft=-h*aspect/2;camera.orthoRight=h*aspect/2;
+    camera.orthoLeft=-h*aspect/2+shiftWorld;camera.orthoRight=h*aspect/2+shiftWorld;
   }
   function resize() {engine.resize();counters.resizes++;projection();dirty=true;}
+  let resizeRaf=0,lastCanvasW=0,lastCanvasH=0;
+  function scheduleResize(instantFit=true) {
+    if(resizeRaf)return;
+    resizeRaf=requestAnimationFrame(()=>{
+      resizeRaf=0;
+      const cw=canvas.clientWidth,ch=canvas.clientHeight;
+      if(cw<=0 || ch<=0)return;
+      if(cw!==lastCanvasW || ch!==lastCanvasH) {
+        lastCanvasW=cw;lastCanvasH=ch;
+        resize();
+      }
+      if(current)fit(framing.get(current.clip.id),instantFit);
+    });
+  }
   function fit(box,instant=false) {
     if(!active || !current || !humanMetrics)return;
     const name=current.clip.name;
@@ -966,7 +984,8 @@
     shadow.position.set(stageX,groundY+.002,stageZ);
     shadowBaseScale=Math.max(.5,diameter*.7);shadow.scaling.set(shadowBaseScale,1,shadowBaseScale);
     const extraBottom=(wantsStage() && !held)?Math.max(0,base.minY-(groundY-.085))+.085:0;
-    const aspect=(canvas.clientWidth || 380)/(canvas.clientHeight || 450);
+    const openWidth=isPet?(canvas.clientWidth || 380):Math.max(240,(canvas.clientWidth || 800)-goalStageInsetR);
+    const aspect=openWidth/(canvas.clientHeight || 450);
     const vMargin=isLarge?(fSpec.vMargin || 1.20):(isPet?1.24:1.18);
     const hMargin=isLarge?(fSpec.hMargin || 1.08):(isPet?1.16:1.14);
     humanViewHeight=projectedHeight(humanMetrics,1.24,1.16,aspect,0);
@@ -1004,7 +1023,7 @@
     dirty=true;
   }
   function settleCamera() {
-    viewHeight=goalHeight;target.copyFrom(goalTarget);
+    viewHeight=goalHeight;stageInsetR=goalStageInsetR;target.copyFrom(goalTarget);
     camera.setTarget(target,false,false,true);camera.beta=Math.PI/2.28;camera.radius=3;projection();
   }
   function selection(value=snapshot) {return isPet?value?.manual:(value?.preview || value?.manual);}
@@ -1587,9 +1606,20 @@
     window.addEventListener('blur',()=>turn=null);
   }
   document.addEventListener('visibilitychange',()=>{dirty=true;if(isPet)window.toki.visibility(!document.hidden);});
-  window.addEventListener('resize',()=>{resize();if(current)fit(framing.get(current.clip.id),true);});
+  window.addEventListener('resize',()=>scheduleResize(true));
   if(!isPet && typeof ResizeObserver!=='undefined') {
-    new ResizeObserver(()=>{if(canvas.clientWidth>0 && canvas.clientHeight>0){resize();if(current)fit(framing.get(current.clip.id),true);}}).observe(canvas);
+    new ResizeObserver(()=>scheduleResize(true)).observe(canvas);
+  }
+  if(!isPet) {
+    window.addEventListener('schale-stage-layout',event=>{
+      const next=Math.max(0,Number(event.detail?.rightInset) || 0);
+      const instant=!!event.detail?.instant || !ready || settings.reducedMotion;
+      goalStageInsetR=next;
+      if(instant)stageInsetR=next;
+      if(current)fit(framing.get(current.clip.id),instant);
+      else projection();
+      dirty=true;
+    });
   }
   window.addEventListener('beforeunload',()=>{
     // Invalidate pending character loads before releasing the stage textures.
@@ -1604,7 +1634,8 @@
     if(tickFurniture(dt))dirty=true;
     gaze.enabled=isPet && settings.gaze && !paused() && !held && !settings.reducedMotion && C.gazeAllowed(current?.clip.name || '');
     gaze.autonomous=gaze.enabled && settings.autonomous && mode==='auto' && (snapshot?.state || 'idle')==='idle' && !napping;
-    const cameraMoving=Math.abs(viewHeight-goalHeight)>.0001 || B.Vector3.DistanceSquared(target,goalTarget)>.00000001 || Math.abs(camera.alpha-headingGoal)>.0001;
+    const stageMoving=!isPet && Math.abs(stageInsetR-goalStageInsetR)>.15;
+    const cameraMoving=stageMoving || Math.abs(viewHeight-goalHeight)>.0001 || B.Vector3.DistanceSquared(target,goalTarget)>.00000001 || Math.abs(camera.alpha-headingGoal)>.0001;
     const targetShadow=held?0:1;
     const shadowMoving=Math.abs(shadowAmount-targetShadow)>.002;
     if(held && now-dragVelAt>95){swingGoal*=Math.exp(-dt/.07);lastDragVx=0;}
@@ -1628,6 +1659,11 @@
     gaze.step(dt);
     const damping=settings.reducedMotion?1:1-Math.exp(-dt/.08);
     if((cameraMoving || exZoom) && !bustOverride) {
+      if(stageMoving) {
+        const stageDamp=settings.reducedMotion?1:1-Math.exp(-dt/.068);
+        stageInsetR+=(goalStageInsetR-stageInsetR)*stageDamp;
+        if(Math.abs(stageInsetR-goalStageInsetR)<=.15)stageInsetR=goalStageInsetR;
+      }
       if(cameraMoving) {
         viewHeight+=(goalHeight-viewHeight)*damping;B.Vector3.LerpToRef(target,goalTarget,damping,target);
         camera.alpha+=(headingGoal-camera.alpha)*damping;

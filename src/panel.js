@@ -289,25 +289,82 @@
       element.setAttribute('aria-pressed',String(selected));
     });
   }
-  function switchTab(tab) {
+  let drawerInitialized=false,drawerMorphTimer=0,drawerMorphRaf=0;
+  function isInstantMotion() {
+    return document.body.dataset.reducedMotion==='true'
+      || document.body.dataset.instantUi==='true'
+      || (typeof window.matchMedia==='function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function stageRightInset() {
+    if(document.body.classList.contains('drawer-collapsed'))return 0;
+    const narrow=window.innerWidth<=960;
+    const isOverview=document.body.dataset.panelTab==='overview';
+    const drawerW=isOverview?(narrow?280:300):(narrow?348:382);
+    return drawerW+18;
+  }
+  function syncStageLayout(instant=false) {
+    const rightInset=stageRightInset();
+    const root=document.documentElement;
+    root.dataset.stageInsetR=String(rightInset);
+    root.style.setProperty('--stage-inset-r',`${rightInset}px`);
+    root.style.setProperty('--stage-shift-x',`${-(rightInset/2)}px`);
+    window.dispatchEvent(new CustomEvent('schale-stage-layout',{detail:{rightInset,instant:instant || isInstantMotion()}}));
+  }
+  function clearDrawerMorph() {
+    clearTimeout(drawerMorphTimer);drawerMorphTimer=0;
+    cancelAnimationFrame(drawerMorphRaf);drawerMorphRaf=0;
+    const drawer=$('control-drawer');
+    drawer.classList.remove('morphing');
+    drawer.style.top='';drawer.style.bottom='';drawer.style.height='';drawer.style.width='';
+    drawer.style.transition='';
+  }
+  function switchTab(tab,instant=false) {
     const target=TABS.includes(tab)?tab:'overview';
+    const drawer=$('control-drawer');
+    const wasCollapsed=document.body.classList.contains('drawer-collapsed');
+    const canMorph=!instant && drawerInitialized && !wasCollapsed && !isInstantMotion() && document.body.dataset.panelTab!==target;
+    const from=canMorph?drawer.getBoundingClientRect():null;
+    clearDrawerMorph();
     document.body.dataset.panelTab=target;
-    setDrawerCollapsed(false);
+    if(wasCollapsed)setDrawerCollapsed(false,instant);
     for(const name of TABS) {
       const selected=name===target;
       $(`tab-${name}`).setAttribute('aria-selected',String(selected));
       $(`tab-${name}`).tabIndex=selected?0:-1;
       $(`${name}-pane`).hidden=!selected;
     }
+    syncStageLayout(instant);
+    if(from) {
+      const to=drawer.getBoundingClientRect();
+      if(Math.abs(from.width-to.width)>1 || Math.abs(from.height-to.height)>1 || Math.abs(from.top-to.top)>1) {
+        drawer.style.transition='none';
+        drawer.style.top=`${from.top}px`;
+        drawer.style.bottom='auto';
+        drawer.style.height=`${from.height}px`;
+        drawer.style.width=`${from.width}px`;
+        void drawer.offsetHeight;
+        drawer.style.transition='';
+        drawer.classList.add('morphing');
+        drawerMorphRaf=requestAnimationFrame(()=>{
+          drawerMorphRaf=0;
+          drawer.style.top=`${to.top}px`;
+          drawer.style.height=`${to.height}px`;
+          drawer.style.width=`${to.width}px`;
+        });
+        drawerMorphTimer=setTimeout(clearDrawerMorph,330);
+      }
+    }
     window.dispatchEvent(new Event('furniture-tab'));
     if(snapshot)renderCta(snapshot);
   }
-  function setDrawerCollapsed(collapsed) {
+  function setDrawerCollapsed(collapsed,instant=false) {
+    clearDrawerMorph();
     if(collapsed && $('control-drawer').contains(document.activeElement))$('toggle-drawer').focus();
     $('control-drawer').inert=collapsed;
     document.body.classList.toggle('drawer-collapsed',collapsed);
     $('toggle-drawer').setAttribute('aria-expanded',String(!collapsed));
     $('toggle-drawer').title=collapsed?'展开右侧面板':'收起右侧面板（纯舞台鉴赏）';
+    syncStageLayout(instant);
   }
   function renderCta(value) {
     const btn=$('primary-cta');
@@ -591,6 +648,8 @@
       if(snapshot?.characters)renderRoster(snapshot);
     }
   });
-  switchTab(new URLSearchParams(location.search).get('tab') || 'overview');
+  window.addEventListener('resize',()=>{clearDrawerMorph();syncStageLayout(true);});
+  switchTab(new URLSearchParams(location.search).get('tab') || 'overview',true);
+  drawerInitialized=true;
   window.toki.get().then(onStatus);
 })();
