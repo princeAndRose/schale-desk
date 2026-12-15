@@ -339,6 +339,18 @@ function loadCharacterRegistry(rootDir, userDataDir, extraUserDirs = []) {
           } catch { /* Missing or invalid example data never disables the user pack. */ }
         }
       }
+      // Upgrade legacy Swimsuit Mika user packs (sky -> beach) in memory without touching user files.
+      if (!builtin && loaded.id==='mika-swimsuit' && loaded.pack.theme?.stagePreset==='sky') {
+        let targetPreset=packs.get(loaded.id)?.theme?.stagePreset;
+        if(!targetPreset) {
+          const example=path.join(rootDir,'characters',loaded.id,'character.json');
+          if(fs.existsSync(example)) {
+            try { targetPreset=JSON.parse(fs.readFileSync(example,'utf8')).theme?.stagePreset; }
+            catch { /* Never disable user pack on unreadable template. */ }
+          }
+        }
+        if(targetPreset==='beach')loaded.pack.theme={...loaded.pack.theme,stagePreset:'beach'};
+      }
       dirs.set(loaded.id, loaded.dir);
       packs.set(loaded.id, loaded.pack);
     }

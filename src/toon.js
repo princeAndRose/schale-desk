@@ -60,21 +60,49 @@ window.TokiToon = (() => {
           #ifdef TOKI_TOON
           vec3 tokiNormal = normalize(normalW);
           vec3 tokiView = normalize(viewDirectionW);
-          float tokiN = dot(tokiNormal, normalize(vec3(-0.34, 0.72, 0.76)));
-          // Crisp 3-band anime cel ramp parameterized per character pack.
-          float tokiBand1 = smoothstep(-0.14, 0.03, tokiN);
-          float tokiBand2 = smoothstep(0.32, 0.48, tokiN);
-          float tokiLevel = 0.68 + 0.22 * tokiBand1 + 0.13 * tokiBand2;
-          vec3 tokiCoolShadow = mix(tokiShadowTint.rgb, vec3(1.01, 1.01, 1.02), smoothstep(0.68, 1.0, tokiLevel));
-          vec3 tokiShade = mix(tokiCoolShadow * tokiLevel, vec3(0.995, 0.99, 0.99), tokiStyle.x);
+          // Camera-relative 3-point anime studio rig so side/back views and sideways combat poses
+          // keep crisp Blue Archive volume instead of collapsing into dark shadow.
+          vec3 tokiUp = vec3(0.0, 1.0, 0.0);
+          float tokiViewXZLen = length(tokiView.xz);
+          vec3 tokiCamFwd = tokiViewXZLen > 1e-4
+            ? vec3(tokiView.x / tokiViewXZLen, 0.0, tokiView.z / tokiViewXZLen)
+            : vec3(0.0, 0.0, 1.0);
+          vec3 tokiCamRight = normalize(cross(tokiUp, tokiCamFwd));
+          vec3 tokiKeyDir = normalize(tokiCamFwd * 0.64 + tokiUp * 0.52 - tokiCamRight * 0.56);
+          vec3 tokiFillDir = normalize(tokiCamFwd * 0.36 + tokiCamRight * 0.88 + tokiUp * 0.14);
+
+          float tokiN = dot(tokiNormal, tokiKeyDir);
+          float tokiFillN = dot(tokiNormal, tokiFillDir) * 0.5 + 0.5;
+          float tokiHemi = tokiNormal.y * 0.5 + 0.5;
+
+          // Smooth yet crisp 3-band anime cel ramp (3/4 studio key + gentle opposite fill & sky bounce).
+          float tokiBand1 = smoothstep(-0.08, 0.14, tokiN);
+          float tokiBand2 = smoothstep(0.38, 0.60, tokiN);
+          float tokiCel = clamp(0.62 * tokiBand1 + 0.38 * tokiBand2, 0.0, 1.0);
+          float tokiShadowDepth = clamp(tokiCel + (1.0 - tokiCel) * (0.14 * tokiFillN + 0.10 * tokiHemi), 0.0, 1.0);
+
           vec3 tokiBase = toGammaSpace(max(surfaceAlbedo, vec3(0.0)));
           float tokiLuma = dot(tokiBase, vec3(0.299, 0.587, 0.114));
-          // Gently separate folds on very dark fabrics (e.g. navy skirt, evening velvet).
-          float tokiSpecLift = smoothstep(0.56, 0.72, tokiN) * (1.0 - tokiLuma) * 0.09 * (1.0 - tokiStyle.x);
-          vec3 tokiLit = tokiBase * tokiShade + mix(vec3(0.08), tokiRim.rgb * 0.16, 0.55) * tokiSpecLift;
-          float tokiRimRaw = pow(1.0 - clamp(abs(dot(tokiNormal, tokiView)), 0.0, 1.0), 2.35);
-          float tokiRimMask = (0.55 + 0.45 * clamp(tokiNormal.y, 0.0, 1.0)) * (1.0 - tokiStyle.x);
-          tokiLit += tokiRim.rgb * tokiRimRaw * tokiRimMask * tokiRim.a * (1.0 - tokiLit * 0.78);
+          // Preserve rosy warmth on peach skin & pastel hair shadows instead of turning them cold ash-grey.
+          float tokiWarmth = clamp((tokiBase.r - tokiBase.b) * 3.2, 0.0, 1.0) * smoothstep(0.45, 0.78, tokiLuma);
+          vec3 tokiCoolShadow = clamp(mix(vec3(0.73, 0.78, 0.89), tokiShadowTint.rgb * 0.86 + vec3(0.08), 0.65), vec3(0.68), vec3(0.93));
+          vec3 tokiWarmShadow = vec3(0.86, 0.75, 0.80);
+          vec3 tokiShadowColor = mix(tokiCoolShadow, tokiWarmShadow, tokiWarmth * 0.58);
+          vec3 tokiBodyShade = mix(tokiShadowColor, vec3(1.01, 1.01, 1.02), tokiShadowDepth);
+          // Keep anime faces bright and crisp with subtle angle cohesion so chin/neck blend seamlessly.
+          vec3 tokiFaceShade = mix(vec3(0.955, 0.945, 0.955), vec3(1.005, 1.00, 1.00), 0.55 + 0.45 * tokiBand1);
+          vec3 tokiShade = mix(tokiBodyShade, tokiFaceShade, tokiStyle.x);
+
+          // Gently separate folds & sheen on dark fabrics (navy skirt, evening velvet, weapons).
+          float tokiSpecLift = smoothstep(0.52, 0.78, tokiN) * (1.0 - tokiLuma) * 0.11 * (1.0 - tokiStyle.x);
+          vec3 tokiLit = tokiBase * tokiShade + mix(vec3(0.10), tokiRim.rgb * 0.18, 0.50) * tokiSpecLift;
+
+          // Key-aware soft studio rim light (crisp along upper/key edges, gentle on shadow side).
+          float tokiRimRaw = pow(1.0 - clamp(abs(dot(tokiNormal, tokiView)), 0.0, 1.0), 2.6);
+          float tokiRimMask = (0.45 + 0.55 * clamp(tokiNormal.y, 0.0, 1.0)) * (0.42 + 0.58 * smoothstep(-0.35, 0.55, tokiN)) * (1.0 - tokiStyle.x);
+          vec3 tokiRimHue = mix(tokiRim.rgb, vec3(1.0), 0.35);
+          tokiLit += tokiRimHue * tokiRimRaw * tokiRimMask * (tokiRim.a * 0.72) * (1.0 - tokiLit * 0.80);
+
           vec3 tokiHaloColor = tokiBase * 1.12 + tokiHaloLift.rgb * (1.0 - tokiBase * 0.52);
           tokiLit = mix(tokiLit, tokiHaloColor, tokiStyle.z);
           tokiLit += tokiStyle.z * tokiStyle.w * tokiHaloPulse.rgb;

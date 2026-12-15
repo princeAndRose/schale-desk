@@ -182,3 +182,28 @@ test('summer beach stagePreset validates cleanly and powers Swimsuit Mika', () =
   const bad = validateCharacterPack({ ...summer, theme: { ...summer.theme, stagePreset: 'volcano' } });
   assert.equal(bad.ok, false);
 });
+
+test('legacy user-dir mika-swimsuit pack (sky) upgrades to beach in memory without rewriting disk files', t => {
+  const realRoot = path.resolve(__dirname, '..');
+  const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'schale-mika-upgrade-'));
+  t.after(() => fs.rmSync(userDir, { recursive: true, force: true }));
+  const dst = path.join(userDir, 'characters', 'mika-swimsuit');
+  fs.mkdirSync(path.join(dst, 'models'), { recursive: true });
+  const srcChar = JSON.parse(fs.readFileSync(path.join(realRoot, 'characters', 'mika-swimsuit', 'character.json'), 'utf8'));
+  const legacyChar = { ...srcChar, theme: { ...srcChar.theme, stagePreset: 'sky' } };
+  fs.writeFileSync(path.join(dst, 'character.json'), JSON.stringify(legacyChar, null, 2));
+  fs.copyFileSync(path.join(realRoot, 'characters', 'mika-swimsuit', 'dialogue.json'), path.join(dst, 'dialogue.json'));
+  fs.writeFileSync(path.join(dst, 'models', 'mika-swimsuit.glb'), '');
+
+  const reg = loadCharacterRegistry(realRoot, userDir);
+  assert.deepEqual(reg.errors, []);
+  assert.equal(reg.get('mika-swimsuit').theme.stagePreset, 'beach');
+  // Disk file must remain untouched.
+  const onDisk = JSON.parse(fs.readFileSync(path.join(dst, 'character.json'), 'utf8'));
+  assert.equal(onDisk.theme.stagePreset, 'sky');
+
+  // Custom non-sky user preset (e.g. pastel) is respected as-is.
+  fs.writeFileSync(path.join(dst, 'character.json'), JSON.stringify({ ...srcChar, theme: { ...srcChar.theme, stagePreset: 'pastel' } }, null, 2));
+  const customReg = loadCharacterRegistry(realRoot, userDir);
+  assert.equal(customReg.get('mika-swimsuit').theme.stagePreset, 'pastel');
+});
