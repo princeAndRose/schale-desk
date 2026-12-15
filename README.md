@@ -7,7 +7,7 @@
 **把基沃托斯的学生请上你的 Mac 桌面——实时 3D 陪伴、互动家具，顺手替你盯着 AI Agent 进度**
 
 [![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white)](#-快速开始)
-[![Version](https://img.shields.io/badge/version-v2.4.1-1ea8e0?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.4.2-1ea8e0?style=flat-square)](CHANGELOG.md)
 [![Students](https://img.shields.io/badge/built--in%20students-7-b46cff?style=flat-square)](#-内置-7-位学生角色)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 
@@ -232,7 +232,7 @@ node scripts/verify-character.cjs your-character --user-dir /path/to/characters 
 ### 开发测试与自动发版
 ```bash
 npm test                                  # 运行全部 66 项单元测试
-npm run release:macos -- v2.4.1           # 在本机验证完整构建、签名与 ZIP/SHA256 产物
+npm run release:macos -- v2.4.2           # 在本机验证完整构建、签名与 ZIP/SHA256 产物
 ```
 推送形如 `vX.Y.Z` 的版本标签至远端时，[macOS public release](.github/workflows/release.yml) 工作流会自动在 Apple Silicon Runner 上完成测试、打包、校验并发布 GitHub Release。
 
