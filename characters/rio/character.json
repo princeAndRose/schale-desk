@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "rio",
+    "name": "调月莉音",
+    "displayName": "调月莉音",
+    "nativeName": "調月 リオ",
+    "code": "CH0158",
+    "badge": "RIO",
+    "school": "千年",
+    "club": "研讨会",
+    "companionNote": "我留出了一段空白时间，想听听老师的想法",
+    "bubbleStyle": "soft",
+    "dialogueFile": "dialogue.json",
+    "avatar": "assets/avatar.png",
+    "avatarClip": "Formation_Idle_Random",
+    "avatarHeight": 0.84,
+    "avatarLift": 0.145,
+    "avatarYaw": 0,
+    "avatarFraction": 0.25
+  },
+  "theme": {
+    "stagePreset": "tactical",
+    "accent": "#aa4664",
+    "accentBright": "#ff91a9",
+    "accentDeep": "#432439",
+    "secondary": "#989bea",
+    "cta": "#f8d39c",
+    "ctaInk": "#22213c",
+    "haloColor": "#ff91a9",
+    "watermarkText": "RIO",
+    "sparkColors": [
+      "#ff91a9",
+      "#f8d39c",
+      "#989bea",
+      "#ffffff"
+    ],
+    "cutinBg": [
+      "#432439",
+      "#aa4664",
+      "#ff91a9"
+    ],
+    "haloShapes": [
+      {
+        "tag": "rect",
+        "attrs": {
+          "x": 23,
+          "y": 23,
+          "width": 74,
+          "height": 74,
+          "rx": 9,
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M60 8 L112 60 L60 112 L8 60 Z",
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      }
+    ]
+  },
+  "toon": {
+    "faceMaterialPattern": "Face|Eye|Mouth|Eyebrow",
+    "outlineColor": "#25273e",
+    "rimStrength": 0.32,
+    "haloGlowInner": [
+      1,
+      0.569,
+      0.663
+    ]
+  },
+  "models": [
+    {
+      "key": "rio",
+      "file": "models/rio.glb",
+      "standClip": "Cafe_Idle",
+      "referenceHeight": true,
+      "headBone": "Bip001 Head",
+      "footBones": [
+        "Bip001 L Foot",
+        "Bip001 R Foot"
+      ],
+      "spineBone": "Bip001 Spine1",
+      "haloNode": "CH0158_Halo",
+      "haloMesh": "CH0158_Halo",
+      "bodyMeshPattern": "[Bb]ody|BODY",
+      "topMeshPattern": "[Bb]ody|BODY",
+      "outlineExcludePattern": "Eye|Mouth|Eyebrow|Halo|Frill|Ribbon|Veil|Ticket",
+      "morphSwitches": [
+        "Mouth_201",
+        "Mouth_205",
+        "Mouth_300",
+        "Mouth_401",
+        "Mouth_402",
+        "Mouth_506",
+        "Mouth_602"
+      ],
+      "weaponMeshes": [
+        "CH0158_Weapon"
+      ],
+      "scaleSwitches": [
+        {
+          "mesh": "CH0158_Weapon",
+          "node": "Bip001_Weapon",
+          "threshold": 0.03
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "key": "daily",
+      "slot": "daily",
+      "label": "日常",
+      "strategyLabel": "纯日常",
+      "model": "rio"
+    },
+    {
+      "key": "combat",
+      "slot": "combat",
+      "label": "执勤",
+      "strategyLabel": "执勤常驻",
+      "model": "rio"
+    }
+  ],
+  "motions": {
+    "daily": {
+      "idle": "Cafe_Idle",
+      "working": "Cafe_Idle",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "callsign": "Tactical_Start",
+      "panic": "Cafe_Reaction",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Tactical_Start"
+      ],
+      "combo": [
+        "Tactical_Start",
+        "Exs"
+      ],
+      "victory": [
+        "Tactical_Start"
+      ],
+      "victoryLight": [
+        "Tactical_Start"
+      ],
+      "ambient": [
+        "Cafe_Reaction",
+        "Tactical_Start",
+        "Formation_Idle_Random"
+      ],
+      "activities": [
+        {
+          "id": "daily-0",
+          "clips": [
+            "Cafe_Reaction"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        },
+        {
+          "id": "daily-1",
+          "clips": [
+            "Tactical_Start"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        },
+        {
+          "id": "daily-2",
+          "clips": [
+            "Formation_Idle_Random"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Tactical_Start",
+            "Exs"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ]
+    },
+    "combat": {
+      "idle": "Formation_Idle",
+      "working": "Formation_Idle",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "callsign": "Tactical_Start",
+      "panic": "Cafe_Reaction",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Cafe_Reaction"
+      ],
+      "combo": [
+        "Tactical_Start",
+        "Exs"
+      ],
+      "victory": [
+        "Exs"
+      ],
+      "victoryLight": [
+        "Tactical_Start"
+      ],
+      "ambient": [
+        "Tactical_Start"
+      ],
+      "activities": [
+        {
+          "id": "duty-0",
+          "clips": [
+            "Tactical_Start"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Tactical_Start",
+            "Exs"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ],
+      "enter": [
+        "Tactical_Start"
+      ],
+      "reload": [],
+      "attack": []
+    }
+  },
+  "formRules": {
+    "defaultForm": "combat",
+    "matchers": [
+      {
+        "pattern": "^Cafe_",
+        "form": "daily"
+      }
+    ],
+    "stableFraming": [
+      "Cafe_Idle",
+      "Formation_Idle"
+    ],
+    "auxiliaryPattern": "Rootmotion|_Machine$|Take 001|^Mesh$|^Exs_(Root|Drone)$|^Exs_Cutin_0[13]$",
+    "humanOutlierPattern": "^Exs_|^Cutin$|^Vital_(Death|Retreat|Dying)|^Move_Jump",
+    "clipOverrides": {
+      "Cafe_Idle": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0158_Weapon"
+          ]
+        }
+      },
+      "Cafe_Walk": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0158_Weapon"
+          ]
+        }
+      },
+      "Formation_Pickup": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0158_Weapon"
+          ]
+        }
+      },
+      "Cafe_Reaction": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0158_Weapon"
+          ]
+        }
+      },
+      "Tactical_Start": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0158_Weapon"
+          ]
+        }
+      },
+      "Formation_Idle_Random": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0158_Weapon"
+          ]
+        }
+      }
+    },
+    "labels": {
+      "Cafe_Walk": "漫步",
+      "Formation_Idle": "执勤待机",
+      "Tactical_Start": "确认指令",
+      "Formation_Pickup": "提起",
+      "Cafe_Reaction": "互动回应",
+      "Cafe_Idle": "待机",
+      "Exs_Cutin_02": "演出 · 最优解 · 02",
+      "Exs_Cutin_04": "演出 · 最优解 · 04",
+      "Exs": "EX · 最优解"
+    }
+  },
+  "cinematics": {
+    "ex": {
+      "Exs_Cutin_02": {
+        "code": "EX CUT-IN",
+        "title": "最优解 · 02",
+        "zoom": 0.92
+      },
+      "Exs_Cutin_04": {
+        "code": "EX CUT-IN",
+        "title": "最优解 · 04",
+        "zoom": 0.92
+      },
+      "Exs": {
+        "code": "EX SKILL",
+        "title": "最优解",
+        "zoom": 0.92
+      }
+    }
+  },
+  "props": [
+    {
+      "id": "tea-cart",
+      "label": "午后茶点车",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "tea-cart",
+      "characterClip": "Cafe_Reaction"
+    },
+    {
+      "id": "grand-piano",
+      "label": "暮光三角钢琴",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "piano",
+      "characterClip": "Tactical_Start"
+    }
+  ]
+}

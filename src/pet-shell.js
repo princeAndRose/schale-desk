@@ -134,14 +134,15 @@ window.TokiPetShell=class {
     const display=value.character?.meta?.displayName || '角色';
     const root=document.documentElement;
     const theme=value.character?.theme || {};
-    const preset=['sky','spotlight','pastel','beach'].includes(theme.stagePreset)?theme.stagePreset:'sky';
+    const preset=['sky','spotlight','pastel','beach','track','tactical','magical'].includes(theme.stagePreset)?theme.stagePreset:'sky';
     const pref=value.settings?.theme || 'system';
-    const tone=pref==='light'?'light':pref==='dark'?'dark':(preset==='spotlight'?'dark':'light');
+    const tone=pref==='light'?'light':pref==='dark'?'dark':(['spotlight','tactical','magical'].includes(preset)?'dark':'light');
     root.dataset.stagePreset=preset;
     root.dataset.stageTone=tone;
     if(theme.accent)root.style.setProperty('--char-accent',theme.accent);
     if(theme.accentBright)root.style.setProperty('--char-bright',theme.accentBright);
     if(theme.accentDeep)root.style.setProperty('--char-deep',theme.accentDeep);
+    if(theme.secondary)root.style.setProperty('--char-secondary',theme.secondary);
     if(theme.cta)root.style.setProperty('--char-cta',theme.cta);
     if(theme.haloColor)root.style.setProperty('--char-halo',theme.haloColor);
     document.querySelector('#scene')?.setAttribute('aria-label',`${display} 3D 桌宠，单击互动，双击打开 Agent，拖动移动，右键菜单`);

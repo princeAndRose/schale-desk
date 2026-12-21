@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "reisa-magical",
+    "name": "魔法少女玲纱",
+    "displayName": "魔法少女玲纱",
+    "nativeName": "宇沢 レイサ（マジカル）",
+    "code": "CH0326",
+    "badge": "REISA",
+    "school": "三一",
+    "club": "三一自警团",
+    "companionNote": "老师看这边！魔法少女玲纱，闪亮登场！",
+    "bubbleStyle": "cloud",
+    "dialogueFile": "dialogue.json",
+    "avatar": "assets/avatar.png",
+    "avatarClip": "Cafe_Idle",
+    "avatarHeight": 0.88,
+    "avatarLift": 0.14,
+    "avatarYaw": 0,
+    "avatarFraction": 0.25
+  },
+  "theme": {
+    "stagePreset": "magical",
+    "accent": "#c14d8d",
+    "accentBright": "#ffaddb",
+    "accentDeep": "#824574",
+    "secondary": "#8e86ec",
+    "cta": "#fff195",
+    "ctaInk": "#22213c",
+    "haloColor": "#ffaddb",
+    "watermarkText": "REISA",
+    "sparkColors": [
+      "#ffaddb",
+      "#fff195",
+      "#8e86ec",
+      "#ffffff"
+    ],
+    "cutinBg": [
+      "#824574",
+      "#c14d8d",
+      "#ffaddb"
+    ],
+    "haloShapes": [
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": 60,
+          "cy": 60,
+          "r": 46,
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M60 21 L71 47 L99 50 L77 68 L84 96 L60 80 L36 96 L43 68 L21 50 L49 47 Z",
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      }
+    ]
+  },
+  "toon": {
+    "faceMaterialPattern": "Face|Eye|Mouth|Eyebrow",
+    "outlineColor": "#25273e",
+    "rimStrength": 0.32,
+    "haloGlowInner": [
+      1,
+      0.678,
+      0.859
+    ]
+  },
+  "models": [
+    {
+      "key": "reisa-magical",
+      "file": "models/reisa-magical.glb",
+      "standClip": "Cafe_Idle",
+      "referenceHeight": true,
+      "headBone": "Bip001 Head",
+      "footBones": [
+        "Bip001 L Foot",
+        "Bip001 R Foot"
+      ],
+      "spineBone": "Bip001 Spine1",
+      "haloNode": "CH0326_Halo",
+      "haloMesh": "CH0326_Halo",
+      "bodyMeshPattern": "[Bb]ody|BODY",
+      "topMeshPattern": "[Bb]ody|BODY",
+      "outlineExcludePattern": "Eye|Mouth|Eyebrow|Halo|Frill|Ribbon|Veil|Ticket",
+      "morphSwitches": [
+        "Mouth_105",
+        "Mouth_202",
+        "Mouth_404",
+        "Mouth_501",
+        "Mouth_504",
+        "Mouth_505",
+        "Mouth_602",
+        "Mouth_603",
+        "Mouth_603_Flipped",
+        "Mouth_704",
+        "Mouth_706",
+        "Mouth_707",
+        "CH0326_Face01",
+        "CH0326_Face02"
+      ],
+      "weaponMeshes": [
+        "CH0326_Weapon"
+      ],
+      "scaleSwitches": [
+        {
+          "mesh": "CH0326_Weapon",
+          "node": "Bip001_Weapon",
+          "threshold": 0.03
+        },
+        {
+          "mesh": "CH0326_Prop_Outline",
+          "node": "Bip001_RPG",
+          "threshold": 0.02
+        }
+      ]
+    },
+    {
+      "key": "support",
+      "file": "models/reisa-magical-special.glb",
+      "standClip": "Normal_Idle",
+      "referenceHeight": false,
+      "headBone": "Bip001 Head",
+      "footBones": [
+        "Bip001 L Foot",
+        "Bip001 R Foot"
+      ],
+      "spineBone": "Bip001 Spine1",
+      "haloNode": "CH0326_Halo",
+      "haloMesh": "CH0326_Halo",
+      "bodyMeshPattern": "[Bb]ody|BODY",
+      "topMeshPattern": "[Bb]ody|BODY",
+      "outlineExcludePattern": "Eye|Mouth|Eyebrow|Halo|Frill|Ribbon|Veil|Ticket",
+      "morphSwitches": [
+        "Mouth_101",
+        "Mouth_105",
+        "Mouth_202",
+        "Mouth_205",
+        "Mouth_404",
+        "Mouth_501",
+        "Mouth_504",
+        "Mouth_603",
+        "Mouth_704",
+        "Mouth_706",
+        "Mouth_707",
+        "CH0326_Face01",
+        "CH0326_Face02"
+      ],
+      "weaponMeshes": [
+        "CH0326_Weapon"
+      ],
+      "scaleSwitches": [
+        {
+          "mesh": "CH0326_Weapon",
+          "node": "Bip001_Weapon",
+          "threshold": 0.03
+        },
+        {
+          "mesh": "CH0326_Prop_Outline",
+          "node": "Bip001_RPG",
+          "threshold": 0.02
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "key": "daily",
+      "slot": "daily",
+      "label": "日常",
+      "strategyLabel": "纯日常",
+      "model": "reisa-magical"
+    },
+    {
+      "key": "combat",
+      "slot": "combat",
+      "label": "执勤",
+      "strategyLabel": "执勤常驻",
+      "model": "reisa-magical"
+    },
+    {
+      "key": "support",
+      "slot": "special",
+      "label": "支援",
+      "strategyLabel": "魔法支援",
+      "model": "support",
+      "heavyTarget": true
+    }
+  ],
+  "motions": {
+    "daily": {
+      "idle": "Cafe_Idle",
+      "working": "Cafe_Idle",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "callsign": "Tactical_Start",
+      "panic": "Cafe_Reaction",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Tactical_Start"
+      ],
+      "combo": [
+        "Tactical_Start",
+        "Cafe_Reaction"
+      ],
+      "victory": [
+        "Tactical_Start"
+      ],
+      "victoryLight": [
+        "Tactical_Start"
+      ],
+      "ambient": [
+        "Cafe_Reaction",
+        "Tactical_Start",
+        "Formation_Idle_Random"
+      ],
+      "activities": [
+        {
+          "id": "daily-0",
+          "clips": [
+            "Cafe_Reaction"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        },
+        {
+          "id": "daily-1",
+          "clips": [
+            "Tactical_Start"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        },
+        {
+          "id": "daily-2",
+          "clips": [
+            "Formation_Idle_Random"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Tactical_Start",
+            "Cafe_Reaction"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ]
+    },
+    "combat": {
+      "idle": "Formation_Idle",
+      "working": "Formation_Idle",
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "callsign": "Tactical_Start",
+      "panic": "Cafe_Reaction",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Cafe_Reaction"
+      ],
+      "combo": [
+        "Tactical_Start",
+        "Cafe_Reaction"
+      ],
+      "victory": [
+        "Cafe_Reaction"
+      ],
+      "victoryLight": [
+        "Tactical_Start"
+      ],
+      "ambient": [
+        "Tactical_Start"
+      ],
+      "activities": [
+        {
+          "id": "duty-0",
+          "clips": [
+            "Tactical_Start"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Tactical_Start",
+            "Cafe_Reaction"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ],
+      "enter": [
+        "Tactical_Start"
+      ],
+      "reload": [],
+      "attack": []
+    },
+    "support": {
+      "idle": "Normal_Idle",
+      "working": "Normal_Idle",
+      "enter": [
+        "Appear"
+      ],
+      "callsign": "Public01",
+      "panic": "Vital_Panic",
+      "touch": [
+        "Public01"
+      ],
+      "rapid": [
+        "Vital_Panic"
+      ],
+      "combo": [
+        "Appear",
+        "Public01"
+      ],
+      "pickup": "Formation_Pickup",
+      "moveIng": "Cafe_Walk",
+      "victory": [
+        "Public01"
+      ],
+      "victoryLight": [
+        "Public01"
+      ],
+      "ambient": [
+        "Public01"
+      ],
+      "activities": [
+        {
+          "id": "support-magic",
+          "clips": [
+            "Public01"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        }
+      ]
+    }
+  },
+  "formRules": {
+    "defaultForm": "combat",
+    "matchers": [
+      {
+        "pattern": "^Cafe_",
+        "form": "daily"
+      }
+    ],
+    "stableFraming": [
+      "Cafe_Idle",
+      "Formation_Idle",
+      "Normal_Idle"
+    ],
+    "auxiliaryPattern": "Rootmotion|_Machine$|Take 001|^Mesh$|^Exs_(Root|Drone)$|^Recorded_1$|^Vital_Retreat$",
+    "humanOutlierPattern": "^Exs|^Cutin$|^Vital_(Death|Retreat|Dying)|^Move_Jump",
+    "clipOverrides": {
+      "Cafe_Idle": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0326_Weapon"
+          ]
+        }
+      },
+      "Cafe_Walk": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0326_Weapon"
+          ]
+        }
+      },
+      "Formation_Pickup": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0326_Weapon"
+          ]
+        }
+      },
+      "Cafe_Reaction": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0326_Weapon"
+          ]
+        }
+      },
+      "Tactical_Start": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0326_Weapon"
+          ]
+        }
+      },
+      "Formation_Idle_Random": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "CH0326_Weapon"
+          ]
+        }
+      }
+    },
+    "labels": {
+      "Cafe_Walk": "漫步",
+      "Formation_Idle": "执勤待机",
+      "Tactical_Start": "确认指令",
+      "Formation_Pickup": "提起",
+      "Cafe_Reaction": "互动回应",
+      "Cafe_Idle": "待机",
+      "Exs_Cutin_01": "演出 · 闪耀登场 · 01",
+      "Exs_Cutin_02": "演出 · 闪耀登场 · 02",
+      "Exs_Cutin_03": "演出 · 闪耀登场 · 03",
+      "Appear": "闪耀登场",
+      "Normal_Idle": "支援待机",
+      "Public01": "魔法支援"
+    },
+    "byModel": {
+      "support": "support"
+    }
+  },
+  "cinematics": {
+    "ex": {
+      "Exs_Cutin_01": {
+        "code": "EX CUT-IN",
+        "title": "闪耀登场 · 01",
+        "zoom": 0.92
+      },
+      "Exs_Cutin_02": {
+        "code": "EX CUT-IN",
+        "title": "闪耀登场 · 02",
+        "zoom": 0.92
+      },
+      "Exs_Cutin_03": {
+        "code": "EX CUT-IN",
+        "title": "闪耀登场 · 03",
+        "zoom": 0.92
+      }
+    }
+  },
+  "props": [
+    {
+      "id": "tea-cart",
+      "label": "午后茶点车",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "tea-cart",
+      "characterClip": "Cafe_Reaction"
+    },
+    {
+      "id": "grand-piano",
+      "label": "暮光三角钢琴",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "piano",
+      "characterClip": "Tactical_Start"
+    }
+  ]
+}

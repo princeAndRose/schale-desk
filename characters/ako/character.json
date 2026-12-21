@@ -20,7 +20,7 @@
     "avatarFraction": 0.25
   },
   "theme": {
-    "stagePreset": "spotlight",
+    "stagePreset": "sky",
     "accent": "#516cd8",
     "accentBright": "#95ccff",
     "accentDeep": "#394598",

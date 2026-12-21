@@ -7,6 +7,8 @@
 | `characters/hikari/models/hikari.glb` | [BlueArchiveModels](https://github.com/lihaohong6/BlueArchiveModels) (`Hikari.glb`) | 橘光（CH0242）3D 模型资源 |
 | `characters/mika/models/mika.glb` & `mika-swimsuit/models/mika-swimsuit.glb` | [BlueArchiveModels](https://github.com/lihaohong6/BlueArchiveModels) (`Mika.glb`, `Mika (Swimsuit).glb`) | 圣园未花（CH0069）与泳装未花（CH0294）3D 模型资源 |
 | `characters/ako/models/ako.glb` & `ako-dress/models/ako-dress.glb` | [BlueArchiveModels](https://github.com/lihaohong6/BlueArchiveModels) (`Ako.glb`, `Ako (Dress).glb`) | 天雨亚子（AKO）与礼服亚子（CH0231）3D 模型资源 |
+| `characters/saori`、`saori-dress`、`reisa`、`rio`、`hiyori`、`rio-battle`、`toki-battle` 下的模型与渲染头像 | 本机提供的 [BlueArchiveModels](https://github.com/lihaohong6/BlueArchiveModels) 文件 | `Saori.glb`、`Saori (Dress).glb`、`Reisa.glb`、`Rio.glb`、`Hiyori.glb`、`Rio (Battle).glb`、`Toki (Battle).glb` |
+| `characters/hasumi-sportswear`、`reisa-magical`、`suzumi-magical` 下的模型与渲染头像 | 用户提供的 [BlueArchiveModels](https://github.com/lihaohong6/BlueArchiveModels) 文件 | `Hasumi (Sportswear).glb`、`Reisa (Magical).glb`、`Reisa (Magical) (Special).glb`、`Suzumi (Magical).glb` |
 | Babylon.js 与 glTF loader | [Babylon.js](https://github.com/BabylonJS/Babylon.js) | Apache-2.0；随依赖保留许可证 |
 | Electron | [Electron](https://github.com/electron/electron) | MIT；运行时及 Chromium 的通知随应用保留 |
 

@@ -7,11 +7,11 @@
 **把基沃托斯的学生请上你的 Mac 桌面——实时 3D 陪伴、互动家具，顺手替你盯着 AI Agent 进度**
 
 [![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white)](#-快速开始)
-[![Version](https://img.shields.io/badge/version-v2.4.3-1ea8e0?style=flat-square)](CHANGELOG.md)
-[![Students](https://img.shields.io/badge/built--in%20students-7-b46cff?style=flat-square)](#-内置-7-位学生角色)
+[![Version](https://img.shields.io/badge/version-v2.6.0-1ea8e0?style=flat-square)](CHANGELOG.md)
+[![Students](https://img.shields.io/badge/built--in%20students-17-b46cff?style=flat-square)](#-内置-17-套角色)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 
-[界面预览](#-界面预览) · [内置角色](#-内置-7-位学生角色) · [互动家具](#-互动家具) · [核心亮点](#-核心亮点) · [互动方式](#-日常怎么玩) · [快速开始](#-快速开始) · [隐私说明](#-隐私与安全)
+[界面预览](#-界面预览) · [内置角色](#-内置-17-套角色) · [互动家具](#-互动家具) · [核心亮点](#-核心亮点) · [互动方式](#-日常怎么玩) · [快速开始](#-快速开始) · [隐私说明](#-隐私与安全)
 
 <br />
 
@@ -25,41 +25,64 @@
 
 ## ✨ 界面预览
 
-主控舞台会根据当前学生自动切换视觉主题——**晴空亚克力舞台**、**暮光演奏厅**、**夏日沙滩海湾**与**温柔粉彩**，底座、光环纹章、按钮、家具与气泡材质全部同步联动。
+主控舞台按换装系列打造 **6 大专属视觉主题**——**常服（晴空 / 柔彩）**、**礼服（暮光剧院）**、**泳装（夏日海湾）**、**运动服（晄轮操场）**、**作战服（临战终端）**与**魔法少女（星辉舞台）**，每套均支持浅/深双色与角色自动变色，3D 底座纹理、光环纹章、按钮、家具与桌面气泡全部同步联动。
 
 <table>
   <tr>
     <td width="50%" align="center">
       <img src="docs/images/stage-toki.png" alt="飞鸟马时 · 晴空亚克力舞台与午后茶点车" width="100%" />
       <br />
-      <b>飞鸟马时（CH0187）· 晴空亚克力舞台</b>
+      <b>常服 · 晴空亚克力舞台（飞鸟马时）</b>
       <br />
       <sub>冷淡可靠的 C&C 完美女仆，重任务时着装阿比·埃舒</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/images/stage-hina.png" alt="礼服日奈 · 暮光演奏舞台与暮光三角钢琴" width="100%" />
+      <img src="docs/images/stage-hina.png" alt="礼服日奈 · 暮光剧院舞台与暮光三角钢琴" width="100%" />
       <br />
-      <b>空崎日奈·礼服（CH0230）· 暮光演奏舞台</b>
+      <b>礼服专属 · 暮光剧院舞台（空崎日奈·礼服）</b>
       <br />
-      <sub>安静温柔的暮光独奏者，空下来会拿出乐谱轻轻哼唱</sub>
+      <sub>香槟金聚光灯与丝绒暗紫舞台，空下来会拿出乐谱轻轻哼唱</sub>
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">
-      <img src="docs/images/stage-mika-beach.png" alt="泳装未花 · 夏日沙滩海湾主题" width="76%" />
+    <td width="50%" align="center">
+      <img src="docs/images/stage-mika-beach.png" alt="泳装未花 · 夏日沙滩海湾主题" width="100%" />
       <br />
-      <b>泳装未花（CH0294）· 夏日沙滩主题（支持日间海湾 / 深色星夜海滩）</b>
+      <b>泳装 · 夏日沙滩主题（泳装未花）</b>
       <br />
-      <sub>碧海夏云、浪花沙滩与海玻璃水波纹 3D 底座，桌面气泡与任务胶囊同步换装</sub>
+      <sub>碧海夏云、浪花沙滩与海玻璃水波纹 3D 底座（支持深色星夜海滩）</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/stage-hasumi-track.png" alt="运动服莲见 · 晄轮大祭操场主题" width="100%" />
+      <br />
+      <b>运动服 · 晄轮操场主题（运动服莲见）</b>
+      <br />
+      <sub>晴空彩旗、塑胶跑道与跑道刻纹 3D 底座（支持夜场投光灯体育场）</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/stage-rio-tactical.png" alt="作战服莉音 · 临战指令终端主题" width="100%" />
+      <br />
+      <b>作战服 · 临战终端主题（作战服莉音）</b>
+      <br />
+      <sub>透视网格甲板、随角色变色的旋转方位 HUD 与全息刻度底座</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/stage-reisa-magical.png" alt="魔法少女玲纱 · 星辉变身舞台主题" width="100%" />
+      <br />
+      <b>魔法少女 · 星辉舞台主题（魔法少女玲纱）</b>
+      <br />
+      <sub>梦幻星夜八芒星魔法阵与星晶刻纹底座（支持浅色马卡龙云海）</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 🎀 内置 7 位学生角色
+## 🎀 内置 17 套角色
 
-下载即内置 **7 套完整 3D 角色包**，全部自带专属舞台配色、动作编排、双语光环纹章与中文性格台词，无需手动配置，打开即可切换或每日轮班：
+下载即内置 **17 套完整 3D 角色包**，全部自带专属舞台配色、动作编排、双语光环纹章与中文性格台词，无需手动配置，打开即可切换或每日轮班：
 
 <div align="center">
   <img src="docs/images/roster-new5.png" alt="橘光、圣园未花、泳装未花、天雨亚子、礼服亚子 3D 角色展示" width="100%" />
@@ -72,8 +95,18 @@
 | **橘光** | `CH0242` | 晴空 | 专属旗语与车票互动动作、元气轻快节奏 |
 | **圣园未花** | `CH0069` | 粉彩 | 温柔粉彩舞台、专属星羽光环与胜利演出 |
 | **泳装未花** | `CH0294` | 夏日沙滩 | 专属夏日海湾 / 星夜沙滩场景与海玻璃底座，与原服独立共存 |
-| **天雨亚子** | `AKO` | 暮光 | 风纪委员会干练调度动作、独立任务节奏 |
-| **礼服亚子** | `CH0231` | 暮光 | 晚礼服专属姿态与胜利演出，可与原服双席同台 |
+| **天雨亚子** | `AKO` | 晴空 | 风纪委员会干练调度动作、独立任务节奏 |
+| **礼服亚子** | `CH0231` | 暮光（礼服） | 晚礼服专属姿态与胜利演出，可与原服双席同台 |
+| **锭前纱织** | `SAORI` | 临战终端 | 日常巡查、双武器切换 |
+| **礼服纱织** | `CH0259` | 暮光（礼服） | 编队待机、面具与两组胜利演出 |
+| **宇泽玲纱** | `CH0167` | 粉彩 | 信件道具与表情切换 |
+| **调月莉音** | `CH0158` | 临战终端 | 无人机与战术指令 |
+| **槌永日和** | `HIYORI` | 粉彩 | 重装背包与支援动作 |
+| **作战服莉音** | `CH0331` | 临战终端 | 护目镜与执勤动作、冰青绯红战术 HUD |
+| **作战服小时** | `CH0333` | 临战终端 | 独立轻装造型与双枪动作、电光蓝战术 HUD |
+| **运动服莲见** | `CH0190` | 晄轮操场 | 记录板、赛前热身与展翼动作、专属体育场跑道舞台 |
+| **魔法少女玲纱** | `CH0326` | 星辉魔法 | 日常、执勤和魔法支援三种形态，可与原版玲纱双席同台 |
+| **魔法少女铃美** | `CH0325` | 星辉魔法 | 魔杖互动与四段魔法演出、星夜靛紫魔法阵舞台 |
 
 ---
 
@@ -161,7 +194,7 @@
 ## 🚀 快速开始
 
 ### 直接下载安装包（推荐）
-前往 [GitHub Releases](https://github.com/princeAndRose/schale-desk/releases) 下载最新版本的 `SCHALE-Desk-vX.Y.Z-macOS-arm64.zip`，解压后将 `SCHALE Desk.app` 拖入「应用程序」即可启动（已内置 7 位学生与互动家具，开箱即用）。
+前往 [GitHub Releases](https://github.com/princeAndRose/schale-desk/releases) 下载最新版本的 `SCHALE-Desk-vX.Y.Z-macOS-arm64.zip`，解压后将 `SCHALE Desk.app` 拖入「应用程序」即可启动（本地 v2.6.0 构建内置 17 套角色与互动家具，开箱即用）。
 
 > 该构建为本地临时签名、未经过 Apple 公证；首次打开如遇 macOS 提示，可在「系统设置 → 隐私与安全性」中点击允许打开。
 
@@ -189,8 +222,29 @@ npm run package
 
 ## 🧩 继续扩展更多角色
 
-除了内置的 7 位学生，你还可以通过两种方式继续扩充你的桌面阵容：
-- **直接导入 `.glb` 模型**：在 **设置 → 角色与值班 → 从本机导入 GLB** 中选择带有骨骼与待机动作的模型文件，自动生成本机角色包。
+除了内置的 17 套角色，你还可以通过两种方式继续扩充你的桌面阵容：
+- **直接导入 `.glb` 模型**：在 **设置 → 角色与值班 → 从本机导入 GLB** 中选择带有骨骼与待机动作的模型文件，自动生成本机角色包。可多选，按文件名区分原服和换装。已有同名角色会保留。
+
+以下十套已内置。如果使用缺少相应角色包的版本，可从本机导入独立 GLB 2.0 模型。任选一列作为文件名即可，单个文件不超过 128 MB。请使用主模型，单独的 Cafe 和 Scenario 文件不会合并导入。
+
+| 中文文件名 | 英文文件名 |
+| --- | --- |
+| 纱织.glb | `Saori.glb` |
+| 礼服纱织.glb | `Saori (Dress).glb` |
+| 玲纱.glb | `Reisa.glb` |
+| 调月莉音.glb | `Rio.glb` |
+| 日和.glb | `Hiyori.glb` |
+| 作战服莉音.glb | `Rio (Battle).glb` |
+| 作战服小时.glb | `Toki (Battle).glb` |
+| 运动服莲见.glb | `Hasumi (Sportswear).glb` |
+| 魔法少女玲纱.glb | `Reisa (Magical).glb` |
+| 魔法少女铃美.glb | `Suzumi (Magical).glb` |
+
+魔法少女玲纱的内置角色包已包含支援形态。选择「魔法支援」可固定该形态，智能换装会在重任务时自动切换。需要手动导入时，请在同一次选择中加入主模型和 `Reisa (Magical) (Special).glb`。只导入主模型可使用日常、执勤两种形态，重复导入不会覆盖已有角色包。
+
+原有的橘光、圣园未花、泳装未花、天雨亚子和礼服亚子仍可用原文件名导入。
+
+
 - **编写完整角色包（Character Pack v1）**：参考 [`characters/toki`](characters/toki) 与 [`characters/hina-dress`](characters/hina-dress)，将角色文件夹放入用户角色目录（点舞台底部 **`+`** 一键打开），再点 **`刷新`** 立即加载；仓库内还附带可直接交给 AI Agent 执行的完整接入指导 [skills/add-character/SKILL.md](skills/add-character/SKILL.md)。
 
 ---
@@ -231,8 +285,8 @@ node scripts/verify-character.cjs your-character --user-dir /path/to/characters 
 
 ### 开发测试与自动发版
 ```bash
-npm test                                  # 运行全部 68 项单元测试
-npm run release:macos -- v2.4.3           # 在本机验证完整构建、签名与 ZIP/SHA256 产物
+npm test                                  # 运行全部 74 项单元测试
+npm run release:macos -- v2.6.0           # 在本机验证完整构建、签名与 ZIP/SHA256 产物
 ```
 推送形如 `vX.Y.Z` 的版本标签至远端时，[macOS public release](.github/workflows/release.yml) 工作流会自动在 Apple Silicon Runner 上完成测试、打包、校验并发布 GitHub Release。
 

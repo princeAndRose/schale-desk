@@ -17,7 +17,9 @@ function releaseInfo(tag) {
   return { version, archive: 'SCHALE-Desk-' + tag + '-macOS-arm64.zip' };
 }
 
-const BUILTIN_PACKS = ['toki', 'hina-dress', 'ako', 'ako-dress', 'hikari', 'mika', 'mika-swimsuit'];
+const BUILTIN_PACKS = ['toki', 'hina-dress', 'ako', 'ako-dress', 'hikari', 'mika', 'mika-swimsuit',
+    'saori', 'saori-dress', 'reisa', 'rio', 'hiyori', 'rio-battle', 'toki-battle',
+    'hasumi-sportswear', 'reisa-magical', 'suzumi-magical'];
 
 // Independent of the packager filter. Verify what customers will actually unzip.
 function checkPublicFiles(files) {
@@ -26,7 +28,7 @@ function checkPublicFiles(files) {
     'src/main.cjs', 'src/welcome.html', 'src/welcome.js', 'src/welcome.css',
     'src/glb.cjs', 'src/students.cjs', 'src/furniture.js', 'src/furniture-view.js',
     'src/panel.html', 'src/pet.html', 'assets/foreground-monitor', 'assets/tray.png',
-    'characters/character.schema.json',
+    'characters/character.schema.json', 'characters/reisa-magical/models/reisa-magical-special.glb',
     'node_modules/babylonjs/babylon.js', 'node_modules/babylonjs-loaders/babylonjs.loaders.js',
     ...BUILTIN_PACKS.flatMap(id => [
       `characters/${id}/character.json`,
@@ -36,7 +38,7 @@ function checkPublicFiles(files) {
   ];
   for (const file of required) assert(files.includes(file), 'Missing public file: ' + file);
   for (const id of BUILTIN_PACKS) {
-    assert(files.some(f => f.startsWith(`characters/${id}/models/`) && f.endsWith('.glb')), 'Missing model GLB for built-in pack: ' + id);
+    assert(files.includes(`characters/${id}/models/${id}.glb`), 'Missing model GLB for built-in pack: ' + id);
   }
   const packRe = new RegExp(`^characters\\/(?:${BUILTIN_PACKS.join('|')})\\/(?:(?:character|dialogue)\\.json|assets\\/avatar\\.png|(?:models|props)\\/[\\w .()-]+\\.glb)$`);
   for (const file of files) {

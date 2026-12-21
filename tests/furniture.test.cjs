@@ -181,3 +181,127 @@ test('external props must stay in their pack and reference an existing animation
   fs.writeFileSync(path.join(root,'outside.glb'),fixture());
   assert.equal(check(),false);
 });
+
+test('seven new profiles import independently from English and Chinese filenames',async t=>{
+  const root=scratch(t),dest=path.join(root,'characters');
+  const rows=[
+    ['Saori','纱织','saori','锭前纱织'],
+    ['Saori (Dress)','礼服纱织','saori-dress','礼服纱织'],
+    ['Reisa','玲纱','reisa','宇泽玲纱'],
+    ['Rio','调月莉音','rio','调月莉音'],
+    ['Hiyori','日和','hiyori','槌永日和'],
+    ['Rio (Battle)','作战服莉音','rio-battle','作战服莉音'],
+    ['Toki (Battle)','作战服小时','toki-battle','作战服小时'],
+  ];
+  const files=rows.map(([en,cn,id])=>{
+    const file=path.join(root,en+'.glb');
+    assert.equal(presetId(file),id);
+    assert.equal(presetId(cn+'.GLB'),id);
+    fs.writeFileSync(file,fixture());
+    return file;
+  });
+  assert.deepEqual(await installStudents(files,dest,['toki']),{added:rows.map(r=>r[3]),errors:[]});
+  const registry=loadCharacterRegistry(root,null);
+  assert.deepEqual(registry.errors,[]);
+  assert.equal(registry.list.length,7);
+  for(const [,,id,name] of rows){
+    const pack=registry.get(id);
+    assert.equal(pack.meta.name,name);
+    assert.equal(pack.models[0].file,'models/'+id+'.glb');
+    assert.equal(pack.meta.avatarClip,'Cafe_Idle');
+    assert.ok(pack.theme.haloShapes.length);
+  }
+  const repeat=await installStudents(files,dest);
+  assert.equal(repeat.added.length,0);
+  assert.equal(repeat.errors.length,7);
+  assert.ok(repeat.errors.every(e=>e.includes('保留原角色包')));
+});
+test('rejects partial exports and original Toki renamed as a separate outfit',async t=>{
+  for(const stem of ['Toki','Toki (Battle) (Scenario)','Rio (Battle) (Scenario)','Saori (Dress) (Cafe)','Reisa (Magical) (Special)'])
+    assert.equal(presetId(stem+'.glb'),undefined);
+  assert.equal(presetId('Rio (Armed).glb'),'rio-battle');
+  assert.equal(presetId('Toki（Battle）.GLB'),'toki-battle');
+  const root=scratch(t),dest=path.join(root,'characters'),file=path.join(root,'作战服小时.glb');
+  fs.writeFileSync(file,fixture(doc=>{doc.nodes[1].name='CH0187_B_Body';}));
+  const result=await installStudents([file],dest);
+  assert.match(result.errors[0],/原版飞鸟马时/);
+  assert.deepEqual(fs.readdirSync(dest),[]);
+});
+
+test('built-in outfit presets match the local meshes, dialogue and solo action catalog',()=>{
+  const ids=['saori','saori-dress','reisa','rio','hiyori','rio-battle','toki-battle'];
+  for(const id of ids){
+    const dir=path.resolve(__dirname,'..','characters',id);
+    const doc=readGlb(path.join(dir,'models',id+'.glb'));
+    const {manifest,dialogue}=createPack(id,doc);
+    assert.deepEqual(JSON.parse(JSON.stringify(manifest)),require(path.join(dir,'character.json')));
+    assert.deepEqual(dialogue,require(path.join(dir,'dialogue.json')));
+    assert.throws(()=>createPack(id==='rio'?'rio-battle':'rio',doc),/模型不符/);
+    const adapter=forCharacter(manifest);
+    assert.ok(!adapter.isAuxiliary('Exs'));
+    for(const name of Object.keys(manifest.cinematics.ex))assert.ok(!adapter.isAuxiliary(name));
+    for(const {mesh,node} of manifest.models[0].scaleSwitches){
+      assert.ok(doc.nodes.some(n=>n.mesh!=null && n.name===mesh));
+      assert.ok(doc.nodes.some(n=>n.mesh==null && n.name===node));
+    }
+    assert.ok(fs.existsSync(path.join(dir,manifest.meta.avatar)));
+  }
+  assert.ok(forCharacter(require('../characters/toki-battle/character.json')).isAuxiliary('Exs_Cutin_02'));
+  assert.equal(require('../characters/saori-dress/character.json').motions.daily.idle,'Formation_Idle');
+});
+
+test('sportswear and magical exports import as three packs with a paired Reisa support model',async t=>{
+  const root=scratch(t),dest=path.join(root,'characters');
+  const files=[
+    ['Reisa (Magical) (Special)','reisa-magical','reisa-magical-special'],
+    ['Hasumi (Sportswear)','hasumi-sportswear'],
+    ['魔法少女玲纱','reisa-magical'],
+    ['Suzumi (Magical)','suzumi-magical'],
+  ].map(([name,id,model=id])=>{
+    const file=path.join(root,name+'.glb');
+    fs.copyFileSync(path.join(__dirname,'../characters',id,'models',model+'.glb'),file);
+    return file;
+  });
+  assert.equal(presetId('Reisa (Magical).glb'),'reisa-magical');
+  assert.equal(presetId('运动服莲见.glb'),'hasumi-sportswear');
+  assert.equal(presetId('魔法少女铃美.glb'),'suzumi-magical');
+  assert.deepEqual(await installStudents(files,dest,['reisa']),{
+    added:['运动服莲见','魔法少女玲纱','魔法少女铃美'],errors:[],
+  });
+  const registry=loadCharacterRegistry(root,null);
+  assert.deepEqual(registry.errors,[]);
+  assert.equal(registry.list.length,3);
+  for(const id of ['hasumi-sportswear','reisa-magical','suzumi-magical']){
+    const pack=registry.get(id);
+    for(const file of ['character.json','dialogue.json'])
+      assert.deepEqual(require(path.join(dest,id,file)),require(path.join(__dirname,'../characters',id,file)));
+    const clips=pack.models.flatMap(m=>readGlb(path.join(dest,id,m.file)).animations.map(a=>a.name));
+    const c=forCharacter(pack);
+    assert.equal(clips.filter(n=>!c.isAuxiliary(n)).length,{'hasumi-sportswear':29,'reisa-magical':16,'suzumi-magical':35}[id]);
+    for(const form of pack.forms){
+      for(const name of [c.idle(form.key),c.working(form.key),...c.enter(form.key),...c.combo(form.key)])
+        assert.ok(clips.includes(name) && !c.isAuxiliary(name),name);
+    }
+  }
+  const reisa=registry.get('reisa-magical'),c=forCharacter(reisa);
+  assert.equal(reisa.models.length,2);
+  assert.equal(c.form({formStrategy:'smart'},{heavy:true},'working'),'support');
+  assert.equal(c.form({formStrategy:'special'},null,'idle'),'support');
+  assert.equal(c.clipForm('Normal_Idle','support'),'support');
+  assert.deepEqual(c.enter('support'),['Appear']);
+  assert.equal(c.idle('support'),'Normal_Idle');
+  assert.equal(c.idle('daily'),'Cafe_Idle');
+});
+test('unpaired or mismatched magical support files never leave a partial pack',async t=>{
+  const root=scratch(t),dest=path.join(root,'characters');
+  const main=path.join(root,'Reisa (Magical).glb');
+  const special=path.join(root,'Reisa (Magical) (Special).glb');
+  const models=path.join(__dirname,'../characters/reisa-magical/models');
+  fs.copyFileSync(path.join(models,'reisa-magical.glb'),main);
+  fs.copyFileSync(main,special);
+  assert.match((await installStudents([special],dest)).errors[0],/同时选择/);
+  assert.match((await installStudents([main,special],dest)).errors[0],/不匹配/);
+  assert.deepEqual(fs.readdirSync(dest),[]);
+  assert.deepEqual((await installStudents([main],dest)).added,['魔法少女玲纱']);
+  assert.equal(loadCharacterRegistry(root,null).get('reisa-magical').models.length,1);
+});

@@ -65,18 +65,25 @@
   const bottomRingMat=solid('ring-bottom','#b9ecff');bottomRingMat.emissiveColor=B.Color3.FromHexString('#7cdbff');bottomRingMat.disableLighting=true;bottomRingMat.alpha=.55;
   bottomRing.material=bottomRingMat;bottomRing.parent=stage;bottomRing.position.y=-.059;
   const stageParts=[stageMesh,stageTop,stageAura,ring,innerRing,bottomRing];
+  const DARK_DEFAULT_PRESETS=new Set(['spotlight','tactical','magical']);
   function styleStage(theme,uiTheme='light',settingsTheme='system') {
     const preset=theme?.stagePreset || 'sky';
     const isDark=isPet
       ? uiTheme==='dark'
-      : (settingsTheme==='light'?false:(settingsTheme==='dark'?true:preset==='spotlight'));
+      : (settingsTheme==='light'?false:(settingsTheme==='dark'?true:DARK_DEFAULT_PRESETS.has(preset)));
     const accent=theme?.accentBright || '#49cbf8';
+    const secondary=theme?.secondary || accent;
+    const cta=theme?.cta || '#ffe273';
     const halo=theme?.haloColor || accent;
     const tctx=stageTopTex.getContext();
     tctx.clearRect(0,0,256,256);
     const tg=tctx.createRadialGradient(108,96,12,128,128,126);
     const rgbAccent=B.Color3.FromHexString(accent);
+    const rgbSec=B.Color3.FromHexString(secondary);
+    const rgbCta=B.Color3.FromHexString(cta);
     const ar=Math.round(rgbAccent.r*255),agC=Math.round(rgbAccent.g*255),ab=Math.round(rgbAccent.b*255);
+    const secR=Math.round(rgbSec.r*255),secG=Math.round(rgbSec.g*255),secB=Math.round(rgbSec.b*255);
+    const ctaR=Math.round(rgbCta.r*255),ctaG=Math.round(rgbCta.g*255),ctaB=Math.round(rgbCta.b*255);
     if(isDark && preset==='spotlight') {
       tg.addColorStop(0,'rgba(246,236,255,0.48)');
       tg.addColorStop(.52,'rgba(116,94,160,0.44)');
@@ -85,6 +92,30 @@
       stageSideMat.diffuseColor=B.Color3.FromHexString('#2f2a4a');
       stageSideMat.emissiveColor=B.Color3.FromHexString(theme?.accentDeep || '#4c2c7a').scale(.44);
       stageSideMat.alpha=.78;
+    } else if(isDark && preset==='tactical') {
+      tg.addColorStop(0,`rgba(${Math.round(145+ar*.42)},${Math.round(160+agC*.36)},${Math.round(178+ab*.30)},0.34)`);
+      tg.addColorStop(.50,'rgba(14,34,62,0.72)');
+      tg.addColorStop(.84,`rgba(${ar},${agC},${ab},0.34)`);
+      tg.addColorStop(1,`rgba(${Math.round(175+ar*.3)},${Math.round(188+agC*.25)},${Math.round(202+ab*.2)},0.84)`);
+      stageSideMat.diffuseColor=B.Color3.FromHexString('#0d223d');
+      stageSideMat.emissiveColor=rgbAccent.scale(.34);
+      stageSideMat.alpha=.82;
+    } else if(isDark && preset==='magical') {
+      tg.addColorStop(0,'rgba(255,242,255,0.46)');
+      tg.addColorStop(.48,`rgba(${Math.round(46+ar*.28)},${Math.round(26+agC*.22)},${Math.round(92+ab*.28)},0.56)`);
+      tg.addColorStop(.82,`rgba(${secR},${secG},${secB},0.36)`);
+      tg.addColorStop(1,`rgba(${Math.round(200+ctaR*.2)},${Math.round(190+ctaG*.24)},${Math.round(215+ctaB*.15)},0.86)`);
+      stageSideMat.diffuseColor=B.Color3.FromHexString('#2e1c54');
+      stageSideMat.emissiveColor=B.Color3.Lerp(rgbAccent,rgbSec,.45).scale(.42);
+      stageSideMat.alpha=.80;
+    } else if(isDark && preset==='track') {
+      tg.addColorStop(0,'rgba(222,244,255,0.44)');
+      tg.addColorStop(.52,'rgba(32,58,98,0.58)');
+      tg.addColorStop(.84,'rgba(128,186,238,0.40)');
+      tg.addColorStop(1,'rgba(248,244,232,0.86)');
+      stageSideMat.diffuseColor=B.Color3.FromHexString('#1e375e');
+      stageSideMat.emissiveColor=B.Color3.FromHexString('#3b7cb8').scale(.40);
+      stageSideMat.alpha=.80;
     } else if(isDark && preset==='beach') {
       tg.addColorStop(0,'rgba(196,248,255,0.46)');
       tg.addColorStop(.50,'rgba(28,116,148,0.52)');
@@ -109,6 +140,30 @@
       stageSideMat.diffuseColor=B.Color3.FromHexString('#94e4f0');
       stageSideMat.emissiveColor=B.Color3.FromHexString('#48d4ea').scale(.34);
       stageSideMat.alpha=.80;
+    } else if(preset==='track') {
+      tg.addColorStop(0,'rgba(255,254,252,0.96)');
+      tg.addColorStop(.52,'rgba(236,248,255,0.90)');
+      tg.addColorStop(.82,'rgba(244,186,168,0.80)');
+      tg.addColorStop(1,'rgba(255,252,244,0.98)');
+      stageSideMat.diffuseColor=B.Color3.FromHexString('#f0b6a2');
+      stageSideMat.emissiveColor=B.Color3.FromHexString('#e48876').scale(.24);
+      stageSideMat.alpha=.82;
+    } else if(preset==='tactical') {
+      tg.addColorStop(0,'rgba(255,255,255,0.96)');
+      tg.addColorStop(.56,'rgba(234,245,254,0.90)');
+      tg.addColorStop(.86,`rgba(${Math.round(150+ar*.38)},${Math.round(166+agC*.34)},${Math.round(180+ab*.30)},0.74)`);
+      tg.addColorStop(1,'rgba(255,255,255,0.98)');
+      stageSideMat.diffuseColor=B.Color3.FromHexString('#bedcf0');
+      stageSideMat.emissiveColor=rgbAccent.scale(.32);
+      stageSideMat.alpha=.80;
+    } else if(preset==='magical') {
+      tg.addColorStop(0,'rgba(255,252,255,0.96)');
+      tg.addColorStop(.50,`rgba(${Math.round(212+ar*.16)},${Math.round(196+agC*.20)},${Math.round(220+ab*.14)},0.88)`);
+      tg.addColorStop(.84,`rgba(${Math.round(180+secR*.28)},${Math.round(170+secG*.28)},${Math.round(202+secB*.20)},0.78)`);
+      tg.addColorStop(1,'rgba(255,250,236,0.98)');
+      stageSideMat.diffuseColor=B.Color3.FromHexString('#ebd2f6');
+      stageSideMat.emissiveColor=B.Color3.Lerp(rgbAccent,rgbSec,.45).scale(.30);
+      stageSideMat.alpha=.80;
     } else {
       tg.addColorStop(0,'rgba(255,255,255,0.95)');
       tg.addColorStop(.60,'rgba(234,248,255,0.89)');
@@ -126,6 +181,61 @@
       tctx.lineWidth=3.2;
       tctx.beginPath();tctx.arc(128,128,74,0.3,2.35);tctx.stroke();
       tctx.beginPath();tctx.arc(128,128,98,3.25,5.35);tctx.stroke();
+      tctx.restore();
+    } else if(preset==='track') {
+      // Athletic running-lane arc lines & crisp starting-line dashes on the acrylic cap.
+      tctx.save();tctx.beginPath();tctx.arc(128,128,122,0,Math.PI*2);tctx.clip();
+      tctx.strokeStyle=isDark?'rgba(255,244,218,0.36)':'rgba(255,255,255,0.82)';
+      tctx.lineWidth=2.6;
+      for(const rad of [74,90,106]) {
+        tctx.beginPath();tctx.arc(128,128,rad,0.18,Math.PI-0.18);tctx.stroke();
+        tctx.beginPath();tctx.arc(128,128,rad,Math.PI+0.18,Math.PI*2-0.18);tctx.stroke();
+      }
+      tctx.strokeStyle=isDark?'rgba(255,226,147,0.45)':'rgba(239,135,150,0.42)';
+      tctx.lineWidth=2;
+      tctx.beginPath();tctx.moveTo(128,16);tctx.lineTo(128,56);tctx.moveTo(128,200);tctx.lineTo(128,240);tctx.stroke();
+      tctx.restore();
+    } else if(preset==='tactical') {
+      // Precision holographic telemetry reticle, segmented arcs & cardinal ticks.
+      tctx.save();tctx.beginPath();tctx.arc(128,128,122,0,Math.PI*2);tctx.clip();
+      tctx.strokeStyle=isDark?`rgba(${ar},${agC},${ab},0.48)`:`rgba(${ar},${agC},${ab},0.55)`;
+      tctx.lineWidth=2;
+      tctx.setLineDash([14,8]);
+      tctx.beginPath();tctx.arc(128,128,98,0,Math.PI*2);tctx.stroke();
+      tctx.setLineDash([]);
+      tctx.lineWidth=1.5;
+      tctx.beginPath();tctx.arc(128,128,74,0,Math.PI*2);tctx.stroke();
+      for(let i=0;i<12;i++) {
+        const a=i*Math.PI/6;
+        const r0=i%3===0?82:92,r1=114;
+        tctx.beginPath();
+        tctx.moveTo(128+Math.cos(a)*r0,128+Math.sin(a)*r0);
+        tctx.lineTo(128+Math.cos(a)*r1,128+Math.sin(a)*r1);
+        tctx.stroke();
+      }
+      tctx.restore();
+    } else if(preset==='magical') {
+      // Delicate 8-point celestial star filigree & perimeter star-nodes.
+      tctx.save();tctx.beginPath();tctx.arc(128,128,122,0,Math.PI*2);tctx.clip();
+      tctx.strokeStyle=isDark?`rgba(${ctaR},${ctaG},${ctaB},0.48)`:`rgba(${ar},${agC},${ab},0.44)`;
+      tctx.lineWidth=1.8;
+      tctx.beginPath();tctx.arc(128,128,104,0,Math.PI*2);tctx.stroke();
+      tctx.beginPath();tctx.arc(128,128,92,0,Math.PI*2);tctx.stroke();
+      for(let k=0;k<2;k++) {
+        const rot=k*Math.PI/4;
+        tctx.beginPath();
+        for(let i=0;i<4;i++) {
+          const a=rot+i*Math.PI/2;
+          const x=128+Math.cos(a)*92,y=128+Math.sin(a)*92;
+          if(i===0)tctx.moveTo(x,y);else tctx.lineTo(x,y);
+        }
+        tctx.closePath();tctx.stroke();
+      }
+      tctx.fillStyle=isDark?'rgba(255,246,196,0.68)':`rgba(${secR},${secG},${secB},0.55)`;
+      for(let i=0;i<8;i++) {
+        const a=i*Math.PI/4;
+        tctx.beginPath();tctx.arc(128+Math.cos(a)*104,128+Math.sin(a)*104,2.8,0,Math.PI*2);tctx.fill();
+      }
       tctx.restore();
     }
     // Subtle glossy diagonal acrylic sweep across top cap.
@@ -293,7 +403,9 @@
     };
   }
   function findGeometryMeshes(container,name) {
-    return container.meshes.filter(mesh=>mesh.getTotalVertices()>0 && !mesh.metadata?.decoration && mesh.name===name);
+    // Babylon splits glTF meshes with multiple materials into primitive children.
+    return container.meshes.filter(mesh=>mesh.getTotalVertices()>0 && !mesh.metadata?.decoration &&
+      (mesh.name===name || (mesh.parent?.name===name && mesh.name.startsWith(name+'_primitive'))));
   }
   async function loadModel(modelSpec,toonSpec,adapter,gen) {
     const container=await B.SceneLoader.LoadAssetContainerAsync(modelSpec.rootUrl,modelSpec.fileName,scene);
@@ -352,7 +464,8 @@
       for(const mesh of outlineMeshes)mesh.metadata.baseOutline=baseOutlineWidth*inv;
     }
     const morphSet=new Set(modelSpec.morphSwitches || []);
-    const hiddenForms=container.meshes.filter(mesh=>mesh.getTotalVertices()>0 && morphSet.has(mesh.name) && mesh.morphTargetManager?.numTargets===1);
+    const hiddenForms=[...morphSet].flatMap(name=>findGeometryMeshes(container,name))
+      .filter(mesh=>mesh.morphTargetManager?.numTargets===1);
     const scaleSwitches=(modelSpec.scaleSwitches || []).map(sw=>({
       meshName:sw.mesh,
       meshes:findGeometryMeshes(container,sw.mesh),
@@ -523,12 +636,12 @@
     }
     window.dispatchEvent(new CustomEvent('toki-ready',{detail:{catalog,character:pack,portrait}}));
   }
-  function indexedBounds(model) {
+  function indexedBounds(model,excluded=null) {
     let minX=Infinity,minY=Infinity,minZ=Infinity,maxX=-Infinity,maxY=-Infinity,maxZ=-Infinity;
     const local=new B.Vector3(),world=new B.Vector3();
     model.container.skeletons.forEach(s=>s.prepare());
     for(const mesh of model.container.meshes) {
-      if(!mesh.getTotalVertices() || !mesh.isVisible || mesh.metadata?.decoration)continue;
+      if(!mesh.getTotalVertices() || !mesh.isVisible || mesh.metadata?.decoration || excluded?.has(mesh))continue;
       mesh.computeWorldMatrix(true);
       const positions=mesh.getPositionData(true,true),rawIdx=mesh.getIndices();
       if(!positions || !rawIdx?.length)continue;
@@ -669,11 +782,15 @@
     const group=model.container.animationGroups[Number(clip.id.split(':')[1])];
     group.start(false);group.pause();
     let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);
+    // During pre-sampling the current clip may still be the previous one.
+    const override=C.clipOverride(clip.name);
+    const ignored=[override?.hideMeshes,override?.excludeFromFraming].filter(Array.isArray).flat();
+    const excluded=ignored.length?new Set(ignored.flatMap(name=>findGeometryMeshes(model.container,name))):null;
     // Sample 3 evenly spaced indexed poses (start, mid, end) to stay accurate without blocking load.
     const steps=2;
     for(let i=0;i<=steps;i++) {
       group.goToFrame(group.from+(group.to-group.from)*i/steps);render();
-      const box=indexedBounds(model);
+      const box=indexedBounds(model,excluded);
       min=B.Vector3.Minimize(min,box.min);max=B.Vector3.Maximize(max,box.max);
     }
     const box={min,max};

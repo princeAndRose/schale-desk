@@ -1,7 +1,7 @@
 {
   "name": "toki-desktop-pet",
   "productName": "SCHALE Desk",
-  "version": "2.4.3",
+  "version": "2.6.0",
   "private": true,
   "description": "蔚蓝档案多角色实时 3D 桌面陪伴与本机 Agent 状态联动",
   "main": "src/main.cjs",

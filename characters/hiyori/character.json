@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "hiyori",
+    "name": "槌永日和",
+    "displayName": "槌永日和",
+    "nativeName": "槌永 ヒヨリ",
+    "code": "HIYORI",
+    "badge": "HIYORI",
+    "school": "阿里乌斯",
+    "club": "阿里乌斯小队",
+    "companionNote": "老师，等你有空了，可以一起看这本杂志吗？",
+    "bubbleStyle": "soft",
+    "dialogueFile": "dialogue.json",
+    "avatar": "assets/avatar.png",
+    "avatarClip": "Cafe_Idle",
+    "avatarHeight": 0.86,
+    "avatarLift": 0.15,
+    "avatarYaw": 0,
+    "avatarFraction": 0.25
+  },
+  "theme": {
+    "stagePreset": "pastel",
+    "accent": "#7265a0",
+    "accentBright": "#c8b6f5",
+    "accentDeep": "#514673",
+    "secondary": "#83cabc",
+    "cta": "#ffe49a",
+    "ctaInk": "#22213c",
+    "haloColor": "#c8b6f5",
+    "watermarkText": "HIYORI",
+    "sparkColors": [
+      "#c8b6f5",
+      "#ffe49a",
+      "#83cabc",
+      "#ffffff"
+    ],
+    "cutinBg": [
+      "#514673",
+      "#7265a0",
+      "#c8b6f5"
+    ],
+    "haloShapes": [
+      {
+        "tag": "ellipse",
+        "attrs": {
+          "cx": 60,
+          "cy": 60,
+          "rx": 46,
+          "ry": 34,
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      },
+      {
+        "tag": "path",
+        "attrs": {
+          "d": "M60 9 V43 M60 77 V111 M31 60 H89",
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": 3
+        }
+      }
+    ]
+  },
+  "toon": {
+    "faceMaterialPattern": "Face|Eye|Mouth|Eyebrow",
+    "outlineColor": "#25273e",
+    "rimStrength": 0.32,
+    "haloGlowInner": [
+      0.784,
+      0.714,
+      0.961
+    ]
+  },
+  "models": [
+    {
+      "key": "hiyori",
+      "file": "models/hiyori.glb",
+      "standClip": "Cafe_Idle",
+      "referenceHeight": true,
+      "headBone": "Bip001 Head",
+      "footBones": [
+        "Bip001 L Foot",
+        "Bip001 R Foot"
+      ],
+      "spineBone": "Bip001 Spine1",
+      "haloNode": "Hiyori_Original_Halo",
+      "haloMesh": "Hiyori_Original_Halo",
+      "bodyMeshPattern": "[Bb]ody|BODY",
+      "topMeshPattern": "[Bb]ody|BODY",
+      "outlineExcludePattern": "Eye|Mouth|Eyebrow|Halo|Frill|Ribbon|Veil|Ticket",
+      "morphSwitches": [
+        "Mouth_205",
+        "Mouth_303",
+        "Mouth_402",
+        "Mouth_502",
+        "Mouth_506",
+        "Mouth_507",
+        "Mouth_604"
+      ],
+      "weaponMeshes": [
+        "Hiyori_Original_Weapon"
+      ],
+      "scaleSwitches": [
+        {
+          "mesh": "Hiyori_Original_Weapon",
+          "node": "Bip001_Weapon",
+          "threshold": 0.03
+        },
+        {
+          "mesh": "Hiyori_Original_Backpack_Outline",
+          "node": "bone_bag_main",
+          "threshold": 0.02
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "key": "daily",
+      "slot": "daily",
+      "label": "日常",
+      "strategyLabel": "纯日常",
+      "model": "hiyori"
+    },
+    {
+      "key": "combat",
+      "slot": "combat",
+      "label": "执勤",
+      "strategyLabel": "执勤常驻",
+      "model": "hiyori"
+    }
+  ],
+  "motions": {
+    "daily": {
+      "idle": "Cafe_Idle",
+      "working": "Cafe_Idle",
+      "pickup": "Cafe_Reaction",
+      "moveIng": "Cafe_Walk",
+      "callsign": "Tactical_Start",
+      "panic": "Cafe_Reaction",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Tactical_Start"
+      ],
+      "combo": [
+        "Tactical_Start",
+        "Exs"
+      ],
+      "victory": [
+        "Tactical_Start"
+      ],
+      "victoryLight": [
+        "Tactical_Start"
+      ],
+      "ambient": [
+        "Cafe_Reaction",
+        "Tactical_Start"
+      ],
+      "activities": [
+        {
+          "id": "daily-0",
+          "clips": [
+            "Cafe_Reaction"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        },
+        {
+          "id": "daily-1",
+          "clips": [
+            "Tactical_Start"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Tactical_Start",
+            "Exs"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ]
+    },
+    "combat": {
+      "idle": "Formation_Idle",
+      "working": "Formation_Idle",
+      "pickup": "Cafe_Reaction",
+      "moveIng": "Cafe_Walk",
+      "callsign": "Tactical_Start",
+      "panic": "Cafe_Reaction",
+      "touch": [
+        "Cafe_Reaction"
+      ],
+      "rapid": [
+        "Cafe_Reaction"
+      ],
+      "combo": [
+        "Tactical_Start",
+        "Exs"
+      ],
+      "victory": [
+        "Exs"
+      ],
+      "victoryLight": [
+        "Tactical_Start"
+      ],
+      "ambient": [
+        "Tactical_Start"
+      ],
+      "activities": [
+        {
+          "id": "duty-0",
+          "clips": [
+            "Tactical_Start"
+          ],
+          "sticker": "note",
+          "lineKind": "activity"
+        }
+      ],
+      "rareActivities": [
+        {
+          "id": "daily-finale",
+          "clips": [
+            "Tactical_Start",
+            "Exs"
+          ],
+          "sticker": "sparkle",
+          "lineKind": "rare",
+          "noCutin": true
+        }
+      ],
+      "enter": [
+        "Tactical_Start"
+      ],
+      "reload": [],
+      "attack": []
+    }
+  },
+  "formRules": {
+    "defaultForm": "combat",
+    "matchers": [
+      {
+        "pattern": "^Cafe_",
+        "form": "daily"
+      }
+    ],
+    "stableFraming": [
+      "Cafe_Idle",
+      "Formation_Idle"
+    ],
+    "auxiliaryPattern": "Rootmotion|_Machine$|Take 001|^Mesh$|^Exs_(Root|Drone)$|^Exs_Cutin$",
+    "humanOutlierPattern": "^Exs_|^Cutin$|^Vital_(Death|Retreat|Dying)|^Move_Jump",
+    "clipOverrides": {
+      "Cafe_Idle": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "Hiyori_Original_Weapon"
+          ]
+        }
+      },
+      "Cafe_Walk": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "Hiyori_Original_Weapon"
+          ]
+        }
+      },
+      "Cafe_Reaction": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "Hiyori_Original_Weapon"
+          ]
+        }
+      },
+      "Tactical_Start": {
+        "hideMeshesWhenForm": {
+          "daily": [
+            "Hiyori_Original_Weapon"
+          ]
+        }
+      }
+    },
+    "labels": {
+      "Cafe_Walk": "漫步",
+      "Formation_Idle": "执勤待机",
+      "Tactical_Start": "确认指令",
+      "Cafe_Reaction": "互动回应",
+      "Cafe_Idle": "待机",
+      "Exs": "EX · 远方来信"
+    }
+  },
+  "cinematics": {
+    "ex": {
+      "Exs": {
+        "code": "EX SKILL",
+        "title": "远方来信",
+        "zoom": 0.92
+      }
+    }
+  },
+  "props": [
+    {
+      "id": "tea-cart",
+      "label": "午后茶点车",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "tea-cart",
+      "characterClip": "Cafe_Reaction"
+    },
+    {
+      "id": "grand-piano",
+      "label": "暮光三角钢琴",
+      "status": "ready",
+      "mode": "idle-long",
+      "builtin": "piano",
+      "characterClip": "Tactical_Start"
+    }
+  ]
+}

@@ -62,16 +62,18 @@
       svg.append(node);
     }
   }
+  const STAGE_PRESETS=['sky','spotlight','pastel','beach','track','tactical','magical'];
+  const DARK_DEFAULT_PRESETS=new Set(['spotlight','tactical','magical']);
   function applyStageTheme(character,settingsTheme,resolvedTheme) {
     const root=document.documentElement;
     const theme=character?.theme || {};
-    const preset=['sky','spotlight','pastel','beach'].includes(theme.stagePreset)?theme.stagePreset:'sky';
-    // Honor explicit user light/dark override; under "system", let spotlight characters shine in twilight.
+    const preset=STAGE_PRESETS.includes(theme.stagePreset)?theme.stagePreset:'sky';
+    // Honor explicit user light/dark override; under "system", let spotlight/tactical/magical shine in dark tone.
     const tone=settingsTheme==='light'
       ? 'light'
       : settingsTheme==='dark'
         ? 'dark'
-        : (preset==='spotlight'?'dark':'light');
+        : (DARK_DEFAULT_PRESETS.has(preset)?'dark':'light');
     root.dataset.theme=resolvedTheme || tone;
     root.dataset.stagePreset=preset;
     root.dataset.stageTone=tone;
@@ -131,6 +133,21 @@
     if(form!=='all' && !forms.some(f=>f.key===form))form='all';
     filterSel.value=form;
   }
+  const grid=$('character-grid');
+  function updateDockEdges() {
+    const remaining=grid.scrollWidth-grid.clientWidth-grid.scrollLeft;
+    grid.classList.toggle('more-left',grid.scrollLeft>1);
+    grid.classList.toggle('more-right',remaining>1);
+  }
+  function revealCurrentCard() {
+    const current=grid.querySelector('.standee.active');
+    if(current && grid.scrollWidth>grid.clientWidth)
+      current.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    updateDockEdges();
+  }
+  // The drawer can narrow the dock after the initial roster render.
+  new ResizeObserver(revealCurrentCard).observe(grid);
+  grid.addEventListener('scroll',updateDockEdges,{passive:true});
   function renderRoster(value) {
     const list=value.characters || [];
     const s=value.settings;
@@ -149,7 +166,6 @@
     rosterKey=key;
 
     const tilts=[-2.1,1.6,-1.4,1.9,-1.7,1.4];
-    const grid=$('character-grid');
     grid.replaceChildren();
     list.forEach((c,idx)=>{
       const isPrimary=(resolved.primary || s.activeCharacter)===c.id;
@@ -157,6 +173,7 @@
       const card=make('button','standee');
       card.type='button';
       card.dataset.character=c.id;
+      card.classList.toggle('long-name',c.displayName.length>5);
       card.title=s.dutyMode==='rotate'?`今天请${c.displayName}值班，明天恢复轮换`:`${c.displayName} · ${c.code}`;
       card.setAttribute('role','option');
       card.setAttribute('aria-label',s.dutyMode==='rotate'?`今日值班 · ${c.displayName}`:`切换到 ${c.displayName}`);
@@ -191,6 +208,7 @@
       });
       grid.append(card);
     });
+    revealCurrentCard();
 
     document.querySelectorAll('#duty-mode [data-duty]').forEach(btn=>{
       const checked=btn.dataset.duty===s.dutyMode;
@@ -549,6 +567,14 @@
     }
   }
   $('toggle-drawer').addEventListener('click',event=>{instantKeyboard(event);setDrawerCollapsed(!document.body.classList.contains('drawer-collapsed'));});
+  // Leave horizontal trackpad gestures, Shift+wheel and pinch zoom to Chromium.
+  grid.addEventListener('wheel',event=>{
+    if(event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY || grid.scrollWidth<=grid.clientWidth)return;
+    const unit=event.deltaMode===WheelEvent.DOM_DELTA_PAGE?grid.clientWidth:
+      event.deltaMode===WheelEvent.DOM_DELTA_LINE?20:1;
+    grid.scrollLeft+=event.deltaY*unit;
+    event.preventDefault();
+  },{passive:false});
   $('manage-duty').addEventListener('click',()=>{switchTab('settings');$('settings-pane').scrollTop=0;$('tab-settings').focus();});
   document.addEventListener('keydown',event=>{
     instantKeyboard(event);

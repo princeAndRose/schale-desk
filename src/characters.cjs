@@ -96,7 +96,7 @@ function validateCharacterPack(manifest, { packDir = null, dialogue = null } = {
   const theme = manifest.theme;
   if (!isObj(theme)) errors.push('theme is required');
   else {
-    if (!['sky', 'spotlight', 'pastel', 'beach'].includes(theme.stagePreset)) errors.push('theme.stagePreset must be sky, spotlight, pastel, or beach');
+    if (!['sky', 'spotlight', 'pastel', 'beach', 'track', 'tactical', 'magical'].includes(theme.stagePreset)) errors.push('theme.stagePreset must be sky, spotlight, pastel, beach, track, tactical, or magical');
     for (const field of ['accent', 'accentBright', 'accentDeep', 'cta', 'ctaInk', 'secondary', 'haloColor']) {
       if (!HEX_RE.test(theme[field] || '')) errors.push(`theme.${field} must be a 6-digit hex color`);
     }
@@ -339,17 +339,29 @@ function loadCharacterRegistry(rootDir, userDataDir, extraUserDirs = []) {
           } catch { /* Missing or invalid example data never disables the user pack. */ }
         }
       }
-      // Upgrade legacy Swimsuit Mika user packs (sky -> beach) in memory without touching user files.
-      if (!builtin && loaded.id==='mika-swimsuit' && loaded.pack.theme?.stagePreset==='sky') {
-        let targetPreset=packs.get(loaded.id)?.theme?.stagePreset;
-        if(!targetPreset) {
-          const example=path.join(rootDir,'characters',loaded.id,'character.json');
-          if(fs.existsSync(example)) {
-            try { targetPreset=JSON.parse(fs.readFileSync(example,'utf8')).theme?.stagePreset; }
+      // Upgrade legacy user-dir stage presets to the themed series in memory without rewriting user files.
+      const LEGACY_STAGE_UPGRADES = {
+        'mika-swimsuit': ['sky', 'beach'],
+        'ako': ['spotlight', 'sky'],
+        'hasumi-sportswear': ['sky', 'track'],
+        'rio': ['spotlight', 'tactical'],
+        'rio-battle': ['spotlight', 'tactical'],
+        'saori': ['spotlight', 'tactical'],
+        'toki-battle': ['sky', 'tactical'],
+        'reisa-magical': ['pastel', 'magical'],
+        'suzumi-magical': ['spotlight', 'magical'],
+      };
+      const legacyUpgrade = !builtin ? LEGACY_STAGE_UPGRADES[loaded.id] : null;
+      if (legacyUpgrade && loaded.pack.theme?.stagePreset === legacyUpgrade[0]) {
+        let targetPreset = packs.get(loaded.id)?.theme?.stagePreset;
+        if (!targetPreset) {
+          const example = path.join(rootDir, 'characters', loaded.id, 'character.json');
+          if (fs.existsSync(example)) {
+            try { targetPreset = JSON.parse(fs.readFileSync(example, 'utf8')).theme?.stagePreset; }
             catch { /* Never disable user pack on unreadable template. */ }
           }
         }
-        if(targetPreset==='beach')loaded.pack.theme={...loaded.pack.theme,stagePreset:'beach'};
+        if (targetPreset === legacyUpgrade[1]) loaded.pack.theme = { ...loaded.pack.theme, stagePreset: targetPreset };
       }
       dirs.set(loaded.id, loaded.dir);
       packs.set(loaded.id, loaded.pack);

@@ -11,7 +11,7 @@ const {stackBounds,speechBounds,cutinBounds,agentForBundle,startForegroundMonito
 const {ID_RE,normalizeStrategy,loadCharacterRegistry,resolveDuty,dutyPatch,localDateKey}=require('./characters.cjs');
 const {profileFor,ambientDelay,AttentionQueue}=require('./rhythm.js');
 const Furniture=require('./furniture.js');
-const {installStudents}=require('./students.cjs');
+const {installStudents,supportedNames}=require('./students.cjs');
 const {timePeriod,idlePhase,LifeStore,pickActivity,pickWanderTarget}=require('./life.cjs');
 
 protocol.registerSchemesAsPrivileged([{
@@ -790,7 +790,11 @@ function openPanel(tab='overview') {
   if(panel && !panel.isDestroyed()){panel.show();panel.focus();send(panel,{type:'tab',tab});return;}
   preview=null;
   const preset=seatPack('primary')?.theme?.stagePreset || 'sky';
-  const bg=preset==='spotlight'?'#15182b':(nativeTheme.shouldUseDarkColors?(preset==='beach'?'#0d2238':'#111e2d'):(preset==='beach'?'#d8f4ff':'#eef7fd'));
+  const darkDefaults=new Set(['spotlight','tactical','magical']);
+  const tone=settings.theme==='light'?'light':settings.theme==='dark'?'dark':(darkDefaults.has(preset)?'dark':'light');
+  const darkBgs={spotlight:'#15182b',beach:'#0d2238',track:'#10213b',tactical:'#081120',magical:'#171030'};
+  const lightBgs={beach:'#d8f4ff',track:'#e6f4ff',tactical:'#eef6fc',magical:'#fdf2fa',spotlight:'#f5efff'};
+  const bg=tone==='dark'?(darkBgs[preset] || '#111e2d'):(lightBgs[preset] || '#eef7fd');
   panel=new BrowserWindow({width:1120,height:760,minWidth:940,minHeight:660,
     title:'SCHALE Desk',backgroundColor:bg,titleBarStyle:'hiddenInset',
     trafficLightPosition:{x:18,y:15},show:false,
@@ -1459,8 +1463,8 @@ ipcMain.handle('toki:command',async(event,command)=>{
     case 'import-students': {
       if(event.sender!==panel?.webContents)throw new Error('只能从角色面板导入');
       const selected=await dialog.showOpenDialog(panel,{
-        title:'导入橘光、未花或亚子',buttonLabel:'导入本机角色',
-        message:'支持 Hikari.glb、Mika.glb、Mika (Swimsuit).glb、Ako.glb 和 Ako (Dress).glb。请选用有权使用的本机文件，已有角色包会保留。',
+        title:'导入本机角色模型',buttonLabel:'导入本机角色',
+        message:`支持${supportedNames}。请选择有权使用的 GLB 文件，可多选。已有角色包会保留。`,
         properties:['openFile','multiSelections'],filters:[{name:'Binary glTF',extensions:['glb']}],
       });
       if(selected.canceled || !selected.filePaths.length)return null;

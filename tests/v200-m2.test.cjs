@@ -207,3 +207,39 @@ test('legacy user-dir mika-swimsuit pack (sky) upgrades to beach in memory witho
   const customReg = loadCharacterRegistry(realRoot, userDir);
   assert.equal(customReg.get('mika-swimsuit').theme.stagePreset, 'pastel');
 });
+
+test('themed stage series maps track, tactical, magical cleanly and reserves spotlight for dresses', t => {
+  const realRoot = path.resolve(__dirname, '..');
+  const reg = loadCharacterRegistry(realRoot, null);
+  assert.deepEqual(reg.errors, []);
+  const byId = id => reg.get(id)?.theme?.stagePreset;
+
+  // Spotlight is strictly Dress-exclusive across all built-in packs.
+  const spotlightIds = reg.list.filter(p => p.theme.stagePreset === 'spotlight').map(p => p.meta.id).sort();
+  assert.deepEqual(spotlightIds, ['ako-dress', 'hina-dress', 'saori-dress']);
+
+  // New series assignments + uniform reclassification.
+  assert.equal(byId('ako'), 'sky');
+  assert.equal(byId('hasumi-sportswear'), 'track');
+  assert.equal(byId('rio'), 'tactical');
+  assert.equal(byId('rio-battle'), 'tactical');
+  assert.equal(byId('saori'), 'tactical');
+  assert.equal(byId('toki-battle'), 'tactical');
+  assert.equal(byId('reisa-magical'), 'magical');
+  assert.equal(byId('suzumi-magical'), 'magical');
+
+  // Legacy user-dir ako (spotlight) upgrades to sky in memory without modifying disk.
+  const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'schale-series-upgrade-'));
+  t.after(() => fs.rmSync(userDir, { recursive: true, force: true }));
+  const akoDst = path.join(userDir, 'characters', 'ako');
+  fs.mkdirSync(path.join(akoDst, 'models'), { recursive: true });
+  const akoSrc = JSON.parse(fs.readFileSync(path.join(realRoot, 'characters', 'ako', 'character.json'), 'utf8'));
+  fs.writeFileSync(path.join(akoDst, 'character.json'), JSON.stringify({ ...akoSrc, theme: { ...akoSrc.theme, stagePreset: 'spotlight' } }, null, 2));
+  fs.copyFileSync(path.join(realRoot, 'characters', 'ako', 'dialogue.json'), path.join(akoDst, 'dialogue.json'));
+  fs.writeFileSync(path.join(akoDst, 'models', 'ako.glb'), '');
+
+  const upgraded = loadCharacterRegistry(realRoot, userDir);
+  assert.deepEqual(upgraded.errors, []);
+  assert.equal(upgraded.get('ako').theme.stagePreset, 'sky');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(akoDst, 'character.json'), 'utf8')).theme.stagePreset, 'spotlight');
+});

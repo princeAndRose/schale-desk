@@ -37,6 +37,18 @@
       topFill='#312c52';botFill='#191830';
       rimTop=palette.cta;rimBot=palette.accentBright;
       sheen='#ffeac0';sheenOp='0.18';
+    } else if(stagePreset==='tactical' && isDark) {
+      topFill='#11243f';botFill='#071122';
+      rimTop=palette.accentBright;rimBot=palette.secondary;
+      sheen=palette.accentBright;sheenOp='0.20';
+    } else if(stagePreset==='magical' && isDark) {
+      topFill='#352160';botFill='#191036';
+      rimTop=palette.cta;rimBot=palette.accentBright;
+      sheen='#ffeef8';sheenOp='0.22';
+    } else if(stagePreset==='track' && isDark) {
+      topFill='#1a335c';botFill='#0f1e3a';
+      rimTop=palette.cta;rimBot=palette.accentBright;
+      sheen='#fff2cc';sheenOp='0.18';
     } else if(stagePreset==='beach' && isDark) {
       topFill='#183f5e';botFill='#0f253b';
       rimTop=palette.cta;rimBot=palette.accentBright;
@@ -49,6 +61,18 @@
       topFill='#ffffff';botFill='#f0e6ff';
       rimTop=palette.accent;rimBot=palette.accentBright;
       sheen='#ffffff';sheenOp='0.78';
+    } else if(stagePreset==='tactical') {
+      topFill='#fcfeff';botFill='#e6f2fc';
+      rimTop=palette.accentBright;rimBot=palette.accent;
+      sheen='#ffffff';sheenOp='0.82';
+    } else if(stagePreset==='magical') {
+      topFill='#fffdff';botFill='#f7eaff';
+      rimTop=palette.accentBright;rimBot=palette.secondary;
+      sheen='#fff9e6';sheenOp='0.82';
+    } else if(stagePreset==='track') {
+      topFill='#fffefa';botFill='#f3f6fb';
+      rimTop=palette.accentBright;rimBot=palette.secondary;
+      sheen='#fff9e2';sheenOp='0.80';
     } else if(stagePreset==='beach') {
       topFill='#fffef8';botFill='#e1f9ff';
       rimTop=palette.accentBright;rimBot=palette.accent;
@@ -303,9 +327,9 @@
   function applyTheme(value) {
     const root=document.documentElement;
     const theme=value.character?.theme || {};
-    const preset=['sky','spotlight','pastel','beach'].includes(theme.stagePreset)?theme.stagePreset:'sky';
+    const preset=['sky','spotlight','pastel','beach','track','tactical','magical'].includes(theme.stagePreset)?theme.stagePreset:'sky';
     const pref=value.settings?.theme || 'system';
-    const tone=pref==='light'?'light':pref==='dark'?'dark':(preset==='spotlight'?'dark':'light');
+    const tone=pref==='light'?'light':pref==='dark'?'dark':(['spotlight','tactical','magical'].includes(preset)?'dark':'light');
     const nextStyle=['cloud','soft','sharp'].includes(value.character?.meta?.bubbleStyle)?value.character.meta.bubbleStyle:'cloud';
     const nextPalette={
       accent:theme.accent || '#1ea8e0',

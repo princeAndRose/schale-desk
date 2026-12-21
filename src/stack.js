@@ -201,9 +201,9 @@
   function applyStageTheme(value) {
     const root=document.documentElement;
     const theme=value.character?.theme || {};
-    const preset=['sky','spotlight','pastel','beach'].includes(theme.stagePreset)?theme.stagePreset:'sky';
+    const preset=['sky','spotlight','pastel','beach','track','tactical','magical'].includes(theme.stagePreset)?theme.stagePreset:'sky';
     const pref=value.settings?.theme || 'system';
-    const tone=pref==='light'?'light':pref==='dark'?'dark':(preset==='spotlight'?'dark':'light');
+    const tone=pref==='light'?'light':pref==='dark'?'dark':(['spotlight','tactical','magical'].includes(preset)?'dark':'light');
     root.dataset.theme=value.theme || tone;
     root.dataset.stagePreset=preset;
     root.dataset.stageTone=tone;
@@ -211,6 +211,7 @@
     if(theme.accent)root.style.setProperty('--char-accent',theme.accent);
     if(theme.accentBright)root.style.setProperty('--char-bright',theme.accentBright);
     if(theme.accentDeep)root.style.setProperty('--char-deep',theme.accentDeep);
+    if(theme.secondary)root.style.setProperty('--char-secondary',theme.secondary);
     if(theme.cta)root.style.setProperty('--char-cta',theme.cta);
     if(theme.ctaInk)root.style.setProperty('--char-cta-ink',theme.ctaInk);
     if(theme.haloColor)root.style.setProperty('--char-halo',theme.haloColor);
